@@ -7,6 +7,9 @@ import { ActionForm, Submit } from "@/components/admin/ui";
 import { ProductEditor, type ProductRow } from "@/components/admin/ProductEditor";
 import { ProviderIcon } from "@/components/ProviderIcon";
 
+// Private, per-request admin page: blocking until the session check finishes is intended.
+export const instant = false;
+
 export default async function ProductsPage() {
   const { db } = await requireAdmin();
   const [products, providers, stock] = await Promise.all([

@@ -5,6 +5,9 @@ import { Empty, PageHeader, Panel, fmtDate, td, th } from "@/components/admin/sh
 import { ActionForm, Submit } from "@/components/admin/ui";
 import { CopyEmails } from "@/components/admin/CopyEmails";
 
+// Private, per-request admin page: blocking until the session check finishes is intended.
+export const instant = false;
+
 export default async function WaitlistPage() {
   const { db } = await requireAdmin();
   const { data } = await db.from("waitlist").select("*, providers(short), products(credit_label)").order("created_at", { ascending: false }).limit(1000);

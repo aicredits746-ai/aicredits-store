@@ -3,6 +3,9 @@ import { Badge, Empty, PageHeader } from "@/components/admin/shared";
 import { ProviderEditor, type ProviderRow } from "@/components/admin/ProviderEditor";
 import { ProviderIcon } from "@/components/ProviderIcon";
 
+// Private, per-request admin page: blocking until the session check finishes is intended.
+export const instant = false;
+
 export default async function ProvidersPage() {
   const { db } = await requireAdmin();
   const { data } = await db.from("providers").select("*").order("sort");

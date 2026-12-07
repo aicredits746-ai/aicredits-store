@@ -52,8 +52,8 @@ export function AdminNav() {
             <ExternalLink className="size-4" /> View site
           </Link>
           <form action={signOut}>
-            <button className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-white/50 hover:bg-white/5 hover:text-red-300">
-              <LogOut className="size-4" /> Sign out
+            <button type="submit" className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-red-300/80 hover:bg-red-400/10 hover:text-red-300">
+              <LogOut className="size-4" /> Log out
             </button>
           </form>
         </div>
@@ -66,8 +66,8 @@ export function AdminNav() {
             <Logo />
           </Link>
           <form action={signOut}>
-            <button className="grid size-9 place-items-center rounded-lg border border-white/10 text-white/60" aria-label="Sign out">
-              <LogOut className="size-4" />
+            <button type="submit" className="flex items-center gap-1.5 rounded-lg border border-red-400/30 bg-red-400/[0.06] px-3 py-2 text-xs font-semibold text-red-300">
+              <LogOut className="size-3.5" /> Log out
             </button>
           </form>
         </div>

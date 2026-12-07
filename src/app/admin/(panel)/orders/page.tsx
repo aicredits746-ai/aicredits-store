@@ -6,6 +6,9 @@ import { Badge, Empty, PageHeader, Panel, fmtDate, fmtUsd, td, th } from "@/comp
 import { ActionForm, Secret, Submit, inputCls } from "@/components/admin/ui";
 import { NewOrder } from "@/components/admin/NewOrder";
 
+// Private, per-request admin page: blocking until the session check finishes is intended.
+export const instant = false;
+
 const TABS = ["all", "pending", "paid", "delivered", "refunded", "cancelled"] as const;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

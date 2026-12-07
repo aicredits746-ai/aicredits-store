@@ -6,6 +6,9 @@ import { Badge, Empty, PageHeader, Panel, fmtDate, td, th } from "@/components/a
 import { ActionForm, Submit } from "@/components/admin/ui";
 import { CopyEmails } from "@/components/admin/CopyEmails";
 
+// Private, per-request admin page: blocking until the session check finishes is intended.
+export const instant = false;
+
 const TABS = ["new", "contacted", "won", "lost", "all"] as const;
 const KINDS = ["all", "quote", "alerts"] as const;
 

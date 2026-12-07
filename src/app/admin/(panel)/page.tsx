@@ -3,6 +3,9 @@ import { AlertTriangle, ArrowRight, Boxes, Clock, DollarSign, Inbox, Mail } from
 import { requireAdmin } from "@/lib/auth";
 import { Badge, Empty, PageHeader, Panel, fmtDate, fmtUsd, td, th } from "@/components/admin/shared";
 
+// Private, per-request admin page: blocking until the session check finishes is intended.
+export const instant = false;
+
 export default async function Dashboard() {
   const { db, user } = await requireAdmin();
 

@@ -5,6 +5,9 @@ import { addInventory, deleteInventory, setInventoryStatus } from "../../actions
 import { Badge, Empty, PageHeader, Panel, fmtDate, td, th } from "@/components/admin/shared";
 import { ActionForm, Field, Secret, Submit, inputCls } from "@/components/admin/ui";
 
+// Private, per-request admin page: blocking until the session check finishes is intended.
+export const instant = false;
+
 const STATUSES = ["available", "sold", "replaced", "disabled"] as const;
 const LIMIT = 200;
 
