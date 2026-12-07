@@ -14,6 +14,7 @@ import { ProviderIcon } from "@/components/ProviderIcon";
 import { CheckoutForm } from "@/components/CheckoutForm";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { Faq } from "@/components/Faq";
+import { ServiceGrid } from "@/components/ServiceGrid";
 
 // Known products are fully prerendered at build time; new ones render on request.
 export const instant = false;
@@ -168,13 +169,7 @@ export default async function ProductPage({ params }: PageProps<"/credits/[platf
                 <p>{seo.intro}</p>
               </div>
               {seo.uses.length > 0 && (
-                <ul className="mt-6 grid gap-2 sm:grid-cols-2">
-                  {seo.uses.map((u) => (
-                    <li key={u} className="flex items-center gap-2.5 text-sm text-white/75">
-                      <CheckCircle2 className="size-4 shrink-0" style={{ color: provider.color }} /> {u}
-                    </li>
-                  ))}
-                </ul>
+                <ServiceGrid items={seo.uses} color={provider.color} compact className="mt-6 grid gap-2 sm:grid-cols-2" />
               )}
             </section>
             <section>

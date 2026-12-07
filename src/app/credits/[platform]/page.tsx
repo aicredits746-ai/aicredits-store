@@ -8,6 +8,7 @@ import { getPlatformSeo } from "@/lib/seo";
 import { breadcrumbLd, faqLd, productListLd } from "@/lib/schema";
 import { Navbar } from "@/components/Navbar";
 import { Products } from "@/components/Products";
+import { ServiceGrid } from "@/components/ServiceGrid";
 import { HowItWorks } from "@/components/HowItWorks";
 import { Faq } from "@/components/Faq";
 import { CtaBand, Footer } from "@/components/Footer";
@@ -221,16 +222,10 @@ async function PlatformBody({ params }: { params: Promise<{ platform: string }> 
               <Reveal>
                 <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">What you can use {p.short} credits for</h2>
               </Reveal>
-              <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {seo.uses.map((u) => (
-                    <li key={u} className="glass flex items-center gap-3 rounded-2xl px-5 py-4 text-white/80">
-                      <span className="grid size-7 shrink-0 place-items-center rounded-full" style={{ background: `${p.color}1f` }}>
-                        <Check className="size-4" style={{ color: p.color }} />
-                      </span>
-                      {u}
-                    </li>
-                ))}
-              </ul>
+              <p className="mt-3 max-w-2xl text-white/60">
+                {p.short} credits apply to your {p.name} bill, so you can spend them across {seo.uses.length}+ services — here are the most popular.
+              </p>
+              <ServiceGrid items={seo.uses} color={p.color} className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" />
             </div>
           </section>
         )}

@@ -10,6 +10,7 @@ import { faqLd } from "@/lib/schema";
 import { PageShell } from "@/components/PageShell";
 import { ProviderIcon } from "@/components/ProviderIcon";
 import { Faq } from "@/components/Faq";
+import { ServiceGrid } from "@/components/ServiceGrid";
 import { CtaBand } from "@/components/Footer";
 
 export const instant = false;
@@ -63,7 +64,12 @@ export default async function UseCasePage({ params }: PageProps<"/use-cases/[slu
                     <ProviderIcon id={prov.id} color={prov.color} className="size-6" /> {prov.name}
                   </h3>
                   <p className="mt-2 text-white/70">{pick.why}</p>
-                  <p className="mt-1 text-sm text-white/50">Key services: {pick.services}</p>
+                  <ServiceGrid
+                    items={pick.services.split(",").map((x) => x.trim()).filter(Boolean)}
+                    color={prov.color}
+                    compact
+                    className="mt-3 flex flex-wrap gap-2 [&>li]:py-1.5"
+                  />
                 </div>
                 <Link
                   href={`/credits/${prov.id}`}

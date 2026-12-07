@@ -40,7 +40,20 @@ export const platformSeo: Record<string, PlatformSeo> = {
     intro:
       "Ready-to-use Amazon Web Services accounts preloaded with $1K, $5K, $10K or $25K in credits. Launch EC2 instances, store data in S3, run Bedrock and SageMaker models and deploy Lambda functions — for a fraction of list price.",
     keywords: ["buy aws credits", "aws credit account", "aws credits for sale", "cheap aws credits", "aws $25k credits", "aws activate credits", "aws bedrock credits", "indian aws account", "aws india account", "aws seller of record india", "aispl aws account"],
-    uses: ["EC2 & Lightsail compute", "Bedrock & SageMaker AI", "S3 storage & CloudFront", "Lambda & serverless", "RDS & DynamoDB databases", "EKS / ECS containers"],
+    uses: [
+      "EC2 & Lightsail compute",
+      "EC2 GPU instances",
+      "Bedrock (Claude, Llama, Mistral)",
+      "SageMaker AI & ML",
+      "Lambda & serverless",
+      "S3 storage & CloudFront CDN",
+      "RDS, Aurora & DynamoDB databases",
+      "EKS / ECS containers",
+      "Redshift & Athena analytics",
+      "OpenSearch & vector search",
+      "SES email sending",
+      "VPC, Route 53 & global networking",
+    ],
     spotlight: {
       id: "indian-aws-accounts",
       eyebrow: "Made for India",
@@ -95,7 +108,20 @@ export const platformSeo: Record<string, PlatformSeo> = {
     intro:
       "High-value Microsoft Azure accounts loaded with $25K or $100K in credits — with $350K accounts coming soon. Run virtual machines, Azure OpenAI Service, AKS and Azure Functions at enterprise scale without the enterprise bill.",
     keywords: ["buy azure credits", "azure credit account", "azure credits for sale", "azure $100k credits", "azure openai credits", "microsoft azure credits", "azure sponsorship credits"],
-    uses: ["Virtual Machines", "Azure OpenAI Service", "AKS (Kubernetes)", "Azure Functions", "Cosmos DB & SQL", "Blob Storage & CDN"],
+    uses: [
+      "Virtual Machines",
+      "GPU VMs (NC / ND series)",
+      "Azure OpenAI Service",
+      "Azure AI Foundry & ML",
+      "AKS (Kubernetes)",
+      "Azure Functions",
+      "App Service web apps",
+      "Cosmos DB & Azure SQL",
+      "Blob Storage & CDN",
+      "Synapse & Fabric analytics",
+      "Azure AI Search",
+      "Azure DevOps pipelines",
+    ],
     faqs: [
       {
         q: "Which Azure credit amounts are available?",
@@ -116,7 +142,20 @@ export const platformSeo: Record<string, PlatformSeo> = {
     intro:
       "Google Cloud Platform accounts preloaded with credits for Vertex AI and Gemini, BigQuery, GKE and Compute Engine. Ideal for AI/ML training, data engineering and Kubernetes workloads.",
     keywords: ["buy google cloud credits", "gcp credits", "gcp credit account", "google cloud credits for sale", "vertex ai credits", "bigquery credits"],
-    uses: ["Vertex AI & Gemini API", "Compute Engine & GPUs", "BigQuery analytics", "GKE (Kubernetes)", "Cloud Run & Functions", "Cloud Storage"],
+    uses: [
+      "Vertex AI & Gemini API",
+      "Compute Engine & GPUs",
+      "Cloud TPUs for ML",
+      "BigQuery analytics",
+      "GKE (Kubernetes)",
+      "Cloud Run & Functions",
+      "Cloud SQL, Spanner & Firestore",
+      "Cloud Storage & CDN",
+      "Vertex AI Vector Search",
+      "Pub/Sub & Dataflow streaming",
+      "Cloud Monitoring & Logging",
+      "Global load balancing",
+    ],
     faqs: [
       {
         q: "Which Google Cloud credit amounts are available?",
@@ -137,7 +176,20 @@ export const platformSeo: Record<string, PlatformSeo> = {
     intro:
       "OpenAI platform accounts preloaded with API credits. Build with GPT models, embeddings, image generation, speech and the Realtime API — and pay less than topping up directly.",
     keywords: ["buy openai credits", "openai api credits", "openai credit account", "gpt api credits", "chatgpt api credits", "cheap openai credits"],
-    uses: ["GPT chat & reasoning models", "Embeddings & vector search", "Image generation", "Speech-to-text & TTS", "Realtime API", "Fine-tuning"],
+    uses: [
+      "GPT chat & reasoning models",
+      "Responses API & function calling",
+      "Assistants & agents",
+      "Embeddings",
+      "Vector stores & file search",
+      "Image generation",
+      "Vision & image understanding",
+      "Speech-to-text (Whisper)",
+      "Text-to-speech (TTS)",
+      "Realtime voice API",
+      "Fine-tuning",
+      "Batch API for bulk jobs",
+    ],
     faqs: [
       {
         q: "Which OpenAI credit amounts are available?",
@@ -167,6 +219,8 @@ export const platformSeo: Record<string, PlatformSeo> = {
       "Backups & point-in-time recovery",
       "Data transfer & network peering",
       "Atlas Stream Processing",
+      "Atlas Triggers & Functions",
+      "Online Archive for cold data",
     ],
     faqs: [
       {
@@ -192,7 +246,7 @@ export const platformSeo: Record<string, PlatformSeo> = {
     intro:
       "Claude credit accounts are on the way. Join the waitlist and we’ll email you the moment they launch — waitlist members get first access to stock.",
     keywords: ["claude api credits", "anthropic api credits", "buy claude credits", "claude credits"],
-    uses: ["Claude chat & reasoning", "Long-context document analysis", "Coding agents", "Tool use & agents"],
+    uses: ["Claude chat & reasoning", "Long-context document analysis", "Coding agents", "Tool use & agents", "Vision & PDF understanding", "Batch processing"],
     faqs: [
       {
         q: "When will Claude credits be available?",
