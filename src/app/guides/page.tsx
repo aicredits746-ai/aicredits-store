@@ -34,7 +34,7 @@ export default function GuidesIndex() {
             Cloud &amp; AI credits <span className="text-gradient">guides</span>
           </h1>
           <p className="mt-4 max-w-2xl text-white/55 sm:text-lg">
-            How to get, choose and stretch AWS, Azure, Google Cloud and OpenAI credits — plus how to pay with USDT.
+            How to get, choose and stretch AWS, Azure, Google Cloud, OpenAI and MongoDB credits — plus how to pay with USDT.
           </p>
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {list.map((g, i) => (

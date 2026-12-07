@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, ChevronRight, Clock } from "lucide-react";
 import { getGuide, guides } from "@/lib/guides";
 import { getCatalog } from "@/lib/catalog";
+import { creditRange } from "@/lib/data";
 import { articleLd, breadcrumbLd, faqLd } from "@/lib/schema";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -51,7 +52,7 @@ async function GuideBody({ params }: { params: Promise<{ slug: string }> }) {
   const { providers, products } = await getCatalog();
   const prov = g.platform ? providers.find((p) => p.id === g.platform) : undefined;
   const live = prov ? products.filter((p) => p.provider === prov.id && !p.comingSoon) : [];
-  const from = live.length ? Math.min(...live.map((p) => p.price)) : null;
+  const range = creditRange(live);
   const related = guides.filter((x) => x.slug !== g.slug).slice(0, 3);
 
   return (
@@ -102,7 +103,7 @@ async function GuideBody({ params }: { params: Promise<{ slug: string }> }) {
             <div className="flex-1">
               <div className="font-display text-xl font-semibold text-white">Get {prov.short} credits today</div>
               <p className="mt-1 text-sm text-white/55">
-                Ready-to-use {prov.short} credit accounts{from != null ? ` from $${from.toLocaleString("en-US")}` : ""}. Pay with USDT, delivered in minutes.
+                Ready-to-use {prov.short} credit accounts{range ? ` with ${range} in credits` : ""}. Pay with USDT, delivered in minutes.
               </p>
             </div>
             <Link href={`/credits/${prov.id}`} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-lime px-5 py-3 font-semibold text-ink">

@@ -11,7 +11,7 @@ import { Providers } from "@/components/Providers";
 import { HowItWorks } from "@/components/HowItWorks";
 
 export const metadata: Metadata = {
-  title: "Buy Cloud & AI Credits — AWS, Azure, Google Cloud, OpenAI",
+  title: "Buy Cloud & AI Credits — AWS, Azure, GCP, OpenAI, MongoDB",
   description: "Choose a platform and buy ready-to-use AWS, Azure, Google Cloud or OpenAI credit accounts. Pay with USDT, instant delivery, 7-day replacement.",
   alternates: { canonical: "/credits" },
   openGraph: { title: "Buy Cloud & AI Credits", url: "/credits" },
@@ -32,7 +32,7 @@ export default async function CreditsHub() {
             <span className="text-white/80" aria-current="page">Credits</span>
           </nav>
           <h1 className="font-display mt-6 text-4xl font-bold tracking-tight text-white sm:text-6xl">
-            Buy <span className="text-gradient">cloud &amp; AI credits</span>
+            Buy <span className="text-gradient">AI credits</span>
           </h1>
           <p className="mt-4 max-w-2xl text-white/60 sm:text-lg">
             Ready-to-use credit accounts for every major platform. Not sure which one?{" "}

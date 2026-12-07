@@ -53,6 +53,16 @@ export const profiles: Record<string, PlatformProfile> = {
     strengths: ["Newest OpenAI models first", "No infrastructure to manage", "Pay per token — credits stretch far for prototypes"],
     watchOuts: ["Only OpenAI models — no general compute or hosting", "Rate limits scale with account usage tier"],
   },
+  mongodb: {
+    bestFor: "Document databases for apps, SaaS and AI (RAG)",
+    ai: "Atlas Vector Search for embeddings & RAG",
+    compute: "— (fully managed database clusters)",
+    data: "Dedicated & serverless clusters, Atlas Search, backups",
+    ecosystem: "Runs on AWS, Google Cloud or Azure — drivers for every language",
+    learning: "Easy — flexible JSON documents, no schema migrations",
+    strengths: ["Fully managed — no database ops", "Vector Search keeps embeddings next to app data", "Multi-cloud: deploy on AWS, GCP or Azure"],
+    watchOuts: ["A database platform — pair it with compute credits for hosting", "Large clusters (M40+) burn credits faster"],
+  },
 };
 
 export const profileRows: [string, keyof PlatformProfile][] = [
@@ -85,13 +95,13 @@ export const comparisons: Comparison[] = [
     a: "aws",
     b: "azure",
     title: "AWS vs Azure Credits: Which Should You Buy?",
-    description: "AWS vs Azure credits compared — services, AI options, credit pack sizes and prices — so you can pick the right cloud for your workload.",
+    description: "AWS vs Azure credits compared — services, AI options, credit pack sizes and validity — so you can pick the right cloud for your workload.",
     intro: "AWS and Azure are the two largest clouds. Both run almost any workload, so the right choice usually comes down to your stack, your AI plans and how many credits you need.",
     chooseA: "You want the widest choice of services, a massive ecosystem of tutorials and tools, or access to many AI models (Claude, Llama, Mistral) through Bedrock.",
     chooseB: "You build on Microsoft tech (.NET, Windows, Microsoft 365), want GPT models inside your own cloud with Azure OpenAI, or need a very large credit balance.",
     verdict: "For most startups and general workloads, AWS is the safer default. If you need GPT inside a cloud tenancy or a $25K+ balance, Azure is the stronger pick.",
     faqs: [
-      { q: "Are AWS or Azure credits better value?", a: "Compare the cost-per-$1 on each pack on our compare page — larger packs are generally cheaper per dollar of credit on both platforms." },
+      { q: "Are AWS or Azure credits better value?", a: "Larger packs are generally cheaper per dollar of credit on both platforms. Message us on Telegram with the amount you need for today’s price." },
       { q: "Can I use Azure credits for OpenAI models?", a: "Yes. Azure credits can be spent on Azure OpenAI Service, which hosts GPT models inside your Azure subscription." },
     ],
   },
@@ -100,7 +110,7 @@ export const comparisons: Comparison[] = [
     a: "aws",
     b: "gcp",
     title: "AWS vs Google Cloud Credits: Full Comparison",
-    description: "Compare AWS and Google Cloud credits — compute, AI, analytics, ease of use and credit prices — and find out which suits your project.",
+    description: "Compare AWS and Google Cloud credits — compute, AI, analytics, ease of use and credit pack sizes — and find out which suits your project.",
     intro: "AWS has the biggest service catalogue; Google Cloud is known for data, analytics and a cleaner developer experience. Here's how their credits compare.",
     chooseA: "You need a specific AWS service, want the largest ecosystem, or plan to use Bedrock for multi-model AI.",
     chooseB: "Your workload is data-heavy (BigQuery), ML-focused (Vertex AI, Gemini) or container-first (Cloud Run, GKE).",
@@ -137,7 +147,7 @@ export const comparisons: Comparison[] = [
     verdict: "Prototyping or a pure AI app: OpenAI credits. AI plus full cloud infrastructure, or very large budgets: Azure credits.",
     faqs: [
       { q: "Are the models the same?", a: "Azure OpenAI hosts OpenAI's models, but new releases sometimes reach the OpenAI API first and regional availability varies on Azure." },
-      { q: "Which is cheaper per token?", a: "List prices are similar. The real difference is the credit pack price — compare cost per $1 on our compare page." },
+      { q: "Which is cheaper per token?", a: "List prices per token are similar. The real saving comes from paying for credits at a discount — DM us for today’s price on either." },
     ],
   },
   {
@@ -214,6 +224,7 @@ export const useCases: UseCase[] = [
       { platform: "azure", why: "Same GPT family, hosted in your Azure tenancy alongside your app.", services: "Azure OpenAI, App Service, Cosmos DB" },
       { platform: "aws", why: "Mix Claude, Llama and other models via Bedrock; host everything on AWS.", services: "Bedrock, Lambda, DynamoDB" },
       { platform: "gcp", why: "Gemini models with long context, plus Cloud Run for hosting.", services: "Vertex AI, Gemini, Cloud Run" },
+      { platform: "mongodb", why: "Store chat history, documents and embeddings in one database with Atlas Vector Search.", services: "Atlas Vector Search, Atlas Search, clusters" },
     ],
     tips: ["Route simple queries to smaller, cheaper models.", "Stream responses for better UX.", "Log token usage per user from day one."],
     faqs: [{ q: "How long do $500 of OpenAI credits last?", a: "It depends on model and traffic. Use our credit calculator with your expected monthly spend to see how many months a pack covers." }],
@@ -228,6 +239,7 @@ export const useCases: UseCase[] = [
       { platform: "aws", why: "The default for SaaS — every service you'll ever need and the largest hiring pool.", services: "EC2, RDS, S3, Lambda, CloudFront" },
       { platform: "gcp", why: "Cloud Run and Firebase make shipping an MVP extremely fast.", services: "Cloud Run, Firestore, BigQuery" },
       { platform: "azure", why: "Great if you sell to enterprises or build on Microsoft tech.", services: "App Service, Azure SQL, Entra ID" },
+      { platform: "mongodb", why: "A managed database that scales with your product — no DBA needed.", services: "Atlas clusters, backups, Atlas Search" },
     ],
     tips: ["Set budget alerts on day one.", "Use managed services to avoid ops work.", "Choose a pack that covers 6–12 months of runway."],
     faqs: [{ q: "Which credit amount should a startup buy?", a: "Estimate your monthly bill and multiply by the months of runway you want. Our credit calculator does this for you." }],
@@ -242,6 +254,7 @@ export const useCases: UseCase[] = [
       { platform: "aws", why: "Lightsail for simple sites, EC2 / ECS for scale, CloudFront CDN.", services: "Lightsail, EC2, S3, CloudFront" },
       { platform: "gcp", why: "Cloud Run scales to zero — ideal for APIs and side projects.", services: "Cloud Run, Cloud SQL, Cloud CDN" },
       { platform: "azure", why: "App Service is a polished PaaS for .NET, Node and Python apps.", services: "App Service, Azure SQL, Front Door" },
+      { platform: "mongodb", why: "Pair your hosting with a managed Atlas database for content, users and sessions.", services: "Atlas clusters, Atlas Search" },
     ],
     tips: ["Put static assets behind a CDN.", "Use managed databases with automated backups.", "Right-size instances after the first month."],
     faqs: [{ q: "Can I host multiple sites on one credit account?", a: "Yes — the credits apply to the whole account, so you can run as many sites and services as your balance allows." }],
@@ -284,7 +297,7 @@ export const faqGroups: { title: string; items: { q: string; a: string }[] }[] =
   {
     title: "Ordering",
     items: [
-      { q: "How do I place an order?", a: "Open the credit pack you want, fill in your details and tap “Continue on Telegram”. Your order is pre-filled in the chat — we confirm stock and send payment details." },
+      { q: "How do I place an order?", a: "Open the credit pack you want, fill in your details and tap “Get price on Telegram”. Your order is pre-filled in the chat — we confirm availability, quote the price and send payment details." },
       { q: "Do I need to create an account on your website?", a: "No. There’s no sign-up. You only need a Telegram account to talk to us and an email if you want a copy of your delivery." },
       { q: "Can I order more than one credit account?", a: "Yes. Choose a quantity on the product page, or request a bulk quote for volume pricing and custom amounts." },
       { q: "Can I get a custom credit amount?", a: "Often, yes. Message us on Telegram or use the bulk quote form with the platform and amount you need." },
@@ -293,6 +306,7 @@ export const faqGroups: { title: string; items: { q: string; a: string }[] }[] =
   {
     title: "Payment",
     items: [
+      { q: "Why aren’t prices listed on the website?", a: "Prices change with availability and order size, so we quote each order individually. DM us on Telegram with the platform and amount — we reply with today’s best price within minutes." },
       { q: "Which payment methods do you accept?", a: "USDT only, on the TRC20 (Tron), BEP20 (BNB Smart Chain) or ERC20 (Ethereum) network." },
       { q: "Which USDT network should I use?", a: "TRC20 and BEP20 have the lowest network fees. ERC20 works too but Ethereum gas fees are higher. Always send on the exact network we give you." },
       { q: "When is my payment confirmed?", a: "As soon as the transaction confirms on-chain — usually a few minutes on TRC20 and BEP20." },
@@ -310,7 +324,6 @@ export const faqGroups: { title: string; items: { q: string; a: string }[] }[] =
   {
     title: "Guarantee & refunds",
     items: [
-      { q: "What does the 7-day replacement guarantee cover?", a: "If the account or credits don’t work as described within 7 days of delivery, we replace the account or refund you." },
       { q: "What isn’t covered?", a: "Accounts suspended because of prohibited use (spam, abuse, illegal activity) or changes you make that break the account. See our refund policy for full details." },
       { q: "How do I request a replacement?", a: "Message us on Telegram with your order reference and a short description of the issue." },
     ],
@@ -318,8 +331,8 @@ export const faqGroups: { title: string; items: { q: string; a: string }[] }[] =
   {
     title: "Platforms & credits",
     items: [
-      { q: "Which platforms do you offer?", a: "AWS, Microsoft Azure, Google Cloud and OpenAI. Claude (Anthropic API) credits are coming soon." },
-      { q: "Are you affiliated with AWS, Microsoft, Google or OpenAI?", a: "No. We’re an independent seller of credit accounts and aren’t affiliated with or endorsed by any cloud or AI provider." },
+      { q: "Which platforms do you offer?", a: "AWS, Microsoft Azure, Google Cloud, OpenAI and MongoDB Atlas. Claude (Anthropic API) credits are coming soon." },
+      { q: "Are you affiliated with AWS, Microsoft, Google, OpenAI or MongoDB?", a: "No. We’re an independent seller of credit accounts and aren’t affiliated with or endorsed by any cloud, database or AI provider." },
       { q: "How long are credits valid?", a: "Validity is listed on every product page — typically 12 months for cloud credits and 6 months for OpenAI credits." },
       { q: "Can I use the credits on any service?", a: "Credits apply to most usage on the platform. A few items (like marketplace purchases or support plans) may be excluded by the provider." },
     ],

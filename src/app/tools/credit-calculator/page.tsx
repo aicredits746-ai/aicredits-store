@@ -7,7 +7,7 @@ import { abs } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Cloud Credit Calculator — How Long Will Your Credits Last?",
-  description: "Free calculator for AWS, Azure, Google Cloud and OpenAI credits. Enter your monthly spend to see which credit pack you need, how long it lasts and how much you save.",
+  description: "Free calculator for AWS, Azure, Google Cloud, OpenAI and MongoDB Atlas credits. Enter your monthly spend to see which credit pack you need and how long it lasts.",
   alternates: { canonical: "/tools/credit-calculator" },
   openGraph: { title: "Cloud & AI Credit Calculator", url: "/tools/credit-calculator" },
 };
@@ -18,7 +18,7 @@ export default async function CalculatorPage() {
     <PageShell
       crumbs={[{ name: "Credit calculator", path: "/tools/credit-calculator" }]}
       title={<>Credit <span className="text-gradient">calculator</span></>}
-      intro={<p>Enter your expected monthly spend and how many months of runway you want — we’ll recommend the right credit pack and show your savings.</p>}
+      intro={<p>Enter your expected monthly spend and how many months of runway you want — we’ll recommend the right credit pack. Then DM us for the exact price.</p>}
       jsonLd={[
         {
           "@context": "https://schema.org",
@@ -27,7 +27,7 @@ export default async function CalculatorPage() {
           url: abs("/tools/credit-calculator"),
           applicationCategory: "FinanceApplication",
           operatingSystem: "Any",
-          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          isAccessibleForFree: true,
         },
       ]}
       after={<QuoteSection platforms={catalog.providers.filter((p) => !p.comingSoon)} />}

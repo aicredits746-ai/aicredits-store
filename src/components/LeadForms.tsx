@@ -94,7 +94,7 @@ export function AlertsForm() {
   return (
     <div>
       <div className="flex items-center gap-2 text-sm font-semibold text-white">
-        <BellRing className="size-4 text-lime" /> Restock &amp; price-drop alerts
+        <BellRing className="size-4 text-lime" /> Restock &amp; new-pack alerts
       </div>
       <p className="mt-2 text-sm text-white/60">Be first to know when high-value credit packs come back in stock.</p>
       {state?.ok ? (

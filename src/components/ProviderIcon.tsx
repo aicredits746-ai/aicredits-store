@@ -39,6 +39,13 @@ export function ProviderIcon({ id, className = "size-5", color }: { id: string; 
           <circle cx="12" cy="12" r="1.8" fill="#fff" />
         </svg>
       );
+    case "mongodb":
+      return (
+        <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden>
+          <path d="M12 2.5c3.6 3.7 5.4 7.2 5.2 10.4-.2 3.4-2.3 5.6-5.2 6.8-2.9-1.2-5-3.4-5.2-6.8C6.6 9.7 8.4 6.2 12 2.5z" fill="#00ed64" fillOpacity=".18" stroke="#00ed64" strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="M12 6v15.5" stroke="#00ed64" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      );
     case "claude":
       return (
         <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden>

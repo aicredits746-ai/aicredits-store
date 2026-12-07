@@ -15,21 +15,16 @@ export function CheckoutForm({ product: p, provider }: { product: Product; provi
   const [email, setEmail] = useState("");
   const [copied, setCopied] = useState(false);
 
-  const soldOut = p.stock === 0;
-  const max = Math.max(1, Math.min(p.stock, 20));
-  const total = p.price * qty;
-  const listTotal = (p.compareAt ?? p.price) * qty;
-  const saved = listTotal - total;
-  const fmt = (n: number) => `$${n.toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
+  const soldOut = !p.inStock;
+  const max = 20;
 
   const message = useMemo(
     () =>
       [
-        "Hi! I'd like to place an order:",
+        "Hi! I'd like a price quote for:",
         "",
         `• Product: ${p.credit} ${provider.short} Credit Account`,
         `• Quantity: ${qty}`,
-        `• Total: ${fmt(total)}`,
         `• Pay with: ${coin}`,
         email && `• Email: ${email}`,
         `• Ref: ${provider.id}/${p.slug}`,
@@ -37,7 +32,7 @@ export function CheckoutForm({ product: p, provider }: { product: Product; provi
         .filter(Boolean)
         .join("\n"),
      
-    [p, provider, qty, coin, email, total],
+    [p, provider, qty, coin, email],
   );
   const telegramHref = `${site.telegram}${site.telegramUser ? `?text=${encodeURIComponent(message)}` : ""}`;
 
@@ -71,8 +66,8 @@ export function CheckoutForm({ product: p, provider }: { product: Product; provi
                 <Plus className="size-4" />
               </button>
             </div>
-            <span className={`text-sm ${soldOut ? "text-red-400" : p.stock < 10 ? "text-amber" : "text-white/60"}`}>
-              {soldOut ? "Out of stock — ask us on Telegram for restock" : `${p.stock} available`}
+            <span className={`text-sm ${soldOut ? "text-amber" : "text-teal"}`}>
+              {soldOut ? "Restocking — ask us on Telegram" : "Available now"}
             </span>
           </div>
         </section>
@@ -130,14 +125,8 @@ export function CheckoutForm({ product: p, provider }: { product: Product; provi
               <dt className="text-white/55">
                 {p.credit} {provider.short} account × {qty}
               </dt>
-              <dd className="text-white">{fmt(total)}</dd>
+              <dd className="text-white">{qty}</dd>
             </div>
-            {saved > 0 && (
-              <div className="flex justify-between">
-                <dt className="text-white/55">You save</dt>
-                <dd className="text-teal">−{fmt(saved)}</dd>
-              </div>
-            )}
             <div className="flex justify-between">
               <dt className="text-white/55">Payment</dt>
               <dd className="text-white">{coin}</dd>
@@ -147,24 +136,21 @@ export function CheckoutForm({ product: p, provider }: { product: Product; provi
               <dd className="text-white">Instant · Telegram &amp; email</dd>
             </div>
           </dl>
-          <div className="mt-5 flex items-end justify-between border-t border-white/10 pt-5">
-            <span className="text-white/60">Total</span>
-            <div className="text-right">
-              {saved > 0 && <div className="text-sm text-white/50 line-through">{fmt(listTotal)}</div>}
-              <div className="font-display text-3xl font-bold text-white">{fmt(total)}</div>
-            </div>
+          <div className="mt-5 rounded-2xl border border-lime/20 bg-lime/[0.06] p-4">
+            <div className="font-display text-lg font-semibold text-white">Price on request</div>
+            <p className="mt-1 text-sm text-white/65">DM us on Telegram for today’s best price — we reply within minutes.</p>
           </div>
 
           <a
             href={telegramHref}
             target="_blank"
             rel="noreferrer"
-            onClick={() => track("generate_lead", { method: "telegram_checkout", item: p.id, value: total, currency: "USD", network: coin })}
+            onClick={() => track("generate_lead", { method: "telegram_checkout", item: p.id, quantity: qty, network: coin })}
             className="group relative mt-6 flex items-center justify-center gap-2 overflow-hidden rounded-2xl bg-gradient-to-r from-teal to-sky py-4 font-semibold text-ink transition hover:shadow-[0_0_50px_-8px_var(--teal)]"
           >
             <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
             <Send className="size-4" />
-            {soldOut ? "Ask about restock on Telegram" : "Continue on Telegram"}
+            {soldOut ? "Ask about restock on Telegram" : "Get price on Telegram"}
           </a>
           <button
             type="button"
@@ -180,7 +166,7 @@ export function CheckoutForm({ product: p, provider }: { product: Product; provi
           </button>
 
           <p className="mt-4 text-center text-xs leading-relaxed text-white/60">
-            Your order details are sent to our team on Telegram. We confirm stock, share the crypto payment address and deliver right after payment.
+            Your order details are sent to our team on Telegram. We confirm availability and price, share the USDT payment address and deliver right after payment.
           </p>
         </div>
 

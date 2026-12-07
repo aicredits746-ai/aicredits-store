@@ -107,6 +107,40 @@ export const platformSeo: Record<string, PlatformSeo> = {
       ...common("OpenAI"),
     ],
   },
+  mongodb: {
+    title: "Buy MongoDB Atlas Credits — Database Credit Accounts",
+    description:
+      "Buy MongoDB Atlas credit accounts for dedicated and serverless clusters, Atlas Search and Vector Search on AWS, Google Cloud or Azure. Pay with USDT, fast delivery.",
+    h1: "Buy MongoDB Atlas Credits",
+    intro:
+      "MongoDB Atlas is the multi-cloud developer data platform behind thousands of apps. Our Atlas credit accounts cover your database bill — build, run and scale document databases on AWS, Google Cloud or Azure without paying full price.",
+    keywords: ["buy mongodb credits", "mongodb atlas credits", "mongodb atlas credit account", "mongodb credits for startups", "atlas vector search credits", "cheap mongodb atlas"],
+    uses: [
+      "Dedicated clusters (M10 – M80+)",
+      "Serverless & Flex instances",
+      "Atlas Search (full-text)",
+      "Atlas Vector Search for AI / RAG",
+      "Multi-region & multi-cloud clusters",
+      "Backups & point-in-time recovery",
+      "Data transfer & network peering",
+      "Atlas Stream Processing",
+    ],
+    faqs: [
+      {
+        q: "What can MongoDB Atlas credits be used for?",
+        a: "Credits apply to your Atlas billing — dedicated and serverless clusters, Atlas Search, Vector Search, backups, data transfer and more, on whichever cloud (AWS, Google Cloud or Azure) hosts your cluster.",
+      },
+      {
+        q: "Can I use Atlas credits on an existing project?",
+        a: "The credits come on a ready-to-use Atlas account. You can create new projects and clusters there, and migrate data from an existing cluster using Atlas Live Migration or mongodump/mongorestore.",
+      },
+      {
+        q: "Are MongoDB credits good for AI apps?",
+        a: "Yes. Atlas Vector Search lets you store embeddings next to your application data, which makes it a popular choice for RAG and semantic search — and the credits cover it.",
+      },
+      ...common("MongoDB Atlas"),
+    ],
+  },
   claude: {
     title: "Claude API Credits — Coming Soon",
     description:

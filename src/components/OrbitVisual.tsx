@@ -5,13 +5,14 @@ import { AnimatePresence, motion } from "motion/react";
 import { CheckCircle2, Zap } from "lucide-react";
 import { ProviderIcon } from "./ProviderIcon";
 
-const outer: string[] = ["aws", "gcp", "azure", "openai"];
+const outer: string[] = ["aws", "gcp", "azure", "openai", "mongodb"];
 
 const feed = [
   { who: "Startup in Berlin", what: "$5,000 AWS credits", id: "aws" as string },
   { who: "ML team in Bengaluru", what: "$500 OpenAI credits", id: "openai" as string },
   { who: "Agency in Austin", what: "$1,000 GCP credits", id: "gcp" as string },
-  { who: "SaaS in Singapore", what: "$1,000 Azure credits", id: "azure" as string },
+  { who: "SaaS in Singapore", what: "$25,000 Azure credits", id: "azure" as string },
+  { who: "App studio in Lisbon", what: "$5,000 MongoDB credits", id: "mongodb" as string },
 ];
 
 function Ring({

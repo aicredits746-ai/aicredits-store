@@ -42,6 +42,7 @@ export function Footer() {
         { label: "Azure credits", href: "/credits/azure" },
         { label: "Google Cloud credits", href: "/credits/gcp" },
         { label: "OpenAI credits", href: "/credits/openai" },
+        { label: "MongoDB Atlas credits", href: "/credits/mongodb" },
         { label: "Claude credits (soon)", href: "/credits/claude" },
       ],
     },
@@ -80,7 +81,7 @@ export function Footer() {
           <div>
             <Logo />
             <p className="mt-4 max-w-xs text-sm text-white/60">
-              Buy discounted AWS, Azure, Google Cloud &amp; OpenAI credit accounts. Paid in USDT, delivered instantly.
+              Discounted AWS, Azure, Google Cloud, OpenAI &amp; MongoDB credit accounts from $1K to $100K. Paid in USDT, delivered instantly.
             </p>
           </div>
           <div className="max-w-sm">

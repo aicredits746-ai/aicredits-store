@@ -126,15 +126,14 @@ drop trigger if exists products_touch on public.products;
 create trigger products_touch before update on public.products
   for each row execute function public.touch_updated_at();
 
--- Public stock counts (exposes counts only, never secrets)
+-- Public availability: in stock yes/no only — never counts, prices or secrets
+drop function if exists public.product_stock();
 create or replace function public.product_stock()
-returns table (product_id uuid, available bigint)
+returns table (product_id uuid, in_stock boolean)
 language sql stable security definer set search_path = public as $$
-  select p.id, count(i.id) filter (where i.status = 'available')
+  select p.id, exists (select 1 from public.inventory i where i.product_id = p.id and i.status = 'available')
   from public.products p
-  left join public.inventory i on i.product_id = p.id
-  where p.active
-  group by p.id;
+  where p.active;
 $$;
 grant execute on function public.product_stock() to anon, authenticated;
 
@@ -249,6 +248,11 @@ create policy products_public_read on public.products for select using (active o
 drop policy if exists products_admin_write on public.products;
 create policy products_admin_write on public.products for all using (public.is_admin()) with check (public.is_admin());
 
+-- Prices are private: anonymous visitors can only read the public product columns.
+revoke select on public.products from anon;
+grant select (id, slug, provider_id, title, credit_label, description, validity, badge, coming_soon, active, sort, created_at, updated_at)
+  on public.products to anon;
+
 -- inventory & orders: admins only
 drop policy if exists inventory_admin on public.inventory;
 create policy inventory_admin on public.inventory for all using (public.is_admin()) with check (public.is_admin());
@@ -273,7 +277,8 @@ insert into public.providers (id, name, short, tagline, description, color, comi
   ('gcp',    'Google Cloud',        'GCP',    'Compute, Vertex AI, BigQuery',    'Google Cloud credit accounts for Vertex AI, BigQuery, GKE and Compute Engine — from $1K up to $10K.', '#3ec5ff', false, 2),
   ('azure',  'Microsoft Azure',     'Azure',  'VMs, Azure OpenAI, Functions',    'High-value Azure credit accounts with $25K and $100K — run VMs, Azure OpenAI and Functions at scale.', '#4d8bff', false, 3),
   ('openai', 'OpenAI',              'OpenAI', 'API credits for GPT models',      'OpenAI credit accounts preloaded with API credits for GPT, embeddings, images and realtime models.', '#2ee6b8', false, 4),
-  ('claude', 'Claude',              'Claude', 'Anthropic API credits',           'Claude API credit accounts are on the way. Join the waitlist to get notified at launch.', '#ff8a5c', true, 5)
+  ('mongodb','MongoDB Atlas',       'MongoDB','Atlas clusters, Search, Vector Search', 'MongoDB Atlas credits for dedicated and serverless clusters, Atlas Search, Vector Search and backups — on AWS, Google Cloud or Azure.', '#00ed64', false, 5),
+  ('claude', 'Claude',              'Claude', 'Anthropic API credits',           'Claude API credit accounts are on the way. Join the waitlist to get notified at launch.', '#ff8a5c', true, 6)
 on conflict (id) do nothing;
 
 insert into public.products (provider_id, slug, title, credit_label, price, compare_at, validity, badge, coming_soon, sort)
@@ -289,6 +294,9 @@ select * from (values
   ('gcp', '5k-credits', 'Google Cloud Credit Account', '$5,000',    499.00,  649.00, '12 months', null,          false, 2),
   ('gcp', '10k-credits', 'Google Cloud Credit Account', '$10,000',   899.00, 1199.00, '12 months', null,          false, 3),
   ('openai', '500-credits', 'OpenAI Credit Account',       '$500',       99.00,  129.00, '6 months',  null,          false, 1),
-  ('openai', '2500-credits', 'OpenAI Credit Account',       '$2,500',    449.00,  599.00, '6 months',  'Popular',     false, 2)
+  ('openai', '2500-credits', 'OpenAI Credit Account',       '$2,500',    449.00,  599.00, '6 months',  'Popular',     false, 2),
+  ('mongodb', '1k-credits', 'MongoDB Atlas Credit Account', '$1,000',  129.00,  169.00, '12 months', null,          false, 1),
+  ('mongodb', '5k-credits', 'MongoDB Atlas Credit Account', '$5,000',  549.00,  699.00, '12 months', 'Popular',     false, 2),
+  ('mongodb', '10k-credits', 'MongoDB Atlas Credit Account', '$10,000', 999.00, 1299.00, '12 months', null,         false, 3)
 ) as v(provider_id, slug, title, credit_label, price, compare_at, validity, badge, coming_soon, sort)
 where not exists (select 1 from public.products);

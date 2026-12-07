@@ -6,7 +6,7 @@ import { isSupabaseConfigured } from "./supabase/env";
 
 export const CATALOG_TAG = "catalog";
 
-/** Public catalog: active providers + active products with live stock counts. Cached, refreshed on admin edits. */
+/** Public catalog: active providers + active products with in-stock flags (no prices or counts). Cached, refreshed on admin edits. */
 export async function getCatalog(): Promise<Catalog> {
   "use cache";
   cacheTag(CATALOG_TAG);
@@ -17,7 +17,8 @@ export async function getCatalog(): Promise<Catalog> {
   const db = createPublicClient();
   const [prov, prod, stock] = await Promise.all([
     db.from("providers").select("*").eq("active", true).order("sort"),
-    db.from("products").select("*").eq("active", true).order("sort"),
+    // Explicit public columns only — price / compare_at are not readable by anonymous visitors.
+    db.from("products").select("id, slug, provider_id, title, credit_label, description, validity, badge, coming_soon, sort").eq("active", true).order("sort"),
     db.rpc("product_stock"),
   ]);
 
@@ -26,9 +27,7 @@ export async function getCatalog(): Promise<Catalog> {
     return fallbackCatalog;
   }
 
-  const stockMap = new Map<string, number>(
-    (stock.data as { product_id: string; available: number }[]).map((s) => [s.product_id, Number(s.available)]),
-  );
+  const stockMap = new Map<string, boolean>((stock.data as { product_id: string; in_stock: boolean }[]).map((s) => [s.product_id, Boolean(s.in_stock)]));
 
   return {
     providers: prov.data.map((p) => ({
@@ -47,9 +46,7 @@ export async function getCatalog(): Promise<Catalog> {
       title: p.title,
       credit: p.credit_label,
       description: p.description,
-      price: Number(p.price),
-      compareAt: p.compare_at == null ? null : Number(p.compare_at),
-      stock: stockMap.get(p.id) ?? 0,
+      inStock: stockMap.get(p.id) ?? false,
       validity: p.validity,
       badge: p.badge,
       comingSoon: Boolean(p.coming_soon),

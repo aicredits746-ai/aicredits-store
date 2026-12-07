@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Lightbulb } from "lucide-react";
 import { getCatalog } from "@/lib/catalog";
+import { creditRange } from "@/lib/data";
 import { getUseCase, useCases } from "@/lib/content";
 import { faqLd } from "@/lib/schema";
 import { PageShell } from "@/components/PageShell";
@@ -52,7 +53,7 @@ export default async function UseCasePage({ params }: PageProps<"/use-cases/[slu
             const prov = providers.find((p) => p.id === pick.platform);
             if (!prov) return null;
             const live = products.filter((p) => p.provider === prov.id && !p.comingSoon);
-            const from = live.length ? Math.min(...live.map((p) => p.price)) : null;
+            const range = creditRange(live);
             return (
               <li key={pick.platform} className="glass flex flex-col gap-5 rounded-3xl p-6 sm:flex-row sm:items-center">
                 <span className="font-display grid size-10 shrink-0 place-items-center rounded-full bg-lime text-lg font-bold text-ink">{i + 1}</span>
@@ -68,7 +69,7 @@ export default async function UseCasePage({ params }: PageProps<"/use-cases/[slu
                   className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border px-5 py-3 text-sm font-semibold"
                   style={{ color: prov.color, borderColor: `${prov.color}55` }}
                 >
-                  {from != null ? `From $${from.toLocaleString("en-US")}` : `View ${prov.short}`} <ArrowRight className="size-4" />
+                  {range ? `${range} credits` : `View ${prov.short}`} <ArrowRight className="size-4" />
                 </Link>
               </li>
             );

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { motion, useMotionTemplate, useMotionValue } from "motion/react";
 import { ArrowRight, Layers, Send, Sparkles } from "lucide-react";
-import type { Catalog, Provider } from "@/lib/data";
+import { creditRange, type Catalog, type Provider } from "@/lib/data";
 import { site } from "@/lib/site";
 import { ProviderIcon } from "./ProviderIcon";
 import { Reveal, SectionHeading } from "./Reveal";
@@ -56,7 +56,7 @@ function IconTile({ p }: { p: Provider }) {
   );
 }
 
-function PlatformCard({ p, count, from }: { p: Provider; count: number; from: number | null }) {
+function PlatformCard({ p, count, range }: { p: Provider; count: number; range: string | null }) {
   return (
     <Link href={`/credits/${p.id}`} className="block h-full rounded-[26px] focus-visible:outline-2 focus-visible:outline-lime">
       <GlowCard color={p.color}>
@@ -73,8 +73,8 @@ function PlatformCard({ p, count, from }: { p: Provider; count: number; from: nu
 
         <div className="mt-auto flex items-end justify-between gap-3 pt-8">
           <div>
-            <div className="font-mono text-[11px] tracking-[0.2em] text-white/60 uppercase">From</div>
-            <div className="font-display mt-1 text-3xl font-bold text-white">{from != null ? `$${from.toLocaleString("en-US")}` : "—"}</div>
+            <div className="font-mono text-[11px] tracking-[0.2em] text-white/60 uppercase">Credits</div>
+            <div className="font-display mt-1 text-2xl font-bold text-white sm:text-3xl">{range ?? "—"}</div>
           </div>
           <span className="flex items-center gap-1.5 pb-1 text-sm font-semibold" style={{ color: p.color }}>
             View credits
@@ -153,10 +153,10 @@ export function Providers({ catalog }: { catalog: Catalog }) {
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {catalog.providers.map((p, i) => {
             const items = catalog.products.filter((x) => x.provider === p.id && !x.comingSoon);
-            const from = items.length ? Math.min(...items.map((x) => x.price)) : null;
+            const range = creditRange(items);
             return (
               <Reveal key={p.id} delay={i * 0.07} className="h-full">
-                {p.comingSoon ? <ComingSoonCard p={p} /> : <PlatformCard p={p} count={items.length} from={from} />}
+                {p.comingSoon ? <ComingSoonCard p={p} /> : <PlatformCard p={p} count={items.length} range={range} />}
               </Reveal>
             );
           })}

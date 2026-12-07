@@ -5,7 +5,7 @@ import { ArrowRight, CheckCircle2, ChevronRight, Clock, KeyRound, Mail, Send } f
 import { getCatalog } from "@/lib/catalog";
 import { productPath } from "@/lib/data";
 import { getPlatformSeo } from "@/lib/seo";
-import { breadcrumbLd, faqLd, productLd } from "@/lib/schema";
+import { breadcrumbLd, faqLd } from "@/lib/schema";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ContactFab } from "@/components/ContactFab";
@@ -37,10 +37,9 @@ export async function generateMetadata({ params }: PageProps<"/credits/[platform
   if (!data) return {};
   const { product: p, provider } = data;
   const title = `Buy ${p.credit} ${provider.short} Credits — ${provider.short} Credit Account`;
-  const off = p.compareAt && p.compareAt > p.price ? ` (${Math.round((1 - p.price / p.compareAt) * 100)}% off)` : "";
   const description = p.comingSoon
     ? `${p.credit} ${provider.name} credit accounts are coming soon. Join the waitlist to get first access and launch pricing.`
-    : `Buy a ready-to-use ${provider.name} account with ${p.credit} in credits for $${p.price.toLocaleString("en-US")}${off}. Pay with USDT, instant delivery, 7-day replacement.`;
+    : `Buy a ready-to-use ${provider.name} account with ${p.credit} in credits at a discount. Pay with USDT, instant delivery, 7-day replacement. DM for today’s price.`;
   const path = productPath(p);
   return {
     title,
@@ -57,7 +56,6 @@ export default async function ProductPage({ params }: PageProps<"/credits/[platf
   if (!data) notFound();
   const { product: p, provider, siblings } = data;
   const seo = getPlatformSeo(provider.id, provider.name, provider.short);
-  const off = p.compareAt && p.compareAt > p.price ? Math.round((1 - p.price / p.compareAt) * 100) : 0;
 
   const included = [
     { icon: KeyRound, text: `Ready-to-use ${provider.short} account with ${p.credit} in credits applied` },
@@ -68,7 +66,7 @@ export default async function ProductPage({ params }: PageProps<"/credits/[platf
   const specs: [string, string][] = [
     ["Platform", provider.name],
     ["Credit balance", p.credit],
-    ["Price", p.comingSoon ? "Announced at launch" : `$${p.price.toLocaleString("en-US")}`],
+    ["Price", p.comingSoon ? "Announced at launch" : "On request — DM us on Telegram"],
     ["Validity", p.validity || "—"],
     ["Delivery", "Instant, via Telegram"],
     ["Payment", "USDT — TRC20, BEP20 or ERC20"],
@@ -80,7 +78,6 @@ export default async function ProductPage({ params }: PageProps<"/credits/[platf
     <>
       <JsonLd
         data={[
-          { "@context": "https://schema.org", ...productLd(p, provider) },
           breadcrumbLd([
             { name: "Home", path: "/" },
             { name: "Credits", path: "/credits" },
@@ -119,9 +116,10 @@ export default async function ProductPage({ params }: PageProps<"/credits/[platf
                   <span className="rounded-full bg-[#ff8a5c]/15 px-2.5 py-0.5 text-xs font-semibold text-[#ff8a5c]">Coming soon</span>
                 ) : (
                   <>
-                    <span className="font-display text-xl font-semibold text-white">${p.price.toLocaleString("en-US")}</span>
-                    {p.compareAt != null && <span className="text-white/50 line-through">${p.compareAt.toLocaleString("en-US")}</span>}
-                    {off > 0 && <span className="rounded-md bg-teal/15 px-2 py-0.5 text-xs font-semibold text-teal">-{off}%</span>}
+                    <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${p.inStock ? "bg-teal/15 text-teal" : "bg-amber/15 text-amber"}`}>
+                      {p.inStock ? "Available" : "Restocking"}
+                    </span>
+                    <span className="text-white/60">Price on request</span>
                     {p.badge && <span className="rounded-full border border-lime/30 bg-lime/10 px-2.5 py-0.5 text-xs font-semibold text-lime">{p.badge}</span>}
                   </>
                 )}
@@ -196,7 +194,7 @@ export default async function ProductPage({ params }: PageProps<"/credits/[platf
                 {siblings.map((s) => (
                   <Link key={s.id} href={productPath(s)} className="group glass flex flex-col rounded-2xl p-5 transition hover:border-white/20">
                     <span className="font-display text-2xl font-bold text-white">{s.credit}</span>
-                    <span className="mt-1 text-sm text-white/60">{s.comingSoon ? "Coming soon" : `$${s.price.toLocaleString("en-US")}`}</span>
+                    <span className="mt-1 text-sm text-white/60">{s.comingSoon ? "Coming soon" : "Price on request"}</span>
                     <span className="mt-4 flex items-center gap-1 text-sm font-semibold" style={{ color: provider.color }}>
                       View <ArrowRight className="size-4 transition group-hover:translate-x-1" />
                     </span>
@@ -210,8 +208,8 @@ export default async function ProductPage({ params }: PageProps<"/credits/[platf
             <h2 className="font-display text-2xl font-bold text-white">How ordering works</h2>
             <ol className="mt-6 grid gap-4 md:grid-cols-3">
               {[
-                { t: "Send your order", d: "Tap “Continue on Telegram” — your order details are pre-filled in the chat." },
-                { t: "Pay with USDT", d: "We confirm stock and share the payment address for your chosen network." },
+                { t: "Send your order", d: "Tap “Get price on Telegram” — your order details are pre-filled in the chat." },
+                { t: "Get your price & pay", d: "We confirm availability, quote today’s price and share the USDT address for your network." },
                 { t: "Receive your account", d: "Login details are delivered right after your payment confirms on-chain." },
               ].map((s, i) => (
                 <li key={s.t} className="glass rounded-2xl p-5">
@@ -248,7 +246,7 @@ export default async function ProductPage({ params }: PageProps<"/credits/[platf
               <h2 className="font-display text-xl font-bold text-white">Not sure this is the right pack?</h2>
               <ul className="mt-4 space-y-3 text-sm">
                 <li><Link href="/tools/credit-calculator" className="flex items-center gap-1.5 text-lime underline underline-offset-2">Calculate how long {p.credit} lasts <ArrowRight className="size-4" /></Link></li>
-                <li><Link href="/compare" className="flex items-center gap-1.5 text-lime underline underline-offset-2">Compare AWS, Azure, GCP & OpenAI <ArrowRight className="size-4" /></Link></li>
+                <li><Link href="/compare" className="flex items-center gap-1.5 text-lime underline underline-offset-2">Compare all platforms <ArrowRight className="size-4" /></Link></li>
                 <li><Link href="/contact" className="flex items-center gap-1.5 text-lime underline underline-offset-2">Need a custom amount? Talk to us <ArrowRight className="size-4" /></Link></li>
               </ul>
             </div>

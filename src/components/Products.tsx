@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { PackageX, ShoppingCart, Sparkles } from "lucide-react";
+import { MessageCircle, ShoppingCart, Sparkles } from "lucide-react";
 import { productPath, type Catalog, type Product, type Provider } from "@/lib/data";
 import { ProviderIcon } from "./ProviderIcon";
 import { SectionHeading } from "./Reveal";
@@ -11,10 +11,8 @@ import { WaitlistForm } from "./WaitlistForm";
 
 export const FILTER_EVENT = "catalog:filter";
 
-export function ProductCard({ p, prov, maxStock }: { p: Product; prov?: Provider; maxStock: number }) {
-  const off = p.compareAt ? Math.round((1 - p.price / p.compareAt) * 100) : 0;
-  const soldOut = !p.comingSoon && p.stock === 0;
-  const low = !soldOut && !p.comingSoon && p.stock < 10;
+export function ProductCard({ p, prov }: { p: Product; prov?: Provider }) {
+  const soldOut = !p.comingSoon && !p.inStock;
   const platform = prov?.short ?? p.provider.toUpperCase();
 
   return (
@@ -65,40 +63,23 @@ export function ProductCard({ p, prov, maxStock }: { p: Product; prov?: Provider
         </>
       ) : (
         <>
-          <div className="mt-6 flex items-end gap-2">
-            <span className="font-display text-2xl font-semibold text-white">${p.price.toLocaleString("en-US")}</span>
-            {p.compareAt != null && <span className="pb-0.5 text-sm text-white/50 line-through">${p.compareAt.toLocaleString("en-US")}</span>}
-            {off > 0 && <span className="ml-auto rounded-md bg-teal/15 px-2 py-0.5 text-xs font-semibold text-teal">-{off}%</span>}
+          <div className="mt-6 flex items-center justify-between gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.02] px-4 py-3">
+            <span className="flex items-center gap-2 text-sm text-white/70">
+              <MessageCircle className="size-4 text-lime" /> Price on request
+            </span>
+            <span className={`flex items-center gap-1.5 text-xs font-medium ${soldOut ? "text-white/50" : "text-teal"}`}>
+              <span className={`size-1.5 rounded-full ${soldOut ? "bg-white/40" : "animate-pulse bg-teal"}`} />
+              {soldOut ? "Restocking" : "Available"}
+            </span>
           </div>
 
-          <div className="mt-4">
-            <span className={`text-xs ${soldOut ? "text-red-400" : low ? "text-amber" : "text-white/60"}`}>
-              {soldOut ? "Sold out" : low ? `Only ${p.stock} left` : `${p.stock} in stock`}
-            </span>
-            <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-white/8">
-              <motion.div
-                initial={{ width: 0 }}
-                whileInView={{ width: `${Math.min(100, (p.stock / maxStock) * 100)}%` }}
-                viewport={{ once: true }}
-                transition={{ duration: 1.2, ease: "easeOut" }}
-                className={`h-full rounded-full ${low ? "bg-amber" : "bg-gradient-to-r from-lime to-teal"}`}
-              />
-            </div>
-          </div>
-
-          {soldOut ? (
-            <span className="mt-6 flex cursor-not-allowed items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] py-3 text-sm font-semibold text-white opacity-40">
-              <PackageX className="size-4" /> Sold out
-            </span>
-          ) : (
-            <Link
-              href={productPath(p)}
-              className="mt-6 flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] py-3 text-sm font-semibold text-white transition group-hover:border-lime group-hover:bg-lime group-hover:text-ink"
-              aria-label={`Buy ${p.credit} ${platform} credit account`}
-            >
-              <ShoppingCart className="size-4" /> Buy
-            </Link>
-          )}
+          <Link
+            href={productPath(p)}
+            className="mt-6 flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] py-3 text-sm font-semibold text-white transition group-hover:border-lime group-hover:bg-lime group-hover:text-ink"
+            aria-label={`Buy ${p.credit} ${platform} credit account`}
+          >
+            <ShoppingCart className="size-4" /> Buy
+          </Link>
         </>
       )}
     </motion.article>
@@ -110,7 +91,7 @@ export function Products({
   fixedProvider,
   eyebrow = "Pricing",
   title,
-  sub = "Transparent pricing. Live stock. Instant delivery.",
+  sub = "From $1K to $100K in credits. DM us for today’s price — instant delivery.",
 }: {
   catalog: Catalog;
   fixedProvider?: string;
@@ -130,7 +111,6 @@ export function Products({
 
   const list = useMemo(() => (filter === "all" ? products : products.filter((p) => p.provider === filter)), [filter, products]);
   const tabs = [{ id: "all", label: "All" }, ...providers.filter((p) => !p.comingSoon).map((p) => ({ id: p.id, label: p.short }))];
-  const maxStock = Math.max(10, ...products.map((p) => p.stock));
 
   return (
     <section id="products" className="relative scroll-mt-24 py-20 sm:py-28">
@@ -170,7 +150,7 @@ export function Products({
         <motion.div layout className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {list.map((p) => (
-              <ProductCard key={p.id} p={p} prov={providers.find((x) => x.id === p.provider)} maxStock={maxStock} />
+              <ProductCard key={p.id} p={p} prov={providers.find((x) => x.id === p.provider)} />
             ))}
           </AnimatePresence>
         </motion.div>

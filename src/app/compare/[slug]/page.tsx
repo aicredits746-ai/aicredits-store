@@ -42,7 +42,7 @@ function Packs({ prov, products }: { prov: Provider; products: Product[] }) {
             <Link href={productPath(p)} className="group flex items-center justify-between py-3 text-sm">
               <span className="font-medium text-white">{p.credit}</span>
               <span className="flex items-center gap-2 text-white/70">
-                {p.comingSoon ? "Coming soon" : `$${p.price.toLocaleString("en-US")}`}
+                {p.comingSoon ? "Coming soon" : "Get price"}
                 <ArrowRight className="size-3.5 transition group-hover:translate-x-1 group-hover:text-lime" />
               </span>
             </Link>
@@ -140,7 +140,7 @@ export default async function ComparisonPage({ params }: PageProps<"/compare/[sl
       </section>
 
       <section className="mt-12">
-        <h2 className="font-display text-2xl font-bold text-white">Credit packs & prices</h2>
+        <h2 className="font-display text-2xl font-bold text-white">Credit packs available</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           <Packs prov={A} products={products} />
           <Packs prov={B} products={products} />

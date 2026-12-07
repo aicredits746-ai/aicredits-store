@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: `${site.name} sells ready-to-use AWS, Azure, Google Cloud and OpenAI credit accounts. Paid in USDT, delivered fast, backed by a 7-day replacement guarantee.`,
+  description: `${site.name} sells ready-to-use AWS, Azure, Google Cloud, OpenAI and MongoDB Atlas credit accounts. Paid in USDT, delivered fast, backed by a 7-day replacement guarantee.`,
   alternates: { canonical: "/about" },
   openGraph: { title: `About ${site.name}`, url: "/about" },
 };
@@ -28,8 +28,8 @@ export default function AboutPage() {
       title={<>About <span className="text-gradient">{site.name}</span></>}
       intro={
         <p>
-          We help developers, startups and agencies cut cloud and AI costs with discounted credit accounts for AWS, Microsoft Azure, Google Cloud and
-          OpenAI — with Claude coming soon.
+          We help developers, startups and agencies cut cloud and AI costs with discounted credit accounts for AWS, Microsoft Azure, Google Cloud,
+          OpenAI and MongoDB Atlas — from $1K to $100K in credits, with Claude coming soon.
         </p>
       }
       after={<CtaBand />}
@@ -76,8 +76,8 @@ export default function AboutPage() {
       <section className="mt-16 mb-16 rounded-3xl border border-white/10 bg-white/[0.02] p-6 sm:p-8">
         <h2 className="font-display text-xl font-bold text-white">Independent seller</h2>
         <p className="mt-3 leading-relaxed text-white/60">
-          {site.name} is independent and is not affiliated with, endorsed by or sponsored by Amazon Web Services, Microsoft, Google, OpenAI or
-          Anthropic. All trademarks belong to their respective owners. Please read our <Link href="/terms" className="text-lime underline underline-offset-2">terms</Link> and{" "}
+          {site.name} is independent and is not affiliated with, endorsed by or sponsored by Amazon Web Services, Microsoft, Google, OpenAI,
+          MongoDB or Anthropic. All trademarks belong to their respective owners. Please read our <Link href="/terms" className="text-lime underline underline-offset-2">terms</Link> and{" "}
           <Link href="/refund-policy" className="text-lime underline underline-offset-2">refund policy</Link> before ordering.
         </p>
       </section>

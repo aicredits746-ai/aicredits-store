@@ -6,7 +6,7 @@ import { Search, SlidersHorizontal, X } from "lucide-react";
 import type { Catalog } from "@/lib/data";
 import { ProductCard } from "./Products";
 
-type Sort = "featured" | "price-asc" | "price-desc" | "credit-desc" | "discount";
+type Sort = "featured" | "credit-asc" | "credit-desc";
 const creditValue = (label: string) => Number(label.replace(/\D/g, "")) || 0;
 
 export function ProductsExplorer({ catalog }: { catalog: Catalog }) {
@@ -15,23 +15,18 @@ export function ProductsExplorer({ catalog }: { catalog: Catalog }) {
   const [platform, setPlatform] = useState("all");
   const [sort, setSort] = useState<Sort>("featured");
   const [inStock, setInStock] = useState(false);
-  const maxStock = Math.max(10, ...products.map((p) => p.stock));
 
   const list = useMemo(() => {
     const term = q.trim().toLowerCase();
     let r = products.filter((p) => {
       if (platform !== "all" && p.provider !== platform) return false;
-      if (inStock && (p.comingSoon || p.stock === 0)) return false;
+      if (inStock && (p.comingSoon || !p.inStock)) return false;
       if (!term) return true;
       const prov = providers.find((x) => x.id === p.provider);
       return [p.title, p.credit, prov?.name, prov?.short, p.badge].filter(Boolean).join(" ").toLowerCase().includes(term);
     });
-    const disc = (p: (typeof r)[number]) => (p.compareAt ? 1 - p.price / p.compareAt : 0);
-    const live = (p: (typeof r)[number]) => (p.comingSoon ? 1 : 0);
-    if (sort === "price-asc") r = [...r].sort((a, b) => live(a) - live(b) || a.price - b.price);
-    if (sort === "price-desc") r = [...r].sort((a, b) => live(a) - live(b) || b.price - a.price);
+    if (sort === "credit-asc") r = [...r].sort((a, b) => creditValue(a.credit) - creditValue(b.credit));
     if (sort === "credit-desc") r = [...r].sort((a, b) => creditValue(b.credit) - creditValue(a.credit));
-    if (sort === "discount") r = [...r].sort((a, b) => disc(b) - disc(a));
     return r;
   }, [products, providers, q, platform, sort, inStock]);
 
@@ -64,10 +59,8 @@ export function ProductsExplorer({ catalog }: { catalog: Catalog }) {
           <label htmlFor="product-sort" className="sr-only">Sort by</label>
           <select id="product-sort" value={sort} onChange={(e) => setSort(e.target.value as Sort)} className={field}>
             <option value="featured">Featured</option>
-            <option value="price-asc">Price: low to high</option>
-            <option value="price-desc">Price: high to low</option>
-            <option value="credit-desc">Credit: highest first</option>
-            <option value="discount">Biggest discount</option>
+            <option value="credit-asc">Credits: low to high</option>
+            <option value="credit-desc">Credits: high to low</option>
           </select>
           <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-white/10 px-3.5 py-2.5 text-sm text-white/75 select-none">
             <input type="checkbox" checked={inStock} onChange={(e) => setInStock(e.target.checked)} className="accent-[var(--lime)]" />
@@ -98,7 +91,7 @@ export function ProductsExplorer({ catalog }: { catalog: Catalog }) {
       <motion.div layout className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {list.map((p) => (
-            <ProductCard key={p.id} p={p} prov={providers.find((x) => x.id === p.provider)} maxStock={maxStock} />
+            <ProductCard key={p.id} p={p} prov={providers.find((x) => x.id === p.provider)} />
           ))}
         </AnimatePresence>
       </motion.div>

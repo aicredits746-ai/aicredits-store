@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Check, ChevronRight, Minus } from "lucide-react";
+import { ArrowRight, Check, ChevronRight } from "lucide-react";
 import { getCatalog } from "@/lib/catalog";
-import { creditValue, productPath } from "@/lib/data";
+import { creditRange, creditValue, productPath } from "@/lib/data";
 import { comparisons, profiles } from "@/lib/content";
 import { breadcrumbLd, faqLd } from "@/lib/schema";
 import { Navbar } from "@/components/Navbar";
@@ -16,13 +16,13 @@ import { CtaBand } from "@/components/Footer";
 export const metadata: Metadata = {
   title: "AWS vs Azure vs Google Cloud vs OpenAI Credits — Compare",
   description:
-    "Compare AWS, Azure, Google Cloud and OpenAI credit accounts side by side: credit amounts, prices, cost per $1 of credit, AI services and which platform suits your workload.",
+    "Compare AWS, Azure, Google Cloud, OpenAI and MongoDB Atlas credit accounts side by side: credit amounts, validity, AI services and which platform suits your workload.",
   alternates: { canonical: "/compare" },
-  openGraph: { title: "Compare AWS, Azure, GCP & OpenAI Credits", url: "/compare" },
+  openGraph: { title: "Compare AWS, Azure, GCP, OpenAI & MongoDB Credits", url: "/compare" },
 };
 
 const faqs = [
-  { q: "Which is cheaper: AWS, Azure or Google Cloud credits?", a: "It depends on the pack. Use the cost-per-$1 table on this page — it shows exactly how much you pay for each dollar of credit across every platform and amount." },
+  { q: "Which credits give the best value?", a: "Larger packs usually work out cheaper per dollar of credit on every platform. Message us on Telegram with the platform and amount you need and we’ll quote today’s best price." },
   { q: "Which credits are best for AI workloads?", a: "For GPT models directly, OpenAI credits. For GPT inside a cloud environment, Azure (Azure OpenAI Service). For Gemini and data-heavy ML, Google Cloud. For Claude, Llama and other models via one API, AWS Bedrock." },
   { q: "Can I buy credits on more than one platform?", a: "Yes. Many teams run workloads across clouds. Request a bulk quote for a combined order and volume pricing." },
 ];
@@ -31,23 +31,23 @@ export default async function ComparePage() {
   const { providers, products } = await getCatalog();
   const live = providers.filter((p) => !p.comingSoon);
   const rows = products
-    .filter((p) => !p.comingSoon && p.price > 0)
-    .map((p) => ({ p, prov: providers.find((x) => x.id === p.provider)!, per: p.price / (creditValue(p) || 1) }))
-    .sort((a, b) => a.per - b.per);
+    .filter((p) => !p.comingSoon)
+    .map((p) => ({ p, prov: providers.find((x) => x.id === p.provider)! }))
+    .sort((a, b) => a.prov.short.localeCompare(b.prov.short) || creditValue(a.p) - creditValue(b.p));
 
   const stat = (id: string) => {
     const items = products.filter((p) => p.provider === id);
     const sellable = items.filter((p) => !p.comingSoon);
     return {
       amounts: items.map((p) => p.credit + (p.comingSoon ? " (soon)" : "")).join(", ") || "—",
-      from: sellable.length ? `$${Math.min(...sellable.map((p) => p.price)).toLocaleString("en-US")}` : "—",
+      range: creditRange(sellable) ?? "—",
       max: items.length ? items.map((p) => p.credit).sort((a, b) => (Number(b.replace(/\D/g, "")) || 0) - (Number(a.replace(/\D/g, "")) || 0))[0] : "—",
       validity: [...new Set(items.map((p) => p.validity).filter(Boolean))].join(" / ") || "—",
     };
   };
   const tableRows: [string, (id: string) => React.ReactNode][] = [
     ["Credit amounts", (id) => stat(id).amounts],
-    ["Starting price", (id) => stat(id).from],
+    ["Credit range", (id) => stat(id).range],
     ["Largest pack", (id) => stat(id).max],
     ["Validity", (id) => stat(id).validity],
     ["Best for", (id) => profiles[id]?.bestFor ?? "—"],
@@ -73,7 +73,7 @@ export default async function ComparePage() {
             Compare <span className="text-gradient">cloud &amp; AI credits</span>
           </h1>
           <p className="mt-4 max-w-2xl text-white/60 sm:text-lg">
-            AWS vs Azure vs Google Cloud vs OpenAI — credit amounts, prices and what each platform is best at, side by side.
+            AWS vs Azure vs Google Cloud vs OpenAI vs MongoDB Atlas — credit amounts and what each platform is best at, side by side.
           </p>
 
           {/* Platform comparison table */}
@@ -118,39 +118,36 @@ export default async function ComparePage() {
             </div>
           </section>
 
-          {/* Cost per $1 */}
+          {/* Every pack */}
           <section className="mt-16">
-            <h2 className="font-display text-2xl font-bold text-white">Cost per $1 of credit</h2>
-            <p className="mt-2 text-white/60">Every pack ranked by how much you pay for each dollar of credit — lower is better.</p>
+            <h2 className="font-display text-2xl font-bold text-white">Every credit pack</h2>
+            <p className="mt-2 text-white/60">All platforms and amounts in one place. Prices are shared on request — DM us for today’s rate.</p>
             <div className="glass mt-6 overflow-x-auto rounded-3xl">
               <table className="w-full min-w-[620px] text-sm">
                 <thead>
                   <tr className="border-b border-white/[0.08] text-left text-white/60">
                     <th scope="col" className="px-5 py-4 font-medium">Credit pack</th>
-                    <th scope="col" className="px-5 py-4 font-medium">Price</th>
-                    <th scope="col" className="px-5 py-4 font-medium">Cost per $1</th>
+                    <th scope="col" className="px-5 py-4 font-medium">Validity</th>
                     <th scope="col" className="px-5 py-4 font-medium">Availability</th>
                     <th scope="col" className="px-5 py-4"><span className="sr-only">Buy</span></th>
                   </tr>
                 </thead>
                 <tbody>
-                  {rows.map(({ p, prov, per }, i) => (
+                  {rows.map(({ p, prov }) => (
                     <tr key={p.id} className="border-b border-white/[0.05] last:border-0">
                       <td className="px-5 py-3.5">
                         <span className="flex items-center gap-3">
                           <ProviderIcon id={prov.id} color={prov.color} className="size-5" />
                           <span className="font-medium text-white">{p.credit} {prov.short}</span>
-                          {i === 0 && <span className="rounded-full bg-lime/15 px-2 py-0.5 text-[11px] font-semibold text-lime">Best value</span>}
                         </span>
                       </td>
-                      <td className="px-5 py-3.5 text-white/85">${p.price.toLocaleString("en-US")}</td>
-                      <td className="px-5 py-3.5 font-mono text-white">${per.toFixed(3)}</td>
+                      <td className="px-5 py-3.5 text-white/80">{p.validity || "—"}</td>
                       <td className="px-5 py-3.5">
-                        {p.stock > 0 ? <span className="text-teal">In stock</span> : <span className="flex items-center gap-1 text-white/50"><Minus className="size-3.5" /> Sold out</span>}
+                        {p.inStock ? <span className="text-teal">Available</span> : <span className="text-amber">Restocking</span>}
                       </td>
                       <td className="px-5 py-3.5 text-right">
                         <Link href={productPath(p)} className="inline-flex items-center gap-1 font-semibold text-lime">
-                          Buy <ArrowRight className="size-4" />
+                          Get price <ArrowRight className="size-4" />
                         </Link>
                       </td>
                     </tr>

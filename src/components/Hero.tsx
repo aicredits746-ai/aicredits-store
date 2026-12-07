@@ -77,7 +77,7 @@ export function Hero({ catalog }: { catalog: Catalog }) {
             animate="show"
             className="font-display mt-6 text-[2.6rem] leading-[1.02] font-bold tracking-tight text-white sm:text-6xl lg:text-[4.4rem]"
           >
-            <span className="sr-only">Buy AWS, Azure, Google Cloud &amp; OpenAI credits</span>
+            <span className="sr-only">Buy AWS, Azure, Google Cloud, OpenAI &amp; MongoDB credits</span>
             <span aria-hidden>Power your stack with</span>
             <span aria-hidden className="relative mt-1 block h-[1.12em] overflow-hidden">
               <AnimatePresence mode="popLayout">
@@ -103,7 +103,7 @@ export function Hero({ catalog }: { catalog: Catalog }) {
             animate="show"
             className="mt-6 max-w-lg text-base leading-relaxed text-white/60 sm:text-lg"
           >
-            Ready-to-use AWS, Azure, Google Cloud &amp; OpenAI credit accounts at up to{" "}
+            Ready-to-use AWS, Azure, Google Cloud, OpenAI &amp; MongoDB credit accounts — from $1K to $100K, at up to{" "}
             <span className="text-white">40% off</span>. Pay with crypto, delivered to your inbox in minutes.
           </motion.p>
 
