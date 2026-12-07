@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { MessageCircle, ShoppingCart, Sparkles } from "lucide-react";
+import { MessageCircle, Send, ShoppingCart, Sparkles } from "lucide-react";
+import { site } from "@/lib/site";
+import { track } from "@/lib/analytics";
 import { productPath, type Catalog, type Product, type Provider } from "@/lib/data";
 import { ProviderIcon } from "./ProviderIcon";
 import { SectionHeading } from "./Reveal";
@@ -13,6 +15,8 @@ export const FILTER_EVENT = "catalog:filter";
 
 export function ProductCard({ p, prov }: { p: Product; prov?: Provider }) {
   const soldOut = !p.comingSoon && !p.inStock;
+  const dmText = `Hi! I'm interested in the ${p.credit} ${prov?.short ?? p.provider.toUpperCase()} credit account. What's today's price?`;
+  const dmHref = `${site.telegram}${site.telegramUser ? `?text=${encodeURIComponent(dmText)}` : ""}`;
   const platform = prov?.short ?? p.provider.toUpperCase();
 
   return (
@@ -73,13 +77,25 @@ export function ProductCard({ p, prov }: { p: Product; prov?: Provider }) {
             </span>
           </div>
 
-          <Link
-            href={productPath(p)}
-            className="mt-6 flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] py-3 text-sm font-semibold text-white transition group-hover:border-lime group-hover:bg-lime group-hover:text-ink"
-            aria-label={`Buy ${p.credit} ${platform} credit account`}
-          >
-            <ShoppingCart className="size-4" /> Buy
-          </Link>
+          <div className="mt-6 grid grid-cols-2 gap-2">
+            <Link
+              href={productPath(p)}
+              className="flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] py-3 text-sm font-semibold text-white transition group-hover:border-lime group-hover:bg-lime group-hover:text-ink"
+              aria-label={`Buy ${p.credit} ${platform} credit account`}
+            >
+              <ShoppingCart className="size-4" /> Buy
+            </Link>
+            <a
+              href={dmHref}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => track("generate_lead", { method: "card_dm", item: p.id })}
+              className="flex items-center justify-center gap-2 rounded-xl border border-teal/30 bg-teal/10 py-3 text-sm font-semibold text-teal transition hover:border-teal hover:bg-teal hover:text-ink"
+              aria-label={`DM us on Telegram about ${p.credit} ${platform} credits`}
+            >
+              <Send className="size-4" /> DM
+            </a>
+          </div>
         </>
       )}
     </motion.article>

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const values = [
   { icon: Target, t: "Just the credits", d: "We don’t sell hosting or resell cloud services — only ready-to-use credit accounts, so you can build on the platform you already trust." },
   { icon: BadgeCheck, t: "Checked before delivery", d: "Every account is checked for a working login and the advertised credit balance before it’s handed over." },
-  { icon: Bolt, t: "Fast delivery", d: "Most orders are delivered within minutes of payment confirming, and always within 8 hours." },
+  { icon: Bolt, t: "Fast delivery", d: "Most orders are delivered within minutes of payment confirming." },
   { icon: ShieldCheck, t: "Replacement guarantee", d: "If an account doesn’t work as described, we replace it or refund you." },
   { icon: Coins, t: "Simple crypto payment", d: "Pay with USDT on TRC20, BEP20 or ERC20 — no cards, no sign-up, no paperwork." },
   { icon: LifeBuoy, t: "Real humans on Telegram", d: "Talk to us before, during and after your order. Bulk and custom orders welcome." },

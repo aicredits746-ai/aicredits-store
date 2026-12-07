@@ -26,7 +26,6 @@ export function Hero({ catalog }: { catalog: Catalog }) {
   const stats = [
     { value: 10000, prefix: "", suffix: "+", label: "Orders delivered" },
     { value: products.length, prefix: "", suffix: "", label: "Credit packs" },
-    { value: 8, prefix: "≤", suffix: "h", label: "Delivery time" },
   ];
   const [idx, setIdx] = useState(0);
   useEffect(() => {
@@ -67,7 +66,7 @@ export function Hero({ catalog }: { catalog: Catalog }) {
             className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] py-1.5 pr-3.5 pl-1.5 text-xs text-white/70 sm:text-sm"
           >
             <span className="rounded-full bg-lime/15 px-2 py-0.5 text-[11px] font-semibold text-lime">NEW</span>
-            OpenAI credits now live · Claude coming soon
+            MongoDB credits now live · Claude coming soon
           </motion.a>
 
           <motion.h1
@@ -149,7 +148,7 @@ export function Hero({ catalog }: { catalog: Catalog }) {
             variants={fadeUp}
             initial="hidden"
             animate="show"
-            className="mt-12 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-white/8 pt-8 sm:grid-cols-3"
+            className="mt-12 grid max-w-md grid-cols-2 gap-x-6 gap-y-6 border-t border-white/8 pt-8"
           >
             {stats.map((s) => (
               <div key={s.label}>

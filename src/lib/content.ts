@@ -316,7 +316,7 @@ export const faqGroups: { title: string; items: { q: string; a: string }[] }[] =
   {
     title: "Delivery",
     items: [
-      { q: "How fast is delivery?", a: "Usually within minutes of your payment confirming, and always within 8 hours." },
+      { q: "How fast is delivery?", a: "Usually within minutes of your payment confirming on-chain." },
       { q: "What do I receive?", a: "Login details for a ready-to-use account with the credit balance already applied, delivered on Telegram (and by email if you provide one)." },
       { q: "What should I do after delivery?", a: "Sign in, change the password, enable multi-factor authentication, and check the credit balance in the billing section. Then start building." },
     ],

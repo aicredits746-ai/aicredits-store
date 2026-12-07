@@ -85,7 +85,7 @@ export const fallbackCatalog: Catalog = {
 export const faqs = [
   {
     q: "How fast is delivery?",
-    a: "Your credit account details are delivered within minutes of your payment confirming on-chain. Every order is fulfilled within 8 hours at most.",
+    a: "Your credit account details are delivered within minutes of your payment confirming on-chain.",
   },
   {
     q: "Which payment methods do you accept?",
