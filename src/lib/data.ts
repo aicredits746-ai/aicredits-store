@@ -13,6 +13,7 @@ export type Provider = {
 
 export type Product = {
   id: string;
+  slug: string;
   provider: string;
   title: string;
   credit: string;
@@ -27,8 +28,19 @@ export type Product = {
 
 export type Catalog = { providers: Provider[]; products: Product[] };
 
+/** "$25,000" → "25k-credits", "$2,500" → "2500-credits" */
+export function creditSlug(label: string) {
+  const n = Number(label.replace(/\D/g, "")) || 0;
+  return `${n >= 1000 && n % 1000 === 0 ? `${n / 1000}k` : n}-credits`;
+}
+
+/** Numeric credit value, e.g. "$25,000" → 25000. */
+export const creditValue = (p: Pick<Product, "credit">) => Number(p.credit.replace(/[^0-9.]/g, "")) || 0;
+
+export const productPath = (p: Pick<Product, "provider" | "slug">) => `/credits/${p.provider}/${p.slug}`;
+
 const P = (id: string, provider: string, title: string, credit: string, price: number, compareAt: number | null, stock: number, validity: string, badge: string | null = null, comingSoon = false): Product => ({
-  id, provider, title, credit, description: "", price, compareAt, stock, validity, badge, comingSoon,
+  id, slug: creditSlug(credit), provider, title, credit, description: "", price, compareAt, stock, validity, badge, comingSoon,
 });
 
 export const fallbackCatalog: Catalog = {

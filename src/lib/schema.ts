@@ -1,5 +1,5 @@
 // schema.org structured data builders (rendered as JSON-LD for rich results).
-import type { Product, Provider } from "./data";
+import { productPath, type Product, type Provider } from "./data";
 import { abs, site } from "./site";
 
 type Json = Record<string, unknown>;
@@ -33,7 +33,7 @@ function availability(p: Product) {
 
 export function productLd(p: Product, prov: Provider | undefined): Json {
   const platform = prov?.short ?? p.provider.toUpperCase();
-  const url = abs(`/credits/${p.provider}`);
+  const url = abs(productPath(p));
   return {
     "@type": "Product",
     name: `${p.credit} ${platform} Credit Account`,

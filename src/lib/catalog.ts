@@ -42,6 +42,7 @@ export async function getCatalog(): Promise<Catalog> {
     })),
     products: prod.data.map((p) => ({
       id: p.id,
+      slug: p.slug,
       provider: p.provider_id,
       title: p.title,
       credit: p.credit_label,

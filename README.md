@@ -3,8 +3,13 @@
 Next.js 16 (App Router) + Tailwind v4 + Motion + Supabase.
 
 - `/` — storefront (reads platforms/products/stock from Supabase, cached; falls back to demo data if Supabase isn't configured)
-- `/credits/[platform]` — SEO landing page per platform (AWS, Azure, GCP, OpenAI, Claude)
-- `/checkout/[product]` — checkout → hands the order to Telegram (noindex)
+- `/products` — all credit packs with search, platform filter and sorting
+- `/credits` — platform hub; `/credits/[platform]` — SEO landing page per platform
+- `/credits/[platform]/[slug]` — product page with checkout → hands the order to Telegram (slug is editable in admin)
+- `/compare`, `/compare/[slug]` — comparison table, cost per $1, head-to-head pages (content in `src/lib/content.ts`)
+- `/use-cases`, `/use-cases/[slug]` — "best credits for…" pages (content in `src/lib/content.ts`)
+- `/tools/credit-calculator` — how long a pack lasts / which pack to buy
+- `/faq`, `/about`, `/contact` (contact form saves to `leads`)
 - `/guides`, `/guides/[slug]` — SEO guides (content in `src/lib/guides.ts`)
 - `/terms`, `/privacy`, `/refund-policy` — legal pages (**review before launch**)
 - `/admin` — dashboard, orders, leads, inventory, products, platforms, waitlist
@@ -47,6 +52,7 @@ Next.js 16 (App Router) + Tailwind v4 + Motion + Supabase.
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | yes | Database + admin login |
 | `NEXT_PUBLIC_TELEGRAM_USERNAME` | yes | All Telegram / checkout buttons |
 | `NEXT_PUBLIC_SITE_URL` | yes (prod) | Canonical URLs + sitemap |
+| `NEXT_PUBLIC_SUPPORT_EMAIL` | optional | Email shown on /contact |
 | `NEXT_PUBLIC_GA_ID` | optional | GA4; leads are sent as `generate_lead` events |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `NEXT_PUBLIC_BING_SITE_VERIFICATION` | optional | Search Console / Bing verification |
 

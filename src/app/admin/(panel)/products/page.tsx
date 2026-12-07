@@ -57,7 +57,10 @@ export default async function ProductsPage() {
                               {p.credit_label} {p.title}
                             </div>
                             <div className="text-xs text-white/40">
-                              {prov?.name} {p.badge && `· ${p.badge}`}
+                              {prov?.name} {p.badge && `· ${p.badge}`} ·{" "}
+                              <Link href={`/credits/${p.provider_id}/${p.slug}`} target="_blank" className="hover:text-lime">
+                                /{p.slug}
+                              </Link>
                             </div>
                           </div>
                         </div>

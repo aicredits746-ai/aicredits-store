@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { updateTag } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
 import { CATALOG_TAG } from "@/lib/catalog";
+import { creditSlug } from "@/lib/data";
 import { createSessionClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 
@@ -39,6 +40,9 @@ export async function signOut() {
 
 /* ───────────── Products ───────────── */
 
+const slugify = (v: string) =>
+  v.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
+
 export async function saveProduct(_: ActionState, fd: FormData): Promise<ActionState> {
   const { db } = await requireAdmin();
   const id = str(fd, "id");
@@ -46,6 +50,7 @@ export async function saveProduct(_: ActionState, fd: FormData): Promise<ActionS
     provider_id: str(fd, "provider_id"),
     title: str(fd, "title"),
     credit_label: str(fd, "credit_label"),
+    slug: slugify(str(fd, "slug")) || creditSlug(str(fd, "credit_label")),
     description: str(fd, "description"),
     price: num(fd, "price"),
     compare_at: num(fd, "compare_at"),
@@ -59,7 +64,9 @@ export async function saveProduct(_: ActionState, fd: FormData): Promise<ActionS
   if (!row.provider_id || !row.title || !row.credit_label || row.price == null || Number.isNaN(row.price)) {
     return fail("Platform, title, credit amount and price are required.");
   }
+  if (!row.slug) return fail("URL slug is required.");
   const { error } = id ? await db.from("products").update(row).eq("id", id) : await db.from("products").insert(row);
+  if (error?.code === "23505") return fail(`Another ${row.provider_id} product already uses the URL "${row.slug}".`);
   return error ? fail(error.message) : ok(id ? "Product updated." : "Product created.");
 }
 

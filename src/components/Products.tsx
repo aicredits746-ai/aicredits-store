@@ -4,14 +4,14 @@ import Link from "next/link";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { PackageX, ShoppingCart, Sparkles } from "lucide-react";
-import type { Catalog, Product, Provider } from "@/lib/data";
+import { productPath, type Catalog, type Product, type Provider } from "@/lib/data";
 import { ProviderIcon } from "./ProviderIcon";
 import { SectionHeading } from "./Reveal";
 import { WaitlistForm } from "./WaitlistForm";
 
 export const FILTER_EVENT = "catalog:filter";
 
-function ProductCard({ p, prov, maxStock }: { p: Product; prov?: Provider; maxStock: number }) {
+export function ProductCard({ p, prov, maxStock }: { p: Product; prov?: Provider; maxStock: number }) {
   const off = p.compareAt ? Math.round((1 - p.price / p.compareAt) * 100) : 0;
   const soldOut = !p.comingSoon && p.stock === 0;
   const low = !soldOut && !p.comingSoon && p.stock < 10;
@@ -45,8 +45,10 @@ function ProductCard({ p, prov, maxStock }: { p: Product; prov?: Provider; maxSt
 
       <div className="mt-6">
         <h3 className="font-display text-4xl font-bold text-white">
-          {p.credit}
-          <span className="sr-only"> {platform} credits</span>
+          <Link href={productPath(p)} className="hover:underline focus-visible:underline">
+            {p.credit}
+            <span className="sr-only"> {platform} credits</span>
+          </Link>
         </h3>
         <p className="mt-1 text-sm text-white/50">
           {p.title}
@@ -90,7 +92,7 @@ function ProductCard({ p, prov, maxStock }: { p: Product; prov?: Provider; maxSt
             </span>
           ) : (
             <Link
-              href={`/checkout/${p.id}`}
+              href={productPath(p)}
               className="mt-6 flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] py-3 text-sm font-semibold text-white transition group-hover:border-lime group-hover:bg-lime group-hover:text-ink"
               aria-label={`Buy ${p.credit} ${platform} credit account`}
             >

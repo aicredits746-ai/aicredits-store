@@ -79,7 +79,7 @@ async function PlatformBody({ params }: { params: Promise<{ platform: string }> 
         data={[
           breadcrumbLd([
             { name: "Home", path: "/" },
-            { name: "Credits", path: "/#credits" },
+            { name: "Credits", path: "/credits" },
             { name: `${p.short} Credits`, path: `/credits/${p.id}` },
           ]),
           ...(products.length ? [productListLd(products, catalog.providers, `${p.short} credit accounts`)] : []),
@@ -99,7 +99,7 @@ async function PlatformBody({ params }: { params: Promise<{ platform: string }> 
                 Home
               </Link>
               <ChevronRight className="size-3.5" />
-              <Link href="/#credits" className="hover:text-white">
+              <Link href="/credits" className="hover:text-white">
                 Credits
               </Link>
               <ChevronRight className="size-3.5" />

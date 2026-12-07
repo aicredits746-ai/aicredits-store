@@ -9,7 +9,6 @@ import { site } from "@/lib/site";
 import { ProviderIcon } from "./ProviderIcon";
 import { Reveal, SectionHeading } from "./Reveal";
 import { WaitlistForm } from "./WaitlistForm";
-import { FILTER_EVENT } from "./Products";
 
 function GlowCard({ color, dashed, children }: { color: string; dashed?: boolean; children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -167,14 +166,13 @@ export function Providers({ catalog }: { catalog: Catalog }) {
         </div>
 
         <Reveal className="mt-10 flex justify-center">
-          <a
-            href="#products"
-            onClick={() => window.dispatchEvent(new CustomEvent(FILTER_EVENT, { detail: "all" }))}
+          <Link
+            href="/products"
             className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-7 py-4 font-medium text-white/75 transition hover:border-lime/40 hover:text-white"
           >
-            Or browse all {total} credit packs
+            View all {total} credit packs
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-          </a>
+          </Link>
         </Reveal>
       </div>
     </section>

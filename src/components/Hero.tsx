@@ -128,14 +128,14 @@ export function Hero({ catalog }: { catalog: Catalog }) {
           </motion.div>
 
           <motion.div custom={4} variants={fadeUp} initial="hidden" animate="show" className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <a
-              href="#products"
+            <Link
+              href="/products"
               className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-2xl bg-lime px-7 py-4 font-semibold text-ink transition hover:shadow-[0_0_50px_-6px_var(--lime)]"
             >
               <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/50 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
               Browse credits
               <ArrowRight className="size-4 transition group-hover:translate-x-1" />
-            </a>
+            </Link>
             <a
               href="#how"
               className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/12 bg-white/[0.03] px-7 py-4 font-medium text-white transition hover:border-white/25 hover:bg-white/[0.06]"

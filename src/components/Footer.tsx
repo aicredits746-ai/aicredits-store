@@ -20,7 +20,7 @@ export function CtaBand() {
             Join thousands of teams running on discounted credits. Delivered in minutes.
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link href="/#products" className="inline-flex items-center justify-center gap-2 rounded-2xl bg-lime px-7 py-4 font-semibold text-ink transition hover:shadow-[0_0_50px_-6px_var(--lime)]">
+            <Link href="/products" className="inline-flex items-center justify-center gap-2 rounded-2xl bg-lime px-7 py-4 font-semibold text-ink transition hover:shadow-[0_0_50px_-6px_var(--lime)]">
               Get credits now <ArrowRight className="size-4" />
             </Link>
             <TelegramLink label="cta_band" className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 px-7 py-4 font-medium text-white transition hover:bg-white/5">
@@ -53,14 +53,20 @@ export function Footer() {
         { label: "Azure credits explained", href: "/guides/azure-credits-guide" },
         { label: "Pay with USDT", href: "/guides/pay-with-usdt-trc20-bep20-erc20" },
         { label: "All guides", href: "/guides" },
+        { label: "AWS vs Azure", href: "/compare/aws-vs-azure" },
+        { label: "Best credits for AI", href: "/use-cases/ai-and-machine-learning" },
+        { label: "Credit calculator", href: "/tools/credit-calculator" },
       ],
     },
     {
       title: "Company",
       links: [
-        { label: "How it works", href: "/#how" },
-        { label: "Bulk quotes", href: "/#quote" },
-        { label: "FAQ", href: "/#faq" },
+        { label: "All credit packs", href: "/products" },
+        { label: "Compare platforms", href: "/compare" },
+        { label: "About us", href: "/about" },
+        { label: "Contact", href: "/contact" },
+        { label: "Use cases", href: "/use-cases" },
+        { label: "FAQ", href: "/faq" },
         { label: "Terms of Service", href: "/terms" },
         { label: "Privacy Policy", href: "/privacy" },
         { label: "Refund Policy", href: "/refund-policy" },

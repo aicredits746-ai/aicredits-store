@@ -11,6 +11,7 @@ export type ProductRow = {
   provider_id: string;
   title: string;
   credit_label: string;
+  slug: string;
   description: string;
   price: number;
   compare_at: number | null;
@@ -54,9 +55,14 @@ export function ProductEditor({ product, providers }: { product?: ProductRow; pr
               <input name="credit_label" defaultValue={p?.credit_label} placeholder="$1,000" className={inputCls} required />
             </Field>
           </div>
-          <Field label="Title">
-            <input name="title" defaultValue={p?.title} placeholder="AWS Credit Account" className={inputCls} required />
-          </Field>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label="Title">
+              <input name="title" defaultValue={p?.title} placeholder="AWS Credit Account" className={inputCls} required />
+            </Field>
+            <Field label="URL slug" hint="Leave blank to auto-generate, e.g. 25k-credits">
+              <input name="slug" defaultValue={p?.slug} placeholder="auto" className={inputCls} />
+            </Field>
+          </div>
           <Field label="Description (optional)">
             <textarea name="description" defaultValue={p?.description} rows={2} className={inputCls} />
           </Field>

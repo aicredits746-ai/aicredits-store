@@ -35,7 +35,8 @@ create table if not exists public.providers (
 create table if not exists public.products (
   id           uuid primary key default gen_random_uuid(),
   provider_id  text not null references public.providers (id) on update cascade,
-  title        text not null,                   -- 'AWS Credits'
+  slug         text not null,                   -- URL part, e.g. '25k-credits' → /credits/aws/25k-credits
+  title        text not null,                   -- 'AWS Credit Account'
   credit_label text not null,                   -- '$1,000'
   description  text not null default '',
   price        numeric(12, 2) not null check (price >= 0),
@@ -49,6 +50,7 @@ create table if not exists public.products (
   updated_at   timestamptz not null default now()
 );
 create index if not exists products_provider_idx on public.products (provider_id);
+create unique index if not exists products_provider_slug_idx on public.products (provider_id, slug);
 
 -- One row per deliverable item (credit code, account login, etc.)
 create table if not exists public.inventory (
@@ -274,19 +276,19 @@ insert into public.providers (id, name, short, tagline, description, color, comi
   ('claude', 'Claude',              'Claude', 'Anthropic API credits',           'Claude API credit accounts are on the way. Join the waitlist to get notified at launch.', '#ff8a5c', true, 5)
 on conflict (id) do nothing;
 
-insert into public.products (provider_id, title, credit_label, price, compare_at, validity, badge, coming_soon, sort)
+insert into public.products (provider_id, slug, title, credit_label, price, compare_at, validity, badge, coming_soon, sort)
 select * from (values
-  ('aws',    'AWS Credit Account',          '$1,000',    149.00,  199.00, '12 months', null,          false, 1),
-  ('aws',    'AWS Credit Account',          '$5,000',    549.00,  699.00, '12 months', 'Best seller', false, 2),
-  ('aws',    'AWS Credit Account',          '$10,000',   999.00, 1299.00, '12 months', null,          false, 3),
-  ('aws',    'AWS Credit Account',          '$25,000',  2199.00, 2899.00, '12 months', 'Best value',  false, 4),
-  ('azure',  'Azure Credit Account',        '$25,000',  2299.00, 2999.00, '12 months', null,          false, 1),
-  ('azure',  'Azure Credit Account',        '$100,000', 7999.00, 9999.00, '12 months', 'Enterprise',  false, 2),
-  ('azure',  'Azure Credit Account',        '$350,000',    0.00,    null, '12 months', null,          true,  3),
-  ('gcp',    'Google Cloud Credit Account', '$1,000',    139.00,  179.00, '12 months', null,          false, 1),
-  ('gcp',    'Google Cloud Credit Account', '$5,000',    499.00,  649.00, '12 months', null,          false, 2),
-  ('gcp',    'Google Cloud Credit Account', '$10,000',   899.00, 1199.00, '12 months', null,          false, 3),
-  ('openai', 'OpenAI Credit Account',       '$500',       99.00,  129.00, '6 months',  null,          false, 1),
-  ('openai', 'OpenAI Credit Account',       '$2,500',    449.00,  599.00, '6 months',  'Popular',     false, 2)
-) as v(provider_id, title, credit_label, price, compare_at, validity, badge, coming_soon, sort)
+  ('aws', '1k-credits', 'AWS Credit Account',          '$1,000',    149.00,  199.00, '12 months', null,          false, 1),
+  ('aws', '5k-credits', 'AWS Credit Account',          '$5,000',    549.00,  699.00, '12 months', 'Best seller', false, 2),
+  ('aws', '10k-credits', 'AWS Credit Account',          '$10,000',   999.00, 1299.00, '12 months', null,          false, 3),
+  ('aws', '25k-credits', 'AWS Credit Account',          '$25,000',  2199.00, 2899.00, '12 months', 'Best value',  false, 4),
+  ('azure', '25k-credits', 'Azure Credit Account',        '$25,000',  2299.00, 2999.00, '12 months', null,          false, 1),
+  ('azure', '100k-credits', 'Azure Credit Account',        '$100,000', 7999.00, 9999.00, '12 months', 'Enterprise',  false, 2),
+  ('azure', '350k-credits', 'Azure Credit Account',        '$350,000',    0.00,    null, '12 months', null,          true,  3),
+  ('gcp', '1k-credits', 'Google Cloud Credit Account', '$1,000',    139.00,  179.00, '12 months', null,          false, 1),
+  ('gcp', '5k-credits', 'Google Cloud Credit Account', '$5,000',    499.00,  649.00, '12 months', null,          false, 2),
+  ('gcp', '10k-credits', 'Google Cloud Credit Account', '$10,000',   899.00, 1199.00, '12 months', null,          false, 3),
+  ('openai', '500-credits', 'OpenAI Credit Account',       '$500',       99.00,  129.00, '6 months',  null,          false, 1),
+  ('openai', '2500-credits', 'OpenAI Credit Account',       '$2,500',    449.00,  599.00, '6 months',  'Popular',     false, 2)
+) as v(provider_id, slug, title, credit_label, price, compare_at, validity, badge, coming_soon, sort)
 where not exists (select 1 from public.products);

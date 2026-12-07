@@ -32,7 +32,7 @@ export function CheckoutForm({ product: p, provider }: { product: Product; provi
         `• Total: ${fmt(total)}`,
         `• Pay with: ${coin}`,
         email && `• Email: ${email}`,
-        `• Ref: ${p.id}`,
+        `• Ref: ${provider.id}/${p.slug}`,
       ]
         .filter(Boolean)
         .join("\n"),

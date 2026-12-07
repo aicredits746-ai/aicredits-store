@@ -7,11 +7,11 @@ import { Logo } from "./Logo";
 import Link from "next/link";
 
 const links = [
-  { href: "/#credits", label: "Credits" },
-  { href: "/#products", label: "Pricing" },
-  { href: "/#how", label: "How it works" },
+  { href: "/products", label: "Products" },
+  { href: "/credits", label: "Platforms" },
+  { href: "/compare", label: "Compare" },
   { href: "/guides", label: "Guides" },
-  { href: "/#faq", label: "FAQ" },
+  { href: "/faq", label: "FAQ" },
 ];
 
 export function Navbar() {
@@ -36,7 +36,7 @@ export function Navbar() {
           scrolled ? "glass shadow-[0_10px_40px_-10px_rgba(0,0,0,.6)]" : "border border-transparent"
         }`}
       >
-        <Link href="/" aria-label="AI Credit Shop home">
+        <Link href="/">
           <Logo />
         </Link>
 
@@ -55,7 +55,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <Link
-            href="/#products"
+            href="/products"
             className="group hidden items-center gap-1.5 rounded-xl bg-lime px-4 py-2.5 text-sm font-semibold text-ink transition hover:shadow-[0_0_30px_-4px_var(--lime)] sm:flex"
           >
             Get credits
@@ -82,20 +82,14 @@ export function Navbar() {
             className="glass mx-auto mt-2 max-w-6xl rounded-2xl p-3 md:hidden"
           >
             {links.map((l, i) => (
-              <motion.a
-                key={l.href}
-                href={l.href}
-                onClick={() => setOpen(false)}
-                initial={{ opacity: 0, x: -10 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.05 * i }}
-                className="block rounded-xl px-4 py-3.5 text-base text-white/80 hover:bg-white/5"
-              >
-                {l.label}
-              </motion.a>
+              <motion.div key={l.href} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05 * i }}>
+                <Link href={l.href} onClick={() => setOpen(false)} className="block rounded-xl px-4 py-3.5 text-base text-white/80 hover:bg-white/5">
+                  {l.label}
+                </Link>
+              </motion.div>
             ))}
             <Link
-              href="/#products"
+              href="/products"
               onClick={() => setOpen(false)}
               className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-lime px-4 py-3.5 font-semibold text-ink"
             >

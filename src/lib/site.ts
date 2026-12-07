@@ -6,6 +6,8 @@ export const site = {
     "Buy discounted AWS, Azure, Google Cloud and OpenAI credit accounts — $1K to $100K in credits, up to 40% off. Pay with crypto, instant delivery, 7-day replacement guarantee.",
   // Set NEXT_PUBLIC_TELEGRAM_USERNAME (without @) in .env.local — all "Contact" and checkout buttons use it.
   telegramUser: process.env.NEXT_PUBLIC_TELEGRAM_USERNAME ?? "",
+  // Optional support email shown on the contact page (NEXT_PUBLIC_SUPPORT_EMAIL).
+  email: process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? "",
   get telegram() {
     return this.telegramUser ? `https://t.me/${this.telegramUser}` : "https://t.me/";
   },
