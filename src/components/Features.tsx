@@ -8,7 +8,7 @@ import { Reveal, SectionHeading } from "./Reveal";
 const features = [
   { icon: Clock, title: "Delivered in minutes", body: "Automated fulfilment. Most orders arrive before your coffee does." },
   { icon: RefreshCcw, title: "Replacement guarantee", body: "Something not right? We replace it or refund you. Simple." },
-  { icon: Tags, title: "Up to 40% savings", body: "Get more compute for less than paying list price." },
+  { icon: Tags, title: "Pay less than list price", body: "Get more compute and AI usage for less than paying the provider directly." },
   { icon: Bitcoin, title: "Crypto payments", body: "Pay in USDT on TRC20, BEP20 or ERC20. Borderless and private." },
   { icon: Headphones, title: "Real humans, 24/7", body: "Reach our team on Telegram any time, day or night." },
   { icon: Users, title: "Bulk & team plans", body: "Custom amounts and pricing for agencies and growing teams." },

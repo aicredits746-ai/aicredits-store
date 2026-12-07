@@ -4,9 +4,16 @@ export function ProviderIcon({ id, className = "size-5", color }: { id: string; 
     case "aws":
       return (
         <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden>
-          <path d="M4 15c4.5 3 11.5 3 16 0" stroke="#ffb547" strokeWidth="2.2" strokeLinecap="round" />
-          <path d="M17 13.5l3 1.5-1 3" stroke="#ffb547" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M6 11l2.5-6 2.5 6M7 9h3M13 5l1.5 6 1.5-4 1.5 4L19 5" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          {/* a */}
+          <path d="M2.2 6.6c.5-.4 1.2-.6 1.9-.6 1.3 0 2 .7 2 1.9V12" stroke="#fff" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M6.1 9.2c-.6-.3-1.3-.4-2-.3-1.1.1-1.8.7-1.8 1.6 0 .9.7 1.5 1.6 1.5 1 0 1.8-.6 2.2-1.4" stroke="#fff" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+          {/* w */}
+          <path d="M7.9 6.2l1.4 5.7 1.6-4.6 1.6 4.6 1.4-5.7" stroke="#fff" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+          {/* s */}
+          <path d="M19.4 6.8c-.4-.5-1.1-.8-1.9-.8-1 0-1.8.5-1.8 1.4 0 1.9 4 1 4 3.1 0 .9-.9 1.5-2 1.5-.9 0-1.7-.3-2.2-.9" stroke="#fff" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+          {/* smile + arrow */}
+          <path d="M3 15.6c5 3.4 12.6 3.4 17.4.2" stroke="#ffb547" strokeWidth="1.9" strokeLinecap="round" />
+          <path d="M18.2 14.6l2.6.9-.7 2.6" stroke="#ffb547" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       );
     case "gcp":

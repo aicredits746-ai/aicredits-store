@@ -6,12 +6,14 @@ import { ArrowRight, Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import Link from "next/link";
 
-const links = [
-  { href: "/products", label: "Products" },
-  { href: "/credits", label: "Platforms" },
-  { href: "/compare", label: "Compare" },
-  { href: "/guides", label: "Guides" },
-  { href: "/faq", label: "FAQ" },
+const links: { href: string; label: string; wide?: boolean }[] = [
+  { href: "/credits/aws", label: "AWS Credits" },
+  { href: "/credits/azure", label: "Azure Credits" },
+  { href: "/credits/gcp", label: "GCP Credits" },
+  { href: "/credits/openai", label: "OpenAI Credits" },
+  { href: "/credits/mongodb", label: "MongoDB Credits" },
+  { href: "/products", label: "All Packs" },
+  { href: "/guides", label: "Guides", wide: true },
 ];
 
 export function Navbar() {
@@ -40,12 +42,12 @@ export function Navbar() {
           <Logo />
         </Link>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-0.5 lg:flex">
           {links.map((l) => (
-            <li key={l.href}>
+            <li key={l.href} className={l.wide ? "hidden xl:block" : undefined}>
               <Link
                 href={l.href}
-                className="rounded-lg px-3.5 py-2 text-sm text-white/60 transition hover:bg-white/5 hover:text-white"
+                className="rounded-lg px-2.5 py-2 text-sm whitespace-nowrap text-white/60 transition hover:bg-white/5 hover:text-white xl:px-3"
               >
                 {l.label}
               </Link>
@@ -63,7 +65,7 @@ export function Navbar() {
           </Link>
           <button
             onClick={() => setOpen((v) => !v)}
-            className="grid size-10 place-items-center rounded-xl border border-white/10 text-white md:hidden"
+            className="grid size-10 place-items-center rounded-xl border border-white/10 text-white lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
           >
@@ -79,7 +81,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="glass mx-auto mt-2 max-w-6xl rounded-2xl p-3 md:hidden"
+            className="glass mx-auto mt-2 max-w-6xl rounded-2xl p-3 lg:hidden"
           >
             {links.map((l, i) => (
               <motion.div key={l.href} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05 * i }}>

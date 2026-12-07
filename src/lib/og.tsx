@@ -40,7 +40,7 @@ export function renderOg({ eyebrow, title, sub, accent = "#c8ff4d" }: { eyebrow:
           <div style={{ fontSize: 30, color: "rgba(255,255,255,0.65)", maxWidth: 950 }}>{sub}</div>
         </div>
         <div style={{ display: "flex", gap: 16, fontSize: 24, color: "rgba(255,255,255,0.8)" }}>
-          {["Up to 40% off", "Pay with crypto", "Instant delivery", "Replacement guarantee"].map((t) => (
+          {["$1K – $100K credits", "Pay with crypto", "Instant delivery", "Replacement guarantee"].map((t) => (
             <div key={t} style={{ display: "flex", padding: "10px 20px", borderRadius: 999, border: "1px solid rgba(255,255,255,0.15)" }}>
               {t}
             </div>

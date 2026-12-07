@@ -26,7 +26,7 @@ export const platformSeo: Record<string, PlatformSeo> = {
   aws: {
     title: "Buy AWS Credits — $1K to $25K AWS Credit Accounts",
     description:
-      "Buy AWS credit accounts with $1,000, $5,000, $10,000 or $25,000 in credits at up to 40% off. Pay with crypto, instant delivery, replacement guarantee.",
+      "Buy AWS credit accounts with $1,000, $5,000, $10,000 or $25,000 in credits. Pay with crypto, instant delivery, replacement guarantee.",
     h1: "Buy AWS Credits",
     intro:
       "Ready-to-use Amazon Web Services accounts preloaded with $1K, $5K, $10K or $25K in credits. Launch EC2 instances, store data in S3, run Bedrock and SageMaker models and deploy Lambda functions — for a fraction of list price.",
@@ -68,7 +68,7 @@ export const platformSeo: Record<string, PlatformSeo> = {
   gcp: {
     title: "Buy Google Cloud Credits — GCP Credit Accounts from $1K",
     description:
-      "Buy Google Cloud (GCP) credit accounts with $1,000 to $10,000 in credits at up to 40% off. Use on Vertex AI, BigQuery and GKE. Pay with crypto.",
+      "Buy Google Cloud (GCP) credit accounts with $1,000 to $10,000 in credits. Use on Vertex AI, BigQuery and GKE. Pay with crypto.",
     h1: "Buy Google Cloud Credits",
     intro:
       "Google Cloud Platform accounts preloaded with credits for Vertex AI and Gemini, BigQuery, GKE and Compute Engine. Ideal for AI/ML training, data engineering and Kubernetes workloads.",
