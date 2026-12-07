@@ -111,28 +111,56 @@ function ComingSoonCard({ p }: { p: Provider }) {
   );
 }
 
-function BulkCard() {
+const bulkPerks = ["Custom credit amounts", "Volume pricing", "Dedicated account manager", "Mix platforms in one order"];
+
+/** Full-width bulk / custom banner under the platform grid. */
+function BulkBand() {
   return (
-    <a href={tgLink("Hi! I'd like a quote for a bulk / custom credit order.")} target="_blank" rel="noreferrer" className="block h-full">
-      <GlowCard color="#c8ff4d">
-        <div className="grid size-14 place-items-center rounded-2xl border border-lime/25 bg-lime/10 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6">
-          <Send className="size-6 text-lime" />
-        </div>
-        <h3 className="font-display mt-6 text-xl font-semibold text-white sm:text-[22px]">Need bulk or custom?</h3>
-        <p className="mt-2.5 text-sm leading-relaxed text-white/50 sm:text-[15px]">
-          Custom credit amounts, volume pricing and a dedicated manager for agencies and teams.
-        </p>
-        <div className="mt-auto flex items-end justify-between pt-8">
-          <div>
-            <div className="font-mono text-[11px] tracking-[0.2em] text-white/60 uppercase">Pricing</div>
-            <div className="font-display mt-1 text-3xl font-bold text-gradient">Custom</div>
+    <Reveal className="ring-glow relative mt-5 overflow-hidden rounded-[32px] border border-white/10 bg-ink-2 lg:mt-6">
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div className="bg-grid absolute inset-0" />
+        <div className="absolute -bottom-40 left-1/4 h-72 w-[640px] rounded-full bg-gradient-to-r from-lime/25 via-teal/25 to-sky/25 blur-[100px]" />
+      </div>
+      <div className="relative flex flex-col gap-8 px-6 py-10 sm:px-10 sm:py-12 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:px-14">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
+          <div className="grid size-14 shrink-0 place-items-center rounded-2xl border border-lime/25 bg-lime/10">
+            <Send className="size-6 text-lime" />
           </div>
-          <span className="flex items-center gap-1.5 pb-1 text-sm font-semibold text-lime">
-            Talk to us <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-          </span>
+          <div>
+            <h3 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              Need <span className="text-gradient">bulk or custom</span> credits?
+            </h3>
+            <p className="mt-2.5 max-w-xl text-white/60 sm:text-lg">
+              Agencies and teams get custom amounts and volume pricing across every platform — just tell us what you need.
+            </p>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {bulkPerks.map((perk) => (
+                <li key={perk} className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-white/75 sm:text-sm">
+                  <Sparkles className="size-3.5 text-lime" aria-hidden /> {perk}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-      </GlowCard>
-    </a>
+        <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+          <a
+            href={tgLink("Hi! I'd like a quote for a bulk / custom credit order.")}
+            target="_blank"
+            rel="noreferrer"
+            className="group inline-flex items-center justify-center gap-2 rounded-2xl bg-lime px-7 py-4 font-semibold text-ink transition hover:shadow-[0_0_50px_-6px_var(--lime)]"
+          >
+            <Send className="size-4" /> Get a bulk quote
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+          </a>
+          <Link
+            href="/contact"
+            className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 px-7 py-4 font-medium text-white transition hover:bg-white/5"
+          >
+            Talk to us
+          </Link>
+        </div>
+      </div>
+    </Reveal>
   );
 }
 
@@ -163,10 +191,9 @@ export function Providers({ catalog }: { catalog: Catalog }) {
               </Reveal>
             );
           })}
-          <Reveal delay={catalog.providers.length * 0.07} className="h-full">
-            <BulkCard />
-          </Reveal>
         </div>
+
+        <BulkBand />
 
         <Reveal className="mt-10 flex justify-center">
           <Link

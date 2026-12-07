@@ -59,7 +59,7 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <Link
             href="/products"
-            className="group hidden items-center gap-1.5 rounded-xl bg-lime px-4 py-2.5 text-sm font-semibold text-ink transition hover:shadow-[0_0_30px_-4px_var(--lime)] sm:flex"
+            className="group hidden shrink-0 items-center gap-1.5 rounded-xl bg-lime px-4 py-2.5 text-sm font-semibold whitespace-nowrap text-ink transition hover:shadow-[0_0_30px_-4px_var(--lime)] sm:flex"
           >
             Get credits
             <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
