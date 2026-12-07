@@ -42,7 +42,7 @@ Next.js 16 (App Router) + Tailwind v4 + Motion + Supabase.
 
 - **Prices and stock counts are private.** The website only shows "Price on request" and Available / Restocking (any `available` inventory row = Available). Anonymous visitors cannot read `price` / `compare_at` from the database; prices are still stored for orders and revenue in admin.
 - `fulfill_order(order_id)` atomically picks one available item, marks it sold and the order delivered.
-- `replace_order_item(order_id)` handles the 7-day replacement guarantee.
+- `replace_order_item(order_id)` handles the replacement guarantee.
 - Every admin change refreshes the public catalog immediately (`updateTag("catalog")`).
 
 ## Environment variables (`.env.local`)

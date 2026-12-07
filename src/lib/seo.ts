@@ -18,7 +18,7 @@ const common = (name: string) => [
   },
   {
     q: `What if my ${name} credit account stops working?`,
-    a: "Every order is covered by our 7-day replacement guarantee. If the account or credits don’t work as described within 7 days, we replace it or refund you.",
+    a: "Every order is covered by our replacement guarantee. If the account or credits don’t work as described, we replace it or refund you.",
   },
 ];
 
@@ -26,7 +26,7 @@ export const platformSeo: Record<string, PlatformSeo> = {
   aws: {
     title: "Buy AWS Credits — $1K to $25K AWS Credit Accounts",
     description:
-      "Buy AWS credit accounts with $1,000, $5,000, $10,000 or $25,000 in credits at up to 40% off. Pay with crypto, instant delivery, 7-day replacement.",
+      "Buy AWS credit accounts with $1,000, $5,000, $10,000 or $25,000 in credits at up to 40% off. Pay with crypto, instant delivery, replacement guarantee.",
     h1: "Buy AWS Credits",
     intro:
       "Ready-to-use Amazon Web Services accounts preloaded with $1K, $5K, $10K or $25K in credits. Launch EC2 instances, store data in S3, run Bedrock and SageMaker models and deploy Lambda functions — for a fraction of list price.",
@@ -47,7 +47,7 @@ export const platformSeo: Record<string, PlatformSeo> = {
   azure: {
     title: "Buy Azure Credits — $25K & $100K Azure Credit Accounts",
     description:
-      "Buy Microsoft Azure credit accounts with $25,000 or $100,000 in credits ($350K coming soon). Pay with crypto, fast delivery, 7-day replacement.",
+      "Buy Microsoft Azure credit accounts with $25,000 or $100,000 in credits ($350K coming soon). Pay with crypto, fast delivery, replacement guarantee.",
     h1: "Buy Azure Credits",
     intro:
       "High-value Microsoft Azure accounts loaded with $25K or $100K in credits — with $350K accounts coming soon. Run virtual machines, Azure OpenAI Service, AKS and Azure Functions at enterprise scale without the enterprise bill.",
@@ -164,7 +164,7 @@ export function getPlatformSeo(id: string, name: string, short: string): Platfor
   return (
     platformSeo[id] ?? {
       title: `Buy ${short} Credits — ${name} Credit Accounts`,
-      description: `Buy discounted ${name} credit accounts. Pay with crypto, instant delivery and a 7-day replacement guarantee.`,
+      description: `Buy discounted ${name} credit accounts. Pay with crypto, instant delivery and a replacement guarantee.`,
       h1: `Buy ${short} Credits`,
       intro: `Ready-to-use ${name} accounts preloaded with credits, at a fraction of list price.`,
       keywords: [`buy ${short.toLowerCase()} credits`, `${short.toLowerCase()} credit account`],

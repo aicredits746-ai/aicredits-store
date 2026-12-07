@@ -54,7 +54,7 @@ export default async function ComparePage() {
     ["AI services", (id) => profiles[id]?.ai ?? "—"],
     ["Instant delivery", () => <Check className="mx-auto size-4 text-teal" />],
     ["Pay with USDT", () => <Check className="mx-auto size-4 text-teal" />],
-    ["7-day replacement", () => <Check className="mx-auto size-4 text-teal" />],
+    ["Replacement guarantee", () => <Check className="mx-auto size-4 text-teal" />],
   ];
 
   return (

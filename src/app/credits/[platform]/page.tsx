@@ -176,7 +176,7 @@ async function PlatformBody({ params }: { params: Promise<{ platform: string }> 
                 Choose your <span className="text-gradient">{p.short} credit</span> amount
               </>
             }
-            sub={`Every ${p.short} credit account is verified before delivery and covered by our 7-day replacement guarantee.`}
+            sub={`Every ${p.short} credit account is verified before delivery and covered by our replacement guarantee.`}
           />
         )}
 

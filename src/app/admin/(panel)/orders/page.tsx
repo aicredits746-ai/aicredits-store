@@ -36,7 +36,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ord
     <>
       <PageHeader
         title="Orders"
-        sub="Deliver, replace (7-day guarantee) or refund orders."
+        sub="Deliver, replace or refund orders."
         action={
           <NewOrder
             products={(products.data ?? []).map((p) => ({

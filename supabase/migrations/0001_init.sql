@@ -204,7 +204,7 @@ end $$;
 revoke execute on function public.fulfill_order(uuid) from public, anon;
 grant execute on function public.fulfill_order(uuid) to authenticated, service_role;
 
--- 7-day guarantee: mark the delivered item as 'replaced' and deliver a fresh one, atomically.
+-- Replacement guarantee: mark the delivered item as 'replaced' and deliver a fresh one, atomically.
 create or replace function public.replace_order_item(p_order_id uuid)
 returns uuid language plpgsql security definer set search_path = public as $$
 declare

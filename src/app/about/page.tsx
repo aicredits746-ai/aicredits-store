@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: `${site.name} sells ready-to-use AWS, Azure, Google Cloud, OpenAI and MongoDB Atlas credit accounts. Paid in USDT, delivered fast, backed by a 7-day replacement guarantee.`,
+  description: `${site.name} sells ready-to-use AWS, Azure, Google Cloud, OpenAI and MongoDB Atlas credit accounts. Paid in USDT, delivered fast, backed by a replacement guarantee.`,
   alternates: { canonical: "/about" },
   openGraph: { title: `About ${site.name}`, url: "/about" },
 };
@@ -16,7 +16,7 @@ const values = [
   { icon: Target, t: "Just the credits", d: "We don’t sell hosting or resell cloud services — only ready-to-use credit accounts, so you can build on the platform you already trust." },
   { icon: BadgeCheck, t: "Checked before delivery", d: "Every account is checked for a working login and the advertised credit balance before it’s handed over." },
   { icon: Bolt, t: "Fast delivery", d: "Most orders are delivered within minutes of payment confirming, and always within 8 hours." },
-  { icon: ShieldCheck, t: "7-day replacement", d: "If an account doesn’t work as described within 7 days, we replace it or refund you." },
+  { icon: ShieldCheck, t: "Replacement guarantee", d: "If an account doesn’t work as described, we replace it or refund you." },
   { icon: Coins, t: "Simple crypto payment", d: "Pay with USDT on TRC20, BEP20 or ERC20 — no cards, no sign-up, no paperwork." },
   { icon: LifeBuoy, t: "Real humans on Telegram", d: "Talk to us before, during and after your order. Bulk and custom orders welcome." },
 ];

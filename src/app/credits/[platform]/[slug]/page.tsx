@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: PageProps<"/credits/[platform
   const title = `Buy ${p.credit} ${provider.short} Credits — ${provider.short} Credit Account`;
   const description = p.comingSoon
     ? `${p.credit} ${provider.name} credit accounts are coming soon. Join the waitlist to get first access and launch pricing.`
-    : `Buy a ready-to-use ${provider.name} account with ${p.credit} in credits at a discount. Pay with USDT, instant delivery, 7-day replacement. DM for today’s price.`;
+    : `Buy a ready-to-use ${provider.name} account with ${p.credit} in credits at a discount. Pay with USDT, instant delivery, replacement guarantee. DM for today’s price.`;
   const path = productPath(p);
   return {
     title,
@@ -61,7 +61,7 @@ export default async function ProductPage({ params }: PageProps<"/credits/[platf
     { icon: KeyRound, text: `Ready-to-use ${provider.short} account with ${p.credit} in credits applied` },
     { icon: Clock, text: p.validity ? `Credits valid for ${p.validity}` : "Long credit validity" },
     { icon: Mail, text: "Login details delivered on Telegram (and email if provided)" },
-    { icon: CheckCircle2, text: "7-day replacement guarantee" },
+    { icon: CheckCircle2, text: "Replacement guarantee" },
   ];
   const specs: [string, string][] = [
     ["Platform", provider.name],
@@ -70,7 +70,7 @@ export default async function ProductPage({ params }: PageProps<"/credits/[platf
     ["Validity", p.validity || "—"],
     ["Delivery", "Instant, via Telegram"],
     ["Payment", "USDT — TRC20, BEP20 or ERC20"],
-    ["Guarantee", "7-day replacement"],
+    ["Guarantee", "Replacement if not as described"],
     ["Use it for", seo.uses.slice(0, 3).join(", ") || provider.tagline],
   ];
 

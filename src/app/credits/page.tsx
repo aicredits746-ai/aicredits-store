@@ -12,7 +12,7 @@ import { HowItWorks } from "@/components/HowItWorks";
 
 export const metadata: Metadata = {
   title: "Buy Cloud & AI Credits — AWS, Azure, GCP, OpenAI, MongoDB",
-  description: "Choose a platform and buy ready-to-use AWS, Azure, Google Cloud or OpenAI credit accounts. Pay with USDT, instant delivery, 7-day replacement.",
+  description: "Choose a platform and buy ready-to-use AWS, Azure, Google Cloud or OpenAI credit accounts. Pay with USDT, instant delivery, replacement guarantee.",
   alternates: { canonical: "/credits" },
   openGraph: { title: "Buy Cloud & AI Credits", url: "/credits" },
 };

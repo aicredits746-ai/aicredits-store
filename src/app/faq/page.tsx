@@ -8,7 +8,7 @@ import { TelegramLink } from "@/components/LeadForms";
 
 export const metadata: Metadata = {
   title: "FAQ — Buying Cloud & AI Credits",
-  description: "Answers about ordering, USDT payment (TRC20, BEP20, ERC20), delivery, the 7-day replacement guarantee and AWS, Azure, Google Cloud, OpenAI & MongoDB credits.",
+  description: "Answers about ordering, USDT payment (TRC20, BEP20, ERC20), delivery, our replacement guarantee and AWS, Azure, Google Cloud, OpenAI & MongoDB credits.",
   alternates: { canonical: "/faq" },
   openGraph: { title: "FAQ — AI Credit Shop", url: "/faq" },
 };

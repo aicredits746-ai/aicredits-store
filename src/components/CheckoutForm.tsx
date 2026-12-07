@@ -175,7 +175,7 @@ export function CheckoutForm({ product: p, provider }: { product: Product; provi
             <Zap className="size-4 text-lime" /> Instant delivery
           </li>
           <li className="glass flex items-center gap-2 rounded-xl px-3 py-2.5">
-            <ShieldCheck className="size-4 text-teal" /> 7-day replacement
+            <ShieldCheck className="size-4 text-teal" /> Replacement guarantee
           </li>
         </ul>
       </aside>

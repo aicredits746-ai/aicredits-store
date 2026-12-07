@@ -7,7 +7,7 @@ import { QuoteForm, TelegramLink } from "@/components/LeadForms";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: `Contact ${site.name} on Telegram for orders, bulk quotes and support. Fast replies, 7 days a week.`,
+  description: `Contact ${site.name} on Telegram for orders, bulk quotes and support. Fast replies, every day.`,
   alternates: { canonical: "/contact" },
   openGraph: { title: `Contact ${site.name}`, url: "/contact" },
 };
@@ -16,7 +16,7 @@ export default async function ContactPage() {
   const { providers } = await getCatalog();
   const topics = [
     { icon: Users, t: "Bulk & agency orders", d: "Need several accounts or a custom amount? Use the form below or message us for volume pricing." },
-    { icon: RefreshCcw, t: "Support & replacements", d: "Send your order reference and a short description of the issue. Replacements are handled within the 7-day window." },
+    { icon: RefreshCcw, t: "Support & replacements", d: "Send your order reference and a short description of the issue. Replacements are covered by our replacement guarantee." },
     { icon: Clock, t: "Response times", d: "Telegram is fastest — usually within minutes during the day. Form and email replies within a few hours." },
   ];
   return (
