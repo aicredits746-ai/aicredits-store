@@ -189,3 +189,97 @@ body {
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
 }
+
+/* ── Hero orbit (all CSS: runs on the compositor, no JS animation cost) ── */
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.orbit-spin {
+  animation: orbit-spin 40s linear infinite;
+}
+/* light pulse travelling from the core out to a platform */
+@keyframes orbit-beam {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  20%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+.orbit-beam {
+  position: absolute;
+  inset: 0;
+  animation: orbit-beam 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+.orbit-beam::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 22px;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--c));
+  box-shadow: 0 0 10px var(--c);
+}
+/* comet sweeping round the outer guide */
+.orbit-comet {
+  position: absolute;
+  border-radius: 9999px;
+  padding: 1px;
+  background: conic-gradient(from 0deg, transparent 0 72%, color-mix(in oklab, var(--lime) 75%, transparent) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: orbit-spin 9s linear infinite;
+}
+.orbit-comet::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 9999px;
+  background: var(--lime);
+  box-shadow: 0 0 12px 2px var(--lime);
+}
+@keyframes core-ripple {
+  from {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(2.7);
+    opacity: 0;
+  }
+}
+.core-ripple {
+  animation: core-ripple 4.5s ease-out infinite;
+}
+@keyframes core-breathe {
+  50% {
+    transform: scale(1.05);
+  }
+}
+.core-breathe {
+  animation: core-breathe 3s ease-in-out infinite;
+}
+@keyframes toast-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
