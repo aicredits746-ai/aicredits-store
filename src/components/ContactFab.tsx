@@ -2,13 +2,13 @@
 
 import { motion } from "motion/react";
 import { Send } from "lucide-react";
-import { site } from "@/lib/site";
+import { tgLink } from "@/lib/site";
 import { track } from "@/lib/analytics";
 
 export function ContactFab() {
   return (
     <motion.a
-      href={site.telegram}
+      href={tgLink("Hi! I have a question about buying credits.")}
       target="_blank"
       rel="noreferrer"
       onClick={() => track("generate_lead", { method: "telegram", location: "floating_button" })}

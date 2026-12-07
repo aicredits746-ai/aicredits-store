@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ArrowRight, Calculator, Lock, Send } from "lucide-react";
-import { creditValue, productPath, type Product, type Provider } from "@/lib/data";
-import { site } from "@/lib/site";
+import { creditValue, isCreditPack, productPath, type Product, type Provider } from "@/lib/data";
+import { tgLink } from "@/lib/site";
 import { track } from "@/lib/analytics";
 import { ProviderIcon } from "./ProviderIcon";
 
@@ -48,7 +48,7 @@ export function CreditCalculator({ providers, products }: { providers: Provider[
   const packs = useMemo(
     () =>
       products
-        .filter((p) => p.provider === platform && !p.comingSoon)
+        .filter((p) => p.provider === platform && !p.comingSoon && isCreditPack(p))
         .map((p) => ({ p, credit: creditValue(p) }))
         .sort((a, b) => a.credit - b.credit)
         .map((x) => ({ ...x, covers: monthly > 0 ? x.credit / monthly : Infinity })),
@@ -68,7 +68,7 @@ export function CreditCalculator({ providers, products }: { providers: Provider[
         `• Est. monthly spend: ${usd(monthly)} for ${months} months (~${usd(need)} total)`,
       ].join("\n")
     : "";
-  const telegramHref = `${site.telegram}${site.telegramUser && message ? `?text=${encodeURIComponent(message)}` : ""}`;
+  const telegramHref = tgLink(message || undefined);
 
   const input = "w-full rounded-xl border border-white/10 bg-ink px-4 py-3 text-white outline-none focus:border-lime/50";
 

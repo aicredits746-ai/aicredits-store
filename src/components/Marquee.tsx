@@ -1,6 +1,7 @@
 const items = [
   "Instant delivery",
   "Replacement guarantee",
+  "Up to 60% off",
   "$1K to $100K in credits",
   "Verified credits",
   "24/7 Telegram support",

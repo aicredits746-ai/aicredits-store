@@ -180,6 +180,41 @@ async function PlatformBody({ params }: { params: Promise<{ platform: string }> 
           />
         )}
 
+        {seo.spotlight && (
+          <section id={seo.spotlight.id} className="scroll-mt-24 py-16 sm:py-20">
+            <div className="mx-auto max-w-6xl px-5 sm:px-6">
+              <div className="font-mono text-xs tracking-[0.25em] uppercase" style={{ color: p.color }}>{seo.spotlight.eyebrow}</div>
+              <h2 className="font-display mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">{seo.spotlight.title}</h2>
+              <p className="mt-4 max-w-2xl text-white/60">{seo.spotlight.intro}</p>
+              <div className="mt-8 grid gap-4 md:grid-cols-2">
+                {seo.spotlight.options.map((o) => (
+                  <div key={o.slug} className="glass flex flex-col rounded-3xl p-6 sm:p-7">
+                    <div className="flex items-center justify-between gap-3">
+                      <h3 className="font-display text-2xl font-bold text-white">{o.name}</h3>
+                      <span className="rounded-full border px-3 py-1 text-xs font-medium" style={{ color: p.color, borderColor: `${p.color}55` }}>{o.tag}</span>
+                    </div>
+                    <ul className="mt-5 space-y-2.5">
+                      {o.points.map((pt) => (
+                        <li key={pt} className="flex items-center gap-2.5 text-sm text-white/75">
+                          <Check className="size-4 shrink-0" style={{ color: p.color }} /> {pt}
+                        </li>
+                      ))}
+                    </ul>
+                    <Link
+                      href={`/credits/${p.id}/${o.slug}`}
+                      className="mt-6 flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold text-ink"
+                      style={{ background: p.color }}
+                    >
+                      Buy {o.name} account <ArrowRight className="size-4" />
+                    </Link>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-6 text-sm text-white/55">{seo.spotlight.tip}</p>
+            </div>
+          </section>
+        )}
+
         {seo.uses.length > 0 && (
           <section className="py-16 sm:py-24">
             <div className="mx-auto max-w-6xl px-5 sm:px-6">

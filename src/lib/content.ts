@@ -306,7 +306,7 @@ export const faqGroups: { title: string; items: { q: string; a: string }[] }[] =
   {
     title: "Payment",
     items: [
-      { q: "Why aren’t prices listed on the website?", a: "Prices change with availability and order size, so we quote each order individually. DM us on Telegram with the platform and amount — we reply with today’s best price within minutes." },
+      { q: "Why aren’t prices listed on the website?", a: "Prices change with availability and order size, so we quote each order individually. DM us on Telegram with the platform and amount — we reply with today’s best price within 2 hours." },
       { q: "Which payment methods do you accept?", a: "USDT only, on the TRC20 (Tron), BEP20 (BNB Smart Chain) or ERC20 (Ethereum) network." },
       { q: "Which USDT network should I use?", a: "TRC20 and BEP20 have the lowest network fees. ERC20 works too but Ethereum gas fees are higher. Always send on the exact network we give you." },
       { q: "When is my payment confirmed?", a: "As soon as the transaction confirms on-chain — usually a few minutes on TRC20 and BEP20." },

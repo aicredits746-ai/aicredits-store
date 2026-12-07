@@ -4,7 +4,8 @@ import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { Check, Copy, Minus, Plus, Send, ShieldCheck, Zap } from "lucide-react";
 import type { Product, Provider } from "@/lib/data";
-import { site } from "@/lib/site";
+import { tgLink } from "@/lib/site";
+import { productName } from "@/lib/data";
 import { track } from "@/lib/analytics";
 
 const COINS = ["USDT (TRC20)", "USDT (BEP20)", "USDT (ERC20)"];
@@ -23,7 +24,7 @@ export function CheckoutForm({ product: p, provider }: { product: Product; provi
       [
         "Hi! I'd like a price quote for:",
         "",
-        `• Product: ${p.credit} ${provider.short} Credit Account`,
+        `• Product: ${productName(p, provider.short)}`,
         `• Quantity: ${qty}`,
         `• Pay with: ${coin}`,
         email && `• Email: ${email}`,
@@ -34,7 +35,7 @@ export function CheckoutForm({ product: p, provider }: { product: Product; provi
      
     [p, provider, qty, coin, email],
   );
-  const telegramHref = `${site.telegram}${site.telegramUser ? `?text=${encodeURIComponent(message)}` : ""}`;
+  const telegramHref = tgLink(message);
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_400px]">
@@ -123,7 +124,7 @@ export function CheckoutForm({ product: p, provider }: { product: Product; provi
           <dl className="mt-5 space-y-3 text-sm">
             <div className="flex justify-between">
               <dt className="text-white/55">
-                {p.credit} {provider.short} account × {qty}
+                {productName(p, provider.short)} × {qty}
               </dt>
               <dd className="text-white">{qty}</dd>
             </div>
@@ -138,7 +139,7 @@ export function CheckoutForm({ product: p, provider }: { product: Product; provi
           </dl>
           <div className="mt-5 rounded-2xl border border-lime/20 bg-lime/[0.06] p-4">
             <div className="font-display text-lg font-semibold text-white">Price on request</div>
-            <p className="mt-1 text-sm text-white/65">DM us on Telegram for today’s best price — we reply within minutes.</p>
+            <p className="mt-1 text-sm text-white/65">DM us on Telegram for today’s best price — we reply within 2 hours.</p>
           </div>
 
           <a

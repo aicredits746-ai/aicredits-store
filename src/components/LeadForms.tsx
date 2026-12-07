@@ -5,7 +5,7 @@ import { motion } from "motion/react";
 import { BellRing, CheckCircle2, Loader2, Send } from "lucide-react";
 import { submitLead, type LeadState } from "@/app/actions";
 import { track } from "@/lib/analytics";
-import { site } from "@/lib/site";
+import { tgLink } from "@/lib/site";
 
 const input =
   "w-full rounded-xl border border-white/10 bg-ink px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/50 focus:border-lime/60";
@@ -40,7 +40,7 @@ export function QuoteForm({ platforms, defaultPlatform }: { platforms: { id: str
       <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} className="flex flex-col items-center gap-3 py-10 text-center">
         <CheckCircle2 className="size-12 text-teal" />
         <p className="font-display text-xl font-semibold text-white">{state.message}</p>
-        <a href={site.telegram} target="_blank" rel="noreferrer" className="text-sm text-white/55 hover:text-lime">
+        <a href={tgLink("Hi! I just sent a quote request on your website — can we speed it up here?")} target="_blank" rel="noreferrer" className="text-sm text-white/55 hover:text-lime">
           Need it faster? Message us on Telegram →
         </a>
       </motion.div>
@@ -79,7 +79,7 @@ export function QuoteForm({ platforms, defaultPlatform }: { platforms: { id: str
         {pending ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
         Get my quote
       </button>
-      <p className="text-center text-xs text-white/50 sm:col-span-2">We reply within a few hours. No spam, ever.</p>
+      <p className="text-center text-xs text-white/50 sm:col-span-2">We reply within 2 hours. No spam, ever.</p>
     </form>
   );
 }
@@ -118,9 +118,9 @@ export function AlertsForm() {
 }
 
 /** Telegram link that records a lead event when clicked. */
-export function TelegramLink({ className, children, label = "telegram" }: { className?: string; children: React.ReactNode; label?: string }) {
+export function TelegramLink({ className, children, label = "telegram", message }: { className?: string; children: React.ReactNode; label?: string; message?: string }) {
   return (
-    <a href={site.telegram} target="_blank" rel="noreferrer" className={className} onClick={() => track("generate_lead", { method: "telegram", location: label })}>
+    <a href={tgLink(message)} target="_blank" rel="noreferrer" className={className} onClick={() => track("generate_lead", { method: "telegram", location: label })}>
       {children}
     </a>
   );

@@ -102,8 +102,8 @@ export function Hero({ catalog }: { catalog: Catalog }) {
             animate="show"
             className="mt-6 max-w-lg text-base leading-relaxed text-white/60 sm:text-lg"
           >
-            Ready-to-use AWS, Azure, Google Cloud, OpenAI &amp; MongoDB credit accounts — from{" "}
-            <span className="text-white">$1K to $100K</span>. Pay with crypto, delivered to your inbox in minutes.
+            Ready-to-use AWS, Azure, Google Cloud, OpenAI &amp; MongoDB credit accounts from $1K to $100K — at up to{" "}
+            <span className="text-white">60% off</span>. Pay with crypto, delivered in minutes.
           </motion.p>
 
           <motion.div custom={3} variants={fadeUp} initial="hidden" animate="show" className="mt-7 flex flex-wrap gap-2">

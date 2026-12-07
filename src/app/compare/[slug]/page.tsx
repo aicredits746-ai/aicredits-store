@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { fitTitle } from "@/lib/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check, Trophy } from "lucide-react";
@@ -21,10 +22,10 @@ export async function generateMetadata({ params }: PageProps<"/compare/[slug]">)
   const c = getComparison((await params).slug);
   if (!c) return {};
   return {
-    title: c.title,
+    title: fitTitle(c.title),
     description: c.description,
     alternates: { canonical: `/compare/${c.slug}` },
-    openGraph: { type: "article", title: c.title, description: c.description, url: `/compare/${c.slug}` },
+    openGraph: { images: ["/opengraph-image"], type: "article", title: c.title, description: c.description, url: `/compare/${c.slug}` },
   };
 }
 

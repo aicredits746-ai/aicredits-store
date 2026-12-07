@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 export default function RefundPolicy() {
   return (
     <LegalPage
+      path="/refund-policy"
       title="Refund & Replacement Policy"
       updated="2026-12-07"
       intro="We want every credit account to work exactly as described. If it doesn’t, here is how we make it right."

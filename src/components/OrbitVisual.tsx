@@ -123,8 +123,8 @@ export function OrbitVisual() {
 
       {/* floating badge */}
       <div className="animate-float glass absolute top-2 -right-1 rounded-xl px-3 py-2 text-xs sm:top-6 sm:right-0">
-        <div className="text-white/50">Credits</div>
-        <div className="font-display text-base font-bold text-lime">$1K – $100K</div>
+        <div className="text-white/50">You save</div>
+        <div className="font-display text-base font-bold text-lime">up to 60%</div>
       </div>
     </div>
   );

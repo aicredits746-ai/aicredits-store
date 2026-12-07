@@ -7,9 +7,9 @@ import { QuoteForm, TelegramLink } from "@/components/LeadForms";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: `Contact ${site.name} on Telegram for orders, bulk quotes and support. Fast replies, every day.`,
+  description: `Contact ${site.name} on Telegram for orders, bulk quotes and support. We reply within 2 hours.`,
   alternates: { canonical: "/contact" },
-  openGraph: { title: `Contact ${site.name}`, url: "/contact" },
+  openGraph: { images: ["/opengraph-image"], title: `Contact ${site.name}`, url: "/contact" },
 };
 
 export default async function ContactPage() {
@@ -17,7 +17,7 @@ export default async function ContactPage() {
   const topics = [
     { icon: Users, t: "Bulk & agency orders", d: "Need several accounts or a custom amount? Use the form below or message us for volume pricing." },
     { icon: RefreshCcw, t: "Support & replacements", d: "Send your order reference and a short description of the issue. Replacements are covered by our replacement guarantee." },
-    { icon: Clock, t: "Response times", d: "Telegram is fastest — usually within minutes during the day. Form and email replies within a few hours." },
+    { icon: Clock, t: "Response times", d: "We reply within 2 hours — on Telegram, by email or to the form below." },
   ];
   return (
     <PageShell
@@ -30,7 +30,7 @@ export default async function ContactPage() {
           <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-lime/10 text-lime"><MessageCircle className="size-7" /></span>
           <span>
             <span className="block font-display text-xl font-semibold text-white">Telegram</span>
-            <span className="block text-sm text-white/60">{site.telegramUser ? `@${site.telegramUser}` : "Chat with us"} · fastest response</span>
+            <span className="block text-sm text-white/60">{site.telegramUser ? `@${site.telegramUser}` : "Chat with us"} · replies within 2 hours</span>
           </span>
         </TelegramLink>
         {site.email ? (
@@ -38,7 +38,7 @@ export default async function ContactPage() {
             <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-sky/10 text-sky"><Mail className="size-7" /></span>
             <span>
               <span className="block font-display text-xl font-semibold text-white">Email</span>
-              <span className="block text-sm text-white/60">{site.email} · replies within a few hours</span>
+              <span className="block text-sm text-white/60">{site.email} · replies within 2 hours</span>
             </span>
           </a>
         ) : (

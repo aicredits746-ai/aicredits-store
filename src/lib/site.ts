@@ -3,7 +3,7 @@ export const site = {
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://aicreditshop.com").replace(/\/$/, ""),
   title: "Buy AWS, Azure, Google Cloud & OpenAI Credits | AI Credit Shop",
   description:
-    "Buy discounted AWS, Azure, Google Cloud, OpenAI and MongoDB Atlas credit accounts — from $1K to $100K in credits. Pay with crypto, instant delivery, replacement guarantee.",
+    "Buy discounted AWS, Azure, Google Cloud, OpenAI & MongoDB credit accounts — $1K to $100K in credits. Pay with USDT, instant delivery, replacement guarantee.",
   // Set NEXT_PUBLIC_TELEGRAM_USERNAME (without @) in .env.local — all "Contact" and checkout buttons use it.
   telegramUser: process.env.NEXT_PUBLIC_TELEGRAM_USERNAME ?? "",
   // Optional support email shown on the contact page (NEXT_PUBLIC_SUPPORT_EMAIL).
@@ -29,5 +29,15 @@ export const site = {
     "claude api credits",
   ],
 };
+
+/** Default pre-filled Telegram message. */
+export const TG_DEFAULT = "Hi! I'm interested in buying cloud / AI credits from AI Credit Shop.";
+
+/** Telegram chat link with a pre-filled message (falls back to t.me when no username is set). */
+export const tgLink = (text: string = TG_DEFAULT) =>
+  site.telegramUser ? `https://t.me/${site.telegramUser}?text=${encodeURIComponent(text)}` : "https://t.me/";
+
+/** Titles longer than ~45 chars skip the " | AI Credit Shop" suffix so search results don't truncate them. */
+export const fitTitle = (t: string) => (t.length > 45 ? { absolute: t } : t);
 
 export const abs = (path = "/") => `${site.url}${path.startsWith("/") ? path : `/${path}`}`;

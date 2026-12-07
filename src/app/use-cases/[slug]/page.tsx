@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { fitTitle } from "@/lib/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Lightbulb } from "lucide-react";
@@ -21,10 +22,10 @@ export async function generateMetadata({ params }: PageProps<"/use-cases/[slug]"
   const u = getUseCase((await params).slug);
   if (!u) return {};
   return {
-    title: u.title,
+    title: fitTitle(u.title),
     description: u.description,
     alternates: { canonical: `/use-cases/${u.slug}` },
-    openGraph: { type: "article", title: u.title, description: u.description, url: `/use-cases/${u.slug}` },
+    openGraph: { images: ["/opengraph-image"], type: "article", title: u.title, description: u.description, url: `/use-cases/${u.slug}` },
   };
 }
 

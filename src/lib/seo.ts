@@ -9,6 +9,15 @@ export type PlatformSeo = {
   keywords: string[];
   uses: string[];
   faqs: { q: string; a: string }[];
+  /** Optional extra section on the platform page (e.g. Indian AWS accounts). */
+  spotlight?: {
+    id: string;
+    eyebrow: string;
+    title: string;
+    intro: string;
+    options: { name: string; tag: string; points: string[]; slug: string }[];
+    tip: string;
+  };
 };
 
 const common = (name: string) => [
@@ -24,14 +33,36 @@ const common = (name: string) => [
 
 export const platformSeo: Record<string, PlatformSeo> = {
   aws: {
-    title: "Buy AWS Credits — $1K to $25K AWS Credit Accounts",
+    title: "Buy AWS Credits — $1K to $25K Credit Accounts",
     description:
-      "Buy AWS credit accounts with $1,000, $5,000, $10,000 or $25,000 in credits. Pay with crypto, instant delivery, replacement guarantee.",
+      "Buy AWS credit accounts with $1,000, $5,000, $10,000 or $25,000 in credits at up to 60% off. Indian AWS accounts too. Pay with crypto.",
     h1: "Buy AWS Credits",
     intro:
       "Ready-to-use Amazon Web Services accounts preloaded with $1K, $5K, $10K or $25K in credits. Launch EC2 instances, store data in S3, run Bedrock and SageMaker models and deploy Lambda functions — for a fraction of list price.",
-    keywords: ["buy aws credits", "aws credit account", "aws credits for sale", "cheap aws credits", "aws $25k credits", "aws activate credits", "aws bedrock credits"],
+    keywords: ["buy aws credits", "aws credit account", "aws credits for sale", "cheap aws credits", "aws $25k credits", "aws activate credits", "aws bedrock credits", "indian aws account", "aws india account", "aws seller of record india", "aispl aws account"],
     uses: ["EC2 & Lightsail compute", "Bedrock & SageMaker AI", "S3 storage & CloudFront", "Lambda & serverless", "RDS & DynamoDB databases", "EKS / ECS containers"],
+    spotlight: {
+      id: "indian-aws-accounts",
+      eyebrow: "Made for India",
+      title: "Indian AWS accounts — New & Legacy SOR",
+      intro:
+        "Building for Indian customers or need INR invoices? Get a verified, ready-to-use AWS account billed by the right Seller of Record (SOR) — the AWS entity that invoices you.",
+      options: [
+        {
+          name: "New SOR",
+          tag: "Billed by AWS India",
+          slug: "indian-new-sor",
+          points: ["INR billing with GST invoices", "Fresh, verified account — ready to use", "Ideal for Indian startups & businesses", "Delivered on Telegram after payment"],
+        },
+        {
+          name: "Legacy SOR",
+          tag: "Older account history",
+          slug: "indian-legacy-sor",
+          points: ["Established, older Indian account", "Useful where account age matters", "Verified before delivery", "Limited availability — ask on Telegram"],
+        },
+      ],
+      tip: "Not sure which you need? In an existing account, check Billing → Account settings for the Seller of Record, or just message us.",
+    },
     faqs: [
       {
         q: "Which AWS credit amounts are available?",
@@ -41,11 +72,23 @@ export const platformSeo: Record<string, PlatformSeo> = {
         q: "Which AWS services can I use the credits on?",
         a: "AWS promotional credits apply to most services including EC2, S3, Lambda, RDS, Bedrock and SageMaker. A few services such as Marketplace purchases and Reserved Instances are typically excluded.",
       },
+      {
+        q: "What is the AWS Seller of Record (SOR)?",
+        a: "The Seller of Record is the AWS entity that bills your account. Indian accounts are billed by AWS’s Indian entity in INR with GST, while global accounts are billed by Amazon Web Services, Inc. in USD.",
+      },
+      {
+        q: "New SOR or Legacy SOR — which Indian AWS account should I choose?",
+        a: "Choose New SOR for a fresh Indian account with INR billing and GST invoices. Choose Legacy SOR if you want an older account with established history. Not sure? Message us on Telegram and we’ll help you pick.",
+      },
+      {
+        q: "Can I add an Indian AWS account to my existing AWS Organization?",
+        a: "Usually only if the seller of record matches — AWS generally doesn’t let accounts billed by different AWS entities sit in one Organization. Tell us your setup and we’ll recommend the right account.",
+      },
       ...common("AWS"),
     ],
   },
   azure: {
-    title: "Buy Azure Credits — $25K & $100K Azure Credit Accounts",
+    title: "Buy Azure Credits — $25K & $100K Accounts",
     description:
       "Buy Microsoft Azure credit accounts with $25,000 or $100,000 in credits ($350K coming soon). Pay with crypto, fast delivery, replacement guarantee.",
     h1: "Buy Azure Credits",
@@ -66,7 +109,7 @@ export const platformSeo: Record<string, PlatformSeo> = {
     ],
   },
   gcp: {
-    title: "Buy Google Cloud Credits — GCP Credit Accounts from $1K",
+    title: "Buy Google Cloud Credits — GCP Credit Accounts",
     description:
       "Buy Google Cloud (GCP) credit accounts with $1,000 to $10,000 in credits. Use on Vertex AI, BigQuery and GKE. Pay with crypto.",
     h1: "Buy Google Cloud Credits",
@@ -108,7 +151,7 @@ export const platformSeo: Record<string, PlatformSeo> = {
     ],
   },
   mongodb: {
-    title: "Buy MongoDB Atlas Credits — Database Credit Accounts",
+    title: "Buy MongoDB Atlas Credits — Credit Accounts",
     description:
       "Buy MongoDB Atlas credit accounts for dedicated and serverless clusters, Atlas Search and Vector Search on AWS, Google Cloud or Azure. Pay with USDT, fast delivery.",
     h1: "Buy MongoDB Atlas Credits",

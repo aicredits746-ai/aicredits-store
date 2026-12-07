@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { fitTitle } from "@/lib/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ChevronRight, Clock } from "lucide-react";
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/guides/[slug]">):
   if (!g) return {};
   const path = `/guides/${g.slug}`;
   return {
-    title: g.title,
+    title: fitTitle(g.title),
     description: g.description,
     keywords: g.keywords,
     alternates: { canonical: path },

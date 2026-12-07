@@ -7,9 +7,9 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: `${site.name} sells ready-to-use AWS, Azure, Google Cloud, OpenAI and MongoDB Atlas credit accounts. Paid in USDT, delivered fast, backed by a replacement guarantee.`,
+  description: `${site.name} sells ready-to-use AWS, Azure, Google Cloud, OpenAI and MongoDB credit accounts. Paid in USDT, delivered fast, with a replacement guarantee.`,
   alternates: { canonical: "/about" },
-  openGraph: { title: `About ${site.name}`, url: "/about" },
+  openGraph: { images: ["/opengraph-image"], title: `About ${site.name}`, url: "/about" },
 };
 
 const values = [

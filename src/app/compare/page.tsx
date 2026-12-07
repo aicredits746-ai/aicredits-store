@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check, ChevronRight } from "lucide-react";
 import { getCatalog } from "@/lib/catalog";
-import { creditRange, creditValue, productPath } from "@/lib/data";
+import { creditRange, creditValue, isCreditPack, productName, productPath } from "@/lib/data";
 import { comparisons, profiles } from "@/lib/content";
 import { breadcrumbLd, faqLd } from "@/lib/schema";
 import { Navbar } from "@/components/Navbar";
@@ -14,11 +14,11 @@ import { Faq } from "@/components/Faq";
 import { CtaBand } from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "AWS vs Azure vs Google Cloud vs OpenAI Credits — Compare",
+  title: "Compare Cloud & AI Credits: AWS, Azure, GCP",
   description:
-    "Compare AWS, Azure, Google Cloud, OpenAI and MongoDB Atlas credit accounts side by side: credit amounts, validity, AI services and which platform suits your workload.",
+    "Compare AWS, Azure, Google Cloud, OpenAI and MongoDB Atlas credits side by side: credit amounts, AI services and which platform suits your workload.",
   alternates: { canonical: "/compare" },
-  openGraph: { title: "Compare AWS, Azure, GCP, OpenAI & MongoDB Credits", url: "/compare" },
+  openGraph: { images: ["/opengraph-image"], title: "Compare AWS, Azure, GCP, OpenAI & MongoDB Credits", url: "/compare" },
 };
 
 const faqs = [
@@ -36,7 +36,7 @@ export default async function ComparePage() {
     .sort((a, b) => a.prov.short.localeCompare(b.prov.short) || creditValue(a.p) - creditValue(b.p));
 
   const stat = (id: string) => {
-    const items = products.filter((p) => p.provider === id);
+    const items = products.filter((p) => p.provider === id && isCreditPack(p));
     const sellable = items.filter((p) => !p.comingSoon);
     return {
       amounts: items.map((p) => p.credit + (p.comingSoon ? " (soon)" : "")).join(", ") || "—",
@@ -138,7 +138,7 @@ export default async function ComparePage() {
                       <td className="px-5 py-3.5">
                         <span className="flex items-center gap-3">
                           <ProviderIcon id={prov.id} color={prov.color} className="size-5" />
-                          <span className="font-medium text-white">{p.credit} {prov.short}</span>
+                          <span className="font-medium text-white">{productName(p, prov.short)}</span>
                         </span>
                       </td>
                       <td className="px-5 py-3.5 text-white/80">{p.validity || "—"}</td>

@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 export default function Privacy() {
   return (
     <LegalPage
+      path="/privacy"
       title="Privacy Policy"
       updated="2026-12-07"
       intro="We collect as little personal data as possible. This policy explains what we collect, why, and the choices you have."

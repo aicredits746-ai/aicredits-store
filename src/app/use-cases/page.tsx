@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Best Cloud & AI Credits by Use Case",
   description: "Find the best cloud or AI credits for your workload — AI & ML, LLM apps, startups, web hosting, data analytics and Kubernetes.",
   alternates: { canonical: "/use-cases" },
-  openGraph: { title: "Best Cloud & AI Credits by Use Case", url: "/use-cases" },
+  openGraph: { images: ["/opengraph-image"], title: "Best Cloud & AI Credits by Use Case", url: "/use-cases" },
 };
 
 export default function UseCasesIndex() {

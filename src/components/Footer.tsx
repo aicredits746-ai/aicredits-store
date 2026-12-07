@@ -39,6 +39,7 @@ export function Footer() {
       title: "Credits",
       links: [
         { label: "AWS credits", href: "/credits/aws" },
+        { label: "Indian AWS accounts", href: "/credits/aws#indian-aws-accounts" },
         { label: "Azure credits", href: "/credits/azure" },
         { label: "Google Cloud credits", href: "/credits/gcp" },
         { label: "OpenAI credits", href: "/credits/openai" },
@@ -52,6 +53,7 @@ export function Footer() {
         { label: "How to buy AWS credits", href: "/guides/how-to-buy-aws-credits" },
         { label: "Reduce your AWS bill", href: "/guides/reduce-aws-bill" },
         { label: "Azure credits explained", href: "/guides/azure-credits-guide" },
+        { label: "OpenAI API credits guide", href: "/guides/openai-api-credits-guide" },
         { label: "Pay with USDT", href: "/guides/pay-with-usdt-trc20-bep20-erc20" },
         { label: "All guides", href: "/guides" },
         { label: "AWS vs Azure", href: "/compare/aws-vs-azure" },

@@ -11,10 +11,10 @@ import { Providers } from "@/components/Providers";
 import { HowItWorks } from "@/components/HowItWorks";
 
 export const metadata: Metadata = {
-  title: "Buy Cloud & AI Credits — AWS, Azure, GCP, OpenAI, MongoDB",
+  title: "Buy Cloud & AI Credits by Platform",
   description: "Choose a platform and buy ready-to-use AWS, Azure, Google Cloud or OpenAI credit accounts. Pay with USDT, instant delivery, replacement guarantee.",
   alternates: { canonical: "/credits" },
-  openGraph: { title: "Buy Cloud & AI Credits", url: "/credits" },
+  openGraph: { images: ["/opengraph-image"], title: "Buy Cloud & AI Credits", url: "/credits" },
 };
 
 export default async function CreditsHub() {

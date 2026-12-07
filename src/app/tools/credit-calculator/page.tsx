@@ -3,13 +3,13 @@ import { getCatalog } from "@/lib/catalog";
 import { PageShell } from "@/components/PageShell";
 import { CreditCalculator } from "@/components/CreditCalculator";
 import { QuoteSection } from "@/components/QuoteSection";
-import { abs } from "@/lib/site";
+import { abs, fitTitle } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Cloud Credit Calculator — How Long Will Your Credits Last?",
+  title: fitTitle("Cloud Credit Calculator — How Long Will Your Credits Last?"),
   description: "Free calculator for AWS, Azure, Google Cloud, OpenAI and MongoDB Atlas credits. Enter your monthly spend to see which credit pack you need and how long it lasts.",
   alternates: { canonical: "/tools/credit-calculator" },
-  openGraph: { title: "Cloud & AI Credit Calculator", url: "/tools/credit-calculator" },
+  openGraph: { images: ["/opengraph-image"], title: "Cloud & AI Credit Calculator", url: "/tools/credit-calculator" },
 };
 
 export default async function CalculatorPage() {

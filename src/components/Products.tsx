@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { MessageCircle, Send, ShoppingCart, Sparkles } from "lucide-react";
-import { site } from "@/lib/site";
+import { tgLink } from "@/lib/site";
 import { track } from "@/lib/analytics";
-import { productPath, type Catalog, type Product, type Provider } from "@/lib/data";
+import { isCreditPack, productName, productPath, type Catalog, type Product, type Provider } from "@/lib/data";
 import { ProviderIcon } from "./ProviderIcon";
 import { SectionHeading } from "./Reveal";
 import { WaitlistForm } from "./WaitlistForm";
@@ -15,8 +15,8 @@ export const FILTER_EVENT = "catalog:filter";
 
 export function ProductCard({ p, prov }: { p: Product; prov?: Provider }) {
   const soldOut = !p.comingSoon && !p.inStock;
-  const dmText = `Hi! I'm interested in the ${p.credit} ${prov?.short ?? p.provider.toUpperCase()} credit account. What's today's price?`;
-  const dmHref = `${site.telegram}${site.telegramUser ? `?text=${encodeURIComponent(dmText)}` : ""}`;
+  const name = productName(p, prov?.short ?? p.provider.toUpperCase());
+  const dmHref = tgLink(`Hi! I'm interested in the ${name}. What's today's price?`);
   const platform = prov?.short ?? p.provider.toUpperCase();
 
   return (
@@ -49,7 +49,7 @@ export function ProductCard({ p, prov }: { p: Product; prov?: Provider }) {
         <h3 className="font-display text-4xl font-bold text-white">
           <Link href={productPath(p)} className="hover:underline focus-visible:underline">
             {p.credit}
-            <span className="sr-only"> {platform} credits</span>
+            <span className="sr-only"> {isCreditPack(p) ? `${platform} credits` : p.title}</span>
           </Link>
         </h3>
         <p className="mt-1 text-sm text-white/50">
@@ -81,7 +81,7 @@ export function ProductCard({ p, prov }: { p: Product; prov?: Provider }) {
             <Link
               href={productPath(p)}
               className="flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] py-3 text-sm font-semibold text-white transition group-hover:border-lime group-hover:bg-lime group-hover:text-ink"
-              aria-label={`Buy ${p.credit} ${platform} credit account`}
+              aria-label={`Buy ${name}`}
             >
               <ShoppingCart className="size-4" /> Buy
             </Link>
@@ -91,7 +91,7 @@ export function ProductCard({ p, prov }: { p: Product; prov?: Provider }) {
               rel="noreferrer"
               onClick={() => track("generate_lead", { method: "card_dm", item: p.id })}
               className="flex items-center justify-center gap-2 rounded-xl border border-teal/30 bg-teal/10 py-3 text-sm font-semibold text-teal transition hover:border-teal hover:bg-teal hover:text-ink"
-              aria-label={`DM us on Telegram about ${p.credit} ${platform} credits`}
+              aria-label={`DM us on Telegram about the ${name}`}
             >
               <Send className="size-4" /> DM
             </a>

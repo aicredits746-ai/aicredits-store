@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, CheckCircle2, ChevronRight, Clock, KeyRound, Mail, Send } from "lucide-react";
 import { getCatalog } from "@/lib/catalog";
-import { productPath } from "@/lib/data";
+import { isCreditPack, productName, productPath } from "@/lib/data";
 import { getPlatformSeo } from "@/lib/seo";
 import { breadcrumbLd, faqLd } from "@/lib/schema";
 import { Navbar } from "@/components/Navbar";
@@ -36,10 +36,12 @@ export async function generateMetadata({ params }: PageProps<"/credits/[platform
   const data = await load(platform, slug);
   if (!data) return {};
   const { product: p, provider } = data;
-  const title = `Buy ${p.credit} ${provider.short} Credits — ${provider.short} Credit Account`;
+  const title = isCreditPack(p) ? `Buy ${p.credit} ${provider.short} Credits — Instant Delivery` : `Buy ${productName(p, provider.short)}`;
   const description = p.comingSoon
     ? `${p.credit} ${provider.name} credit accounts are coming soon. Join the waitlist to get first access and launch pricing.`
-    : `Buy a ready-to-use ${provider.name} account with ${p.credit} in credits at a discount. Pay with USDT, instant delivery, replacement guarantee. DM for today’s price.`;
+    : isCreditPack(p)
+      ? `Buy a ready-to-use ${provider.name} account with ${p.credit} in credits at a discount. Pay with USDT, instant delivery, replacement guarantee. DM for today’s price.`
+      : `Buy a verified ${p.title} (${p.credit}) — ready to use, delivered on Telegram. Pay with USDT, replacement guarantee. DM for today’s price.`;
   const path = productPath(p);
   return {
     title,
@@ -57,22 +59,23 @@ export default async function ProductPage({ params }: PageProps<"/credits/[platf
   const { product: p, provider, siblings } = data;
   const seo = getPlatformSeo(provider.id, provider.name, provider.short);
 
+  const pack = isCreditPack(p);
   const included = [
-    { icon: KeyRound, text: `Ready-to-use ${provider.short} account with ${p.credit} in credits applied` },
-    { icon: Clock, text: p.validity ? `Credits valid for ${p.validity}` : "Long credit validity" },
+    { icon: KeyRound, text: pack ? `Ready-to-use ${provider.short} account with ${p.credit} in credits applied` : `Verified ${p.title} (${p.credit}), ready to use` },
+    { icon: Clock, text: !pack ? "Account details confirmed with you before payment" : p.validity ? `Credits valid for ${p.validity}` : "Long credit validity" },
     { icon: Mail, text: "Login details delivered on Telegram (and email if provided)" },
     { icon: CheckCircle2, text: "Replacement guarantee" },
   ];
-  const specs: [string, string][] = [
+  const specs = [
     ["Platform", provider.name],
-    ["Credit balance", p.credit],
+    pack ? ["Credit balance", p.credit] : ["Account type", productName(p, provider.short)],
     ["Price", p.comingSoon ? "Announced at launch" : "On request — DM us on Telegram"],
     ["Validity", p.validity || "—"],
     ["Delivery", "Instant, via Telegram"],
     ["Payment", "USDT — TRC20, BEP20 or ERC20"],
     ["Guarantee", "Replacement if not as described"],
     ["Use it for", seo.uses.slice(0, 3).join(", ") || provider.tagline],
-  ];
+  ] as [string, string][];
 
   return (
     <>
@@ -82,7 +85,7 @@ export default async function ProductPage({ params }: PageProps<"/credits/[platf
             { name: "Home", path: "/" },
             { name: "Credits", path: "/credits" },
             { name: `${provider.short} Credits`, path: `/credits/${provider.id}` },
-            { name: `${p.credit} ${provider.short} Credits`, path: productPath(p) },
+            { name: productName(p, provider.short), path: productPath(p) },
           ]),
           faqLd(seo.faqs),
         ]}
@@ -109,7 +112,7 @@ export default async function ProductPage({ params }: PageProps<"/credits/[platf
             <div className="min-w-0 flex-1">
               <div className="text-sm text-white/60">{provider.name}</div>
               <h1 className="font-display mt-1 text-3xl font-bold text-white sm:text-4xl">
-                {p.credit} {provider.short} Credit Account
+                {productName(p, provider.short)}
               </h1>
               <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">
                 {p.comingSoon ? (
@@ -158,8 +161,9 @@ export default async function ProductPage({ params }: PageProps<"/credits/[platf
               <div className="mt-4 space-y-4 leading-relaxed text-white/65">
                 {p.description ? <p>{p.description}</p> : null}
                 <p>
-                  This is a ready-to-use {provider.name} account with {p.credit} in credits already applied. There’s no application, approval
-                  or waiting period — sign in, secure the account and start deploying as soon as it’s delivered.
+                  {pack
+                    ? `This is a ready-to-use ${provider.name} account with ${p.credit} in credits already applied. There’s no application, approval or waiting period — sign in, secure the account and start deploying as soon as it’s delivered.`
+                    : `This is a verified ${p.title} (${p.credit}), ready to use as soon as it’s delivered — no sign-up, verification or approval wait on your side.`}
                 </p>
                 <p>{seo.intro}</p>
               </div>
@@ -220,7 +224,7 @@ export default async function ProductPage({ params }: PageProps<"/credits/[platf
               ))}
             </ol>
             <p className="mt-6 flex items-center gap-2 text-sm text-white/60">
-              <Send className="size-4 text-teal" /> Questions first? Message us on Telegram — we usually reply within minutes.
+              <Send className="size-4 text-teal" /> Questions first? Message us on Telegram — we reply within 2 hours.
             </p>
           </section>
 
@@ -231,7 +235,7 @@ export default async function ProductPage({ params }: PageProps<"/credits/[platf
                 {[
                   "Sign in with the details we send you.",
                   "Change the password and enable multi-factor authentication.",
-                  `Open billing and confirm the ${p.credit} credit balance.`,
+                  pack ? `Open billing and confirm the ${p.credit} credit balance.` : "Open billing and confirm the account details and Seller of Record.",
                   "Set a budget alert so you always know your remaining credits.",
                   "Start building — deploy your first service.",
                 ].map((s, i) => (
@@ -245,7 +249,7 @@ export default async function ProductPage({ params }: PageProps<"/credits/[platf
             <div className="glass rounded-3xl p-6">
               <h2 className="font-display text-xl font-bold text-white">Not sure this is the right pack?</h2>
               <ul className="mt-4 space-y-3 text-sm">
-                <li><Link href="/tools/credit-calculator" className="flex items-center gap-1.5 text-lime underline underline-offset-2">Calculate how long {p.credit} lasts <ArrowRight className="size-4" /></Link></li>
+                <li><Link href="/tools/credit-calculator" className="flex items-center gap-1.5 text-lime underline underline-offset-2">{pack ? `Calculate how long ${p.credit} lasts` : "Estimate the credits you’ll need"} <ArrowRight className="size-4" /></Link></li>
                 <li><Link href="/compare" className="flex items-center gap-1.5 text-lime underline underline-offset-2">Compare all platforms <ArrowRight className="size-4" /></Link></li>
                 <li><Link href="/contact" className="flex items-center gap-1.5 text-lime underline underline-offset-2">Need a custom amount? Talk to us <ArrowRight className="size-4" /></Link></li>
               </ul>

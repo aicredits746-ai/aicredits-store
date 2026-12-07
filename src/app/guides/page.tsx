@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: "Cloud & AI Credits Guides",
   description: "Practical guides on buying and using AWS, Azure, Google Cloud and OpenAI credits, cutting cloud costs and paying with USDT.",
   alternates: { canonical: "/guides" },
-  openGraph: { title: "Cloud & AI Credits Guides", url: "/guides" },
+  openGraph: { images: ["/opengraph-image"], title: "Cloud & AI Credits Guides", url: "/guides" },
 };
 
 export default function GuidesIndex() {

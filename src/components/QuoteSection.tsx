@@ -18,7 +18,7 @@ export function QuoteSection({ platforms, defaultPlatform }: { platforms: { id: 
             {[
               { icon: Percent, t: "Volume pricing", d: "Better rates when you buy several accounts." },
               { icon: Building2, t: "Custom amounts", d: "Credit amounts beyond our standard packs." },
-              { icon: Clock3, t: "Fast response", d: "A real person replies within a few hours." },
+              { icon: Clock3, t: "Fast response", d: "A real person replies within 2 hours." },
             ].map((x) => (
               <li key={x.t} className="flex gap-4">
                 <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-lime/10">

@@ -3,12 +3,15 @@ import { ChevronRight } from "lucide-react";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { ContactFab } from "./ContactFab";
+import { JsonLd } from "./JsonLd";
+import { breadcrumbLd } from "@/lib/schema";
 
 export type LegalSection = { h: string; p: string[] };
 
-export function LegalPage({ title, updated, intro, sections }: { title: string; updated: string; intro: string; sections: LegalSection[] }) {
+export function LegalPage({ title, path, updated, intro, sections }: { title: string; path: string; updated: string; intro: string; sections: LegalSection[] }) {
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: title, path }])} />
       <Navbar />
       <main className="flex-1 pt-28 pb-20 sm:pt-36">
         <article className="mx-auto max-w-3xl px-5 sm:px-6">

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "FAQ — Buying Cloud & AI Credits",
   description: "Answers about ordering, USDT payment (TRC20, BEP20, ERC20), delivery, our replacement guarantee and AWS, Azure, Google Cloud, OpenAI & MongoDB credits.",
   alternates: { canonical: "/faq" },
-  openGraph: { title: "FAQ — AI Credit Shop", url: "/faq" },
+  openGraph: { images: ["/opengraph-image"], title: "FAQ — AI Credit Shop", url: "/faq" },
 };
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");

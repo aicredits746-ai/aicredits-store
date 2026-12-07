@@ -27,9 +27,10 @@ export type Product = {
 
 export type Catalog = { providers: Provider[]; products: Product[] };
 
-/** "$25,000" → "25k-credits", "$2,500" → "2500-credits" */
+/** "$25,000" → "25k-credits", "$2,500" → "2500-credits", "New SOR" → "new-sor" */
 export function creditSlug(label: string) {
   const n = Number(label.replace(/\D/g, "")) || 0;
+  if (!n) return label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "account";
   return `${n >= 1000 && n % 1000 === 0 ? `${n / 1000}k` : n}-credits`;
 }
 
@@ -48,7 +49,19 @@ export function creditRange(products: Pick<Product, "credit">[]) {
   return lo === hi ? shortCredit(lo) : `${shortCredit(lo)} – ${shortCredit(hi)}`;
 }
 
+/** Credit packs have a "$" amount; other products (e.g. Indian AWS accounts) are whole accounts. */
+export const isCreditPack = (p: Pick<Product, "credit">) => creditValue(p) > 0;
+
+/** Display name: "$5,000 AWS Credit Account" or "Indian AWS Account — New SOR". */
+export const productName = (p: Pick<Product, "credit" | "title">, short: string) =>
+  isCreditPack(p) ? `${p.credit} ${short} Credit Account` : `${p.title} — ${p.credit}`;
+
 export const productPath = (p: Pick<Product, "provider" | "slug">) => `/credits/${p.provider}/${p.slug}`;
+
+// Whole-account product (no credit amount), with an explicit slug.
+const A = (id: string, provider: string, title: string, label: string, slug: string, description: string, badge: string | null = null): Product => ({
+  id, slug, provider, title, credit: label, description, inStock: true, validity: "", badge, comingSoon: false,
+});
 
 const P = (id: string, provider: string, title: string, credit: string, validity: string, badge: string | null = null, comingSoon = false): Product => ({
   id, slug: creditSlug(credit), provider, title, credit, description: "", inStock: !comingSoon, validity, badge, comingSoon,
@@ -68,6 +81,8 @@ export const fallbackCatalog: Catalog = {
     P("aws-5k", "aws", "AWS Credit Account", "$5,000", "12 months", "Best seller"),
     P("aws-10k", "aws", "AWS Credit Account", "$10,000", "12 months"),
     P("aws-25k", "aws", "AWS Credit Account", "$25,000", "12 months", "Best value"),
+    A("aws-in-new", "aws", "Indian AWS Account", "New SOR", "indian-new-sor", "Verified Indian AWS account billed by AWS India — INR invoices with GST, ready to use.", "India"),
+    A("aws-in-legacy", "aws", "Indian AWS Account", "Legacy SOR", "indian-legacy-sor", "Verified older Indian AWS account with established history. Limited availability.", "Limited"),
     P("azure-25k", "azure", "Azure Credit Account", "$25,000", "12 months"),
     P("azure-100k", "azure", "Azure Credit Account", "$100,000", "12 months", "Enterprise"),
     P("azure-350k", "azure", "Azure Credit Account", "$350,000", "12 months", null, true),

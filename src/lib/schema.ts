@@ -1,5 +1,5 @@
 // schema.org structured data builders (rendered as JSON-LD for rich results).
-import { productPath, type Product, type Provider } from "./data";
+import { productName, productPath, type Product, type Provider } from "./data";
 import { abs, site } from "./site";
 
 type Json = Record<string, unknown>;
@@ -34,7 +34,7 @@ export function productListLd(products: Product[], providers: Provider[], name: 
     name,
     itemListElement: products.map((p, i) => {
       const prov = providers.find((x) => x.id === p.provider);
-      return { "@type": "ListItem", position: i + 1, name: `${p.credit} ${prov?.short ?? p.provider} Credit Account`, url: abs(productPath(p)) };
+      return { "@type": "ListItem", position: i + 1, name: productName(p, prov?.short ?? p.provider), url: abs(productPath(p)) };
     }),
   };
 }

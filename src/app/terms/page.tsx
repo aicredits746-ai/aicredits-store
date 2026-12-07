@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 export default function Terms() {
   return (
     <LegalPage
+      path="/terms"
       title="Terms of Service"
       updated="2026-12-07"
       intro="These Terms of Service govern your use of this website and any purchase you make from AI Credit Shop (“we”, “us”). By placing an order you agree to these terms."

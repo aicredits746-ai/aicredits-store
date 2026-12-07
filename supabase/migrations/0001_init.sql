@@ -287,6 +287,8 @@ select * from (values
   ('aws', '5k-credits', 'AWS Credit Account',          '$5,000',    549.00,  699.00, '12 months', 'Best seller', false, 2),
   ('aws', '10k-credits', 'AWS Credit Account',          '$10,000',   999.00, 1299.00, '12 months', null,          false, 3),
   ('aws', '25k-credits', 'AWS Credit Account',          '$25,000',  2199.00, 2899.00, '12 months', 'Best value',  false, 4),
+  ('aws', 'indian-new-sor', 'Indian AWS Account',       'New SOR',     99.00,    null, '',          'India',       false, 5),
+  ('aws', 'indian-legacy-sor', 'Indian AWS Account',    'Legacy SOR', 149.00,    null, '',          'Limited',     false, 6),
   ('azure', '25k-credits', 'Azure Credit Account',        '$25,000',  2299.00, 2999.00, '12 months', null,          false, 1),
   ('azure', '100k-credits', 'Azure Credit Account',        '$100,000', 7999.00, 9999.00, '12 months', 'Enterprise',  false, 2),
   ('azure', '350k-credits', 'Azure Credit Account',        '$350,000',    0.00,    null, '12 months', null,          true,  3),

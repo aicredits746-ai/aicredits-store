@@ -20,11 +20,11 @@ import { ProductsExplorer } from "@/components/ProductsExplorer";
 import { QuoteSection } from "@/components/QuoteSection";
 
 export const metadata: Metadata = {
-  title: "All Cloud & AI Credit Packs — AWS, Azure, GCP, OpenAI",
+  title: "All Credit Packs — AWS, Azure, GCP, OpenAI",
   description:
-    "Browse every AWS, Azure, Google Cloud, OpenAI and MongoDB Atlas credit account we offer — from $1K to $100K in credits. DM for pricing, pay with USDT, instant delivery.",
+    "Every AWS, Azure, Google Cloud, OpenAI and MongoDB Atlas credit account we offer — $1K to $100K in credits. Pay with USDT, instant delivery.",
   alternates: { canonical: "/products" },
-  openGraph: { title: "All Cloud & AI Credit Packs", url: "/products" },
+  openGraph: { images: ["/opengraph-image"], title: "All Cloud & AI Credit Packs", url: "/products" },
 };
 
 export default async function ProductsPage() {

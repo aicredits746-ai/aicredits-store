@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { motion, useMotionTemplate, useMotionValue } from "motion/react";
-import { ArrowRight, Layers, Send, Sparkles } from "lucide-react";
+import { ArrowRight, Layers, Send, ShoppingCart, Sparkles } from "lucide-react";
 import { creditRange, type Catalog, type Provider } from "@/lib/data";
-import { site } from "@/lib/site";
+import { tgLink } from "@/lib/site";
 import { ProviderIcon } from "./ProviderIcon";
 import { Reveal, SectionHeading } from "./Reveal";
 import { WaitlistForm } from "./WaitlistForm";
@@ -71,13 +71,15 @@ function PlatformCard({ p, count, range }: { p: Provider; count: number; range: 
         <h3 className="font-display mt-6 text-xl font-semibold text-white sm:text-[22px]">{p.short} Credits</h3>
         <p className="mt-2.5 text-sm leading-relaxed text-white/50 sm:text-[15px]">{p.description}</p>
 
-        <div className="mt-auto flex items-end justify-between gap-3 pt-8">
-          <div>
-            <div className="font-mono text-[11px] tracking-[0.2em] text-white/60 uppercase">Credits</div>
-            <div className="font-display mt-1 text-2xl font-bold text-white sm:text-3xl">{range ?? "—"}</div>
-          </div>
-          <span className="flex items-center gap-1.5 pb-1 text-sm font-semibold" style={{ color: p.color }}>
-            View credits
+        <div className="mt-auto pt-8">
+          <div className="font-mono text-[11px] tracking-[0.2em] text-white/60 uppercase">Credits</div>
+          <div className="font-display mt-1 text-2xl font-bold whitespace-nowrap text-white sm:text-3xl">{range ?? "—"}</div>
+          {/* Whole card links to the platform page; this is its visible call to action. */}
+          <span
+            className="mt-5 flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold text-ink transition group-hover:shadow-[0_0_36px_-8px_var(--c)]"
+            style={{ background: p.color }}
+          >
+            <ShoppingCart className="size-4" /> Buy now
             <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
           </span>
         </div>
@@ -110,7 +112,7 @@ function ComingSoonCard({ p }: { p: Provider }) {
 
 function BulkCard() {
   return (
-    <a href={site.telegram} target="_blank" rel="noreferrer" className="block h-full">
+    <a href={tgLink("Hi! I'd like a quote for a bulk / custom credit order.")} target="_blank" rel="noreferrer" className="block h-full">
       <GlowCard color="#c8ff4d">
         <div className="grid size-14 place-items-center rounded-2xl border border-lime/25 bg-lime/10 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6">
           <Send className="size-6 text-lime" />
