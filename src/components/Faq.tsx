@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import { Plus } from "lucide-react";
 import { faqs as defaultFaqs } from "@/lib/data";
 import { Reveal, SectionHeading } from "./Reveal";
@@ -24,9 +24,9 @@ export function Faq({ faqs = defaultFaqs, title = "Questions, answered" }: { faq
                     aria-expanded={isOpen}
                   >
                     <h3 className="font-medium text-white">{f.q}</h3>
-                    <motion.span animate={{ rotate: isOpen ? 45 : 0 }} className="grid size-8 shrink-0 place-items-center rounded-full border border-white/10">
+                    <m.span animate={{ rotate: isOpen ? 45 : 0 }} className="grid size-8 shrink-0 place-items-center rounded-full border border-white/10">
                       <Plus className={`size-4 ${isOpen ? "text-lime" : "text-white/60"}`} />
-                    </motion.span>
+                    </m.span>
                   </button>
                   {/* Answer is always in the DOM (indexable); only its height animates. */}
                   <div

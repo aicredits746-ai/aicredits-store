@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import { Check, Copy, Minus, Plus, Send, ShieldCheck, Zap } from "lucide-react";
 import type { Product, Provider } from "@/lib/data";
 import { tgLink } from "@/lib/site";
@@ -88,9 +88,9 @@ export function CheckoutForm({ product: p, provider }: { product: Product; provi
                 }`}
               >
                 {coin === c && (
-                  <motion.span layoutId="coin" className="absolute top-1.5 right-1.5 grid size-4 place-items-center rounded-full bg-lime">
+                  <m.span layoutId="coin" className="absolute top-1.5 right-1.5 grid size-4 place-items-center rounded-full bg-lime">
                     <Check className="size-3 text-ink" />
-                  </motion.span>
+                  </m.span>
                 )}
                 {c}
               </button>

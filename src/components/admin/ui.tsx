@@ -2,7 +2,8 @@
 
 import { useActionState, useEffect, useRef, useState, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { CheckCircle2, Copy, Eye, EyeOff, Loader2, XCircle } from "lucide-react";
 import type { ActionState } from "@/app/admin/actions";
 
@@ -71,7 +72,7 @@ export function Toaster() {
     <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[100] flex justify-center px-4">
       <AnimatePresence>
         {toast && (
-          <motion.div
+          <m.div
             key={toast.key}
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -82,7 +83,7 @@ export function Toaster() {
           >
             {toast.ok ? <CheckCircle2 className="size-4" /> : <XCircle className="size-4" />}
             {toast.message}
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

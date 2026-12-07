@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
 import { ArrowRight } from "lucide-react";
 import type { Provider } from "@/lib/data";
 import { ProviderIcon } from "./ProviderIcon";
@@ -23,7 +24,7 @@ function Node({ p, i }: { p: Provider; i: number }) {
   const reduce = useReducedMotion();
   if (!pos) return null;
   return (
-    <motion.div
+    <m.div
       className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
       style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
       initial={{ opacity: 0, scale: 0.6 }}
@@ -31,11 +32,11 @@ function Node({ p, i }: { p: Provider; i: number }) {
       viewport={{ once: true }}
       transition={{ delay: 0.2 + i * 0.1, type: "spring", stiffness: 160, damping: 16 }}
     >
-      <motion.div animate={reduce ? undefined : { y: [0, -8, 0] }} transition={{ duration: 4 + i * 0.4, repeat: Infinity, ease: "easeInOut" }}>
+      <m.div animate={reduce ? undefined : { y: [0, -8, 0] }} transition={{ duration: 4 + i * 0.4, repeat: Infinity, ease: "easeInOut" }}>
         <Link href={`/credits/${p.id}`} className="group flex flex-col items-center gap-2.5">
           <span className="relative grid size-16 place-items-center">
             {/* pulsing halo */}
-            <motion.span
+            <m.span
               aria-hidden
               className="absolute inset-0 rounded-full"
               style={{ border: `1px solid ${p.color}55` }}
@@ -54,8 +55,8 @@ function Node({ p, i }: { p: Provider; i: number }) {
             <span className="block text-xs text-white/50">{pos.service}</span>
           </span>
         </Link>
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   );
 }
 
@@ -81,7 +82,7 @@ export function NetworkSection({ providers }: { providers: Provider[] }) {
                 <g key={p.id}>
                   <path d={d} stroke="rgba(255,255,255,0.12)" strokeWidth="1" strokeDasharray="4 6" vectorEffect="non-scaling-stroke" fill="none" />
                   {!reduce && !p.comingSoon && (
-                    <motion.path
+                    <m.path
                       d={d}
                       stroke={p.color}
                       strokeWidth="2"
@@ -104,7 +105,7 @@ export function NetworkSection({ providers }: { providers: Provider[] }) {
           {/* hub behind the copy (desktop) */}
           <div aria-hidden className="absolute top-1/2 left-1/2 hidden -translate-x-1/2 -translate-y-1/2 md:block">
             {[0, 1, 2].map((r) => (
-              <motion.span
+              <m.span
                 key={r}
                 className="absolute top-1/2 left-1/2 size-40 -translate-x-1/2 -translate-y-1/2 rounded-full border border-teal/20"
                 animate={reduce ? undefined : { scale: [0.6, 2.4], opacity: [0.5, 0] }}
@@ -122,7 +123,7 @@ export function NetworkSection({ providers }: { providers: Provider[] }) {
 
           {/* copy */}
           <div className="relative z-20 flex flex-col items-center py-20 text-center md:absolute md:inset-x-0 md:top-1/2 md:-translate-y-1/2 md:py-0">
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -133,9 +134,9 @@ export function NetworkSection({ providers }: { providers: Provider[] }) {
                 <span className="relative inline-flex size-2 rounded-full bg-teal" />
               </span>
               Global credit network
-            </motion.div>
+            </m.div>
 
-            <motion.h2
+            <m.h2
               id="network-title"
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -146,9 +147,9 @@ export function NetworkSection({ providers }: { providers: Provider[] }) {
               One shop.
               <br />
               <span className="text-gradient">Every cloud &amp; AI.</span>
-            </motion.h2>
+            </m.h2>
 
-            <motion.p
+            <m.p
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -157,7 +158,7 @@ export function NetworkSection({ providers }: { providers: Provider[] }) {
             >
               Ready-to-use credit accounts for {live} major cloud, AI and database platforms — from $1K to $100K, ordered in one chat and
               delivered in minutes.
-            </motion.p>
+            </m.p>
 
             {/* platform chips (mobile) */}
             <div className="mt-8 flex flex-wrap justify-center gap-2 md:hidden">
@@ -173,7 +174,7 @@ export function NetworkSection({ providers }: { providers: Provider[] }) {
               ))}
             </div>
 
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -192,7 +193,7 @@ export function NetworkSection({ providers }: { providers: Provider[] }) {
               >
                 Explore platforms
               </Link>
-            </motion.div>
+            </m.div>
 
             <div aria-hidden className="mt-10 hidden opacity-60 md:block">
               <Logo />

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import { Boxes, Inbox, ClipboardList, Cloud, ExternalLink, LayoutDashboard, LogOut, Mail, Package } from "lucide-react";
 import { signOut } from "@/app/admin/actions";
 import { Logo } from "../Logo";
@@ -40,7 +40,7 @@ export function AdminNav() {
                   active ? "text-ink" : "text-white/60 hover:bg-white/5 hover:text-white"
                 }`}
               >
-                {active && <motion.span layoutId="admin-nav" className="absolute inset-0 rounded-xl bg-lime" transition={{ type: "spring", duration: 0.45 }} />}
+                {active && <m.span layoutId="admin-nav" className="absolute inset-0 rounded-xl bg-lime" transition={{ type: "spring", duration: 0.45 }} />}
                 <it.icon className="relative size-4" />
                 <span className="relative font-medium">{it.label}</span>
               </Link>

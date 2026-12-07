@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { useSearchParams } from "next/navigation";
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import { AlertTriangle, Loader2, Lock } from "lucide-react";
 import { signIn, signOut } from "../actions";
 import { Logo } from "@/components/Logo";
@@ -13,7 +13,7 @@ export function LoginForm({ configured }: { configured: boolean }) {
   const notAdmin = useSearchParams().get("error") === "not_admin";
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       className="ring-glow glass relative w-full max-w-sm rounded-3xl p-7 sm:p-8"
@@ -52,6 +52,6 @@ export function LoginForm({ configured }: { configured: boolean }) {
           </button>
         </form>
       )}
-    </motion.div>
+    </m.div>
   );
 }

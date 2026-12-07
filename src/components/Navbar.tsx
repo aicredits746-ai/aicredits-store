@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import Link from "next/link";
@@ -76,7 +77,7 @@ export function Navbar() {
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
@@ -84,11 +85,11 @@ export function Navbar() {
             className="glass mx-auto mt-2 max-w-6xl rounded-2xl p-3 lg:hidden"
           >
             {links.map((l, i) => (
-              <motion.div key={l.href} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05 * i }}>
+              <m.div key={l.href} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05 * i }}>
                 <Link href={l.href} onClick={() => setOpen(false)} className="block rounded-xl px-4 py-3.5 text-base text-white/80 hover:bg-white/5">
                   {l.label}
                 </Link>
-              </motion.div>
+              </m.div>
             ))}
             <Link
               href="/products"
@@ -97,7 +98,7 @@ export function Navbar() {
             >
               Get credits <ArrowRight className="size-4" />
             </Link>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </header>

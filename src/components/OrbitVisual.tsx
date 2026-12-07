@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { CheckCircle2, Zap } from "lucide-react";
 import { ProviderIcon } from "./ProviderIcon";
 
@@ -30,7 +31,7 @@ function Ring({
 }) {
   const dir = reverse ? -360 : 360;
   return (
-    <motion.div
+    <m.div
       className="absolute top-1/2 left-1/2 rounded-full border border-white/10"
       style={{ width: size, height: size, x: "-50%", y: "-50%" }}
       animate={{ rotate: dir }}
@@ -44,7 +45,7 @@ function Ring({
             className="absolute"
             style={{ left: `${50 + 50 * Math.cos(rad)}%`, top: `${50 + 50 * Math.sin(rad)}%` }}
           >
-            <motion.div
+            <m.div
               animate={{ rotate: -dir }}
               transition={{ duration, repeat: Infinity, ease: "linear" }}
               className={`glass relative -mt-6 -ml-6 grid size-12 place-items-center rounded-2xl sm:-mt-7 sm:-ml-7 sm:size-14 ${
@@ -55,11 +56,11 @@ function Ring({
               {dim && (
                 <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-[#ff8a5c] px-1.5 text-[9px] font-bold text-ink">SOON</span>
               )}
-            </motion.div>
+            </m.div>
           </div>
         );
       })}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -84,7 +85,7 @@ export function OrbitVisual() {
 
       {/* core */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-        <motion.div
+        <m.div
           animate={{ scale: [1, 1.05, 1] }}
           transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
           className="ring-glow glass relative grid size-24 place-items-center rounded-[28px] sm:size-32"
@@ -95,13 +96,13 @@ export function OrbitVisual() {
               Instant
             </div>
           </div>
-        </motion.div>
+        </m.div>
       </div>
 
       {/* live feed toast */}
       <div className="absolute z-10 -bottom-4 left-1/2 w-[92%] -translate-x-1/2 sm:bottom-2 sm:w-auto sm:min-w-[300px]">
         <AnimatePresence mode="wait">
-          <motion.div
+          <m.div
             key={i}
             initial={{ opacity: 0, y: 14, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -117,7 +118,7 @@ export function OrbitVisual() {
               <div className="truncate text-xs text-white/50">{item.who} · just now</div>
             </div>
             <CheckCircle2 className="size-5 shrink-0 text-teal" />
-          </motion.div>
+          </m.div>
         </AnimatePresence>
       </div>
 

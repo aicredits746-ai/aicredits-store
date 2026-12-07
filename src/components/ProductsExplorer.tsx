@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import type { Catalog } from "@/lib/data";
 import { ProductCard } from "./Products";
@@ -88,13 +89,13 @@ export function ProductsExplorer({ catalog }: { catalog: Catalog }) {
       </p>
 
       <h2 className="sr-only">Credit packs</h2>
-      <motion.div layout className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <m.div layout className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {list.map((p) => (
             <ProductCard key={p.id} p={p} prov={providers.find((x) => x.id === p.provider)} />
           ))}
         </AnimatePresence>
-      </motion.div>
+      </m.div>
       {list.length === 0 && <p className="py-16 text-center text-white/60">No credit packs match your filters.</p>}
     </div>
   );

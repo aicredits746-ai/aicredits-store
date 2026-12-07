@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion, type TargetAndTransition } from "motion/react";
+import { useReducedMotion, type TargetAndTransition } from "motion/react";
+import * as m from "motion/react-m";
 import {
   Activity,
   AudioLines,
@@ -83,10 +84,10 @@ function playTwice(t: TargetAndTransition, delay: number): TargetAndTransition {
 
 function Tile({ label, color, i, compact }: { label: string; color: string; i: number; compact?: boolean }) {
   const reduce = useReducedMotion();
-  const { Icon, motion: m } = serviceIcon(label);
+  const { Icon, motion: kind } = serviceIcon(label);
   const delay = Math.min(i * 0.06, 0.5);
   return (
-    <motion.li
+    <m.li
       initial={reduce ? false : "hidden"}
       whileInView="shown"
       whileHover="hover"
@@ -110,7 +111,7 @@ function Tile({ label, color, i, compact }: { label: string; color: string; i: n
       />
       <span className={`relative grid shrink-0 place-items-center rounded-full ${compact ? "size-7" : "size-9"}`} style={{ background: `${color}1f` }}>
         {/* soft ring: pings on reveal, keeps pinging while hovered */}
-        <motion.span
+        <m.span
           aria-hidden
           className="absolute inset-0 rounded-full"
           style={{ boxShadow: `0 0 0 1px ${color}66`, opacity: 0 }}
@@ -124,15 +125,15 @@ function Tile({ label, color, i, compact }: { label: string; color: string; i: n
           }
         />
         {/* service-specific icon motion: twice on reveal, looping on hover */}
-        <motion.span
+        <m.span
           className="relative grid place-items-center"
-          variants={reduce ? undefined : { shown: playTwice(loops[m], delay + 0.25), hover: loops[m] }}
+          variants={reduce ? undefined : { shown: playTwice(loops[kind], delay + 0.25), hover: loops[kind] }}
         >
           <Icon className={compact ? "size-3.5" : "size-[18px]"} style={{ color }} aria-hidden />
-        </motion.span>
+        </m.span>
       </span>
       <span className="relative">{label}</span>
-    </motion.li>
+    </m.li>
   );
 }
 

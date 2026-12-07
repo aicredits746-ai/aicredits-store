@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useRef } from "react";
-import { motion, useMotionTemplate, useMotionValue } from "motion/react";
+import { useMotionTemplate, useMotionValue } from "motion/react";
+import * as m from "motion/react-m";
 import { ArrowRight, Layers, Send, ShoppingCart, Sparkles } from "lucide-react";
 import { creditRange, type Catalog, type Provider } from "@/lib/data";
 import { tgLink } from "@/lib/site";
@@ -17,7 +18,7 @@ function GlowCard({ color, dashed, children }: { color: string; dashed?: boolean
   const glow = useMotionTemplate`radial-gradient(380px circle at ${x}px ${y}px, ${color}26, transparent 70%)`;
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       onPointerMove={(e) => {
         const r = ref.current!.getBoundingClientRect();
@@ -35,13 +36,13 @@ function GlowCard({ color, dashed, children }: { color: string; dashed?: boolean
         dashed ? "border-dashed border-white/15 bg-white/[0.015]" : "border-white/[0.08] bg-gradient-to-b from-white/[0.05] to-white/[0.015] hover:border-[color:var(--c)]/40"
       }`}
     >
-      <motion.div className="pointer-events-none absolute inset-0" style={{ background: glow }} />
+      <m.div className="pointer-events-none absolute inset-0" style={{ background: glow }} />
       <div
         className="absolute inset-x-8 top-0 h-px scale-x-0 transition-transform duration-500 group-hover:scale-x-100"
         style={{ background: `linear-gradient(90deg, transparent, ${color}, transparent)` }}
       />
       <div className="relative flex h-full flex-col">{children}</div>
-    </motion.div>
+    </m.div>
   );
 }
 

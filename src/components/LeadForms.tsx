@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useEffect } from "react";
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import { BellRing, CheckCircle2, Loader2, Send } from "lucide-react";
 import { submitLead, type LeadState } from "@/app/actions";
 import { track } from "@/lib/analytics";
@@ -37,13 +37,13 @@ export function QuoteForm({ platforms, defaultPlatform }: { platforms: { id: str
 
   if (state?.ok) {
     return (
-      <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} className="flex flex-col items-center gap-3 py-10 text-center">
+      <m.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} className="flex flex-col items-center gap-3 py-10 text-center">
         <CheckCircle2 className="size-12 text-teal" />
         <p className="font-display text-xl font-semibold text-white">{state.message}</p>
         <a href={tgLink("Hi! I just sent a quote request on your website — can we speed it up here?")} target="_blank" rel="noreferrer" className="text-sm text-white/55 hover:text-lime">
           Need it faster? Message us on Telegram →
         </a>
-      </motion.div>
+      </m.div>
     );
   }
 

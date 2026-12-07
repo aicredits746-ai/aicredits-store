@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { MessageCircle, Send, ShoppingCart, Sparkles } from "lucide-react";
 import { tgLink } from "@/lib/site";
 import { track } from "@/lib/analytics";
@@ -20,7 +21,7 @@ export function ProductCard({ p, prov }: { p: Product; prov?: Provider }) {
   const platform = prov?.short ?? p.provider.toUpperCase();
 
   return (
-    <motion.article
+    <m.article
       layout
       initial={{ opacity: 0, scale: 0.94 }}
       animate={{ opacity: 1, scale: 1 }}
@@ -98,7 +99,7 @@ export function ProductCard({ p, prov }: { p: Product; prov?: Provider }) {
           </div>
         </>
       )}
-    </motion.article>
+    </m.article>
   );
 }
 
@@ -155,7 +156,7 @@ export function Products({
                   onClick={() => setFilter(t.id)}
                   className={`relative rounded-xl px-4 py-2 text-sm transition ${filter === t.id ? "text-ink" : "text-white/60 hover:text-white"}`}
                 >
-                  {filter === t.id && <motion.span layoutId="tab" className="absolute inset-0 rounded-xl bg-lime" transition={{ type: "spring", duration: 0.5 }} />}
+                  {filter === t.id && <m.span layoutId="tab" className="absolute inset-0 rounded-xl bg-lime" transition={{ type: "spring", duration: 0.5 }} />}
                   <span className="relative font-medium">{t.label}</span>
                 </button>
               ))}
@@ -163,13 +164,13 @@ export function Products({
           </div>
         )}
 
-        <motion.div layout className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <m.div layout className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {list.map((p) => (
               <ProductCard key={p.id} p={p} prov={providers.find((x) => x.id === p.provider)} />
             ))}
           </AnimatePresence>
-        </motion.div>
+        </m.div>
         {list.length === 0 && <p className="mt-10 text-center text-white/60">No credit packs here yet — check back soon.</p>}
       </div>
     </section>

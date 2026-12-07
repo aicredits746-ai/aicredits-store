@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import { Bitcoin, MousePointerClick, Rocket } from "lucide-react";
 import { Reveal, SectionHeading } from "./Reveal";
 
@@ -26,7 +26,7 @@ export function HowItWorks() {
         <div className="relative mt-16 grid gap-10 md:grid-cols-3 md:gap-6">
           {/* connecting line (desktop) */}
           <div className="absolute top-8 right-[16%] left-[16%] hidden h-px bg-white/10 md:block">
-            <motion.div
+            <m.div
               className="h-full bg-gradient-to-r from-lime via-teal to-sky"
               initial={{ scaleX: 0 }}
               whileInView={{ scaleX: 1 }}

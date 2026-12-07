@@ -1,7 +1,8 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { Bell, Check, Loader2 } from "lucide-react";
 import { joinWaitlist } from "@/app/actions";
 
@@ -13,16 +14,16 @@ export function WaitlistForm({ provider, product, color = "#c8ff4d", label = "No
   return (
     <AnimatePresence mode="wait" initial={false}>
       {state?.ok ? (
-        <motion.div
+        <m.div
           key="done"
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           className="flex items-center justify-center gap-2 rounded-xl border border-teal/30 bg-teal/10 py-3 text-sm font-medium text-teal"
         >
           <Check className="size-4" /> {state.message}
-        </motion.div>
+        </m.div>
       ) : open ? (
-        <motion.form key="form" action={action} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="space-y-2">
+        <m.form key="form" action={action} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="space-y-2">
           <input type="hidden" name="provider" value={provider} />
           {product && <input type="hidden" name="product" value={product} />}
           <div className="flex gap-2">
@@ -43,9 +44,9 @@ export function WaitlistForm({ provider, product, color = "#c8ff4d", label = "No
             </button>
           </div>
           {state && !state.ok && <p className="text-xs text-red-400">{state.message}</p>}
-        </motion.form>
+        </m.form>
       ) : (
-        <motion.button
+        <m.button
           key="btn"
           type="button"
           onClick={() => setOpen(true)}
@@ -54,7 +55,7 @@ export function WaitlistForm({ provider, product, color = "#c8ff4d", label = "No
           className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/12 py-3 text-sm font-medium text-white/85 transition hover:bg-white/5"
         >
           <Bell className="size-4" /> {label}
-        </motion.button>
+        </m.button>
       )}
     </AnimatePresence>
   );

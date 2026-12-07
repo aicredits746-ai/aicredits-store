@@ -1,13 +1,13 @@
 "use client";
 
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import { Send } from "lucide-react";
 import { tgLink } from "@/lib/site";
 import { track } from "@/lib/analytics";
 
 export function ContactFab() {
   return (
-    <motion.a
+    <m.a
       href={tgLink("Hi! I have a question about buying credits.")}
       target="_blank"
       rel="noreferrer"
@@ -25,6 +25,6 @@ export function ContactFab() {
         <span className="absolute -top-0.5 -right-0.5 size-2.5 rounded-full border-2 border-teal bg-lime" />
       </span>
       <span className="hidden sm:inline">Contact us</span>
-    </motion.a>
+    </m.a>
   );
 }

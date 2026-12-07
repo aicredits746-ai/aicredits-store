@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useMotionTemplate, useMotionValue } from "motion/react";
+import { useMotionTemplate, useMotionValue } from "motion/react";
+import * as m from "motion/react-m";
 import { Bitcoin, Clock, Headphones, RefreshCcw, Tags, Users } from "lucide-react";
 import { Reveal, SectionHeading } from "./Reveal";
 
@@ -34,7 +35,7 @@ function SpotlightCard({ children }: { children: React.ReactNode }) {
       }}
       className="glass relative h-full overflow-hidden rounded-3xl p-6 sm:p-7"
     >
-      <motion.div className="pointer-events-none absolute inset-0" style={{ background: bg }} />
+      <m.div className="pointer-events-none absolute inset-0" style={{ background: bg }} />
       <div className="relative">{children}</div>
     </div>
   );
