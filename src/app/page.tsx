@@ -14,6 +14,7 @@ import { faqLd, organizationLd, productListLd, websiteLd } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { QuoteSection } from "@/components/QuoteSection";
 import { NetworkSection } from "@/components/NetworkSection";
+import { Testimonials } from "@/components/Testimonials";
 
 export default async function Home() {
   const catalog = await getCatalog();
@@ -43,6 +44,9 @@ export default async function Home() {
         </div>
         <div className="cv-auto">
           <Features />
+        </div>
+        <div className="cv-auto">
+          <Testimonials />
         </div>
         <div className="cv-auto">
           <QuoteSection platforms={catalog.providers.filter((p) => !p.comingSoon)} />

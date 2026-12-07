@@ -18,6 +18,7 @@ import { ProviderIcon } from "@/components/ProviderIcon";
 import { Reveal } from "@/components/Reveal";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { QuoteSection } from "@/components/QuoteSection";
+import { Testimonials } from "@/components/Testimonials";
 import { guidesFor } from "@/lib/guides";
 
 // Known params are fully prerendered at build time; unknown ones render on request.
@@ -231,6 +232,17 @@ async function PlatformBody({ params }: { params: Promise<{ platform: string }> 
         )}
 
         <HowItWorks />
+        {/* our reviews are from AWS customers in India, so they live on the AWS page (and the home page) */}
+        {p.id === "aws" && (
+          <Testimonials
+            title={
+              <>
+                What AWS customers <span className="text-gradient">say about us</span>
+              </>
+            }
+            sub="Founders and CTOs across India on buying AWS credits with us."
+          />
+        )}
         {!p.comingSoon && <QuoteSection platforms={catalog.providers.filter((x) => !x.comingSoon)} defaultPlatform={p.short} />}
         <Faq faqs={seo.faqs} title={`${p.short} credits FAQ`} />
 

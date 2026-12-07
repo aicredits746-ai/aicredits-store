@@ -338,3 +338,34 @@ export const faqGroups: { title: string; items: { q: string; a: string }[] }[] =
     ],
   },
 ];
+
+/* ───────────────────────── Customer reviews ───────────────────────── */
+
+export type Testimonial = { quote: string; role: string; company?: string; city: string; platform: string; initials: string };
+
+/** Real customer feedback carried over from the owner's previous storefront (bestawscredits.com). */
+export const testimonials: Testimonial[] = [
+  {
+    quote: "Great service! Saved us a lot on our AWS bills. Highly recommend them to any Indian startup looking to manage cloud costs effectively.",
+    role: "Startup Founder",
+    city: "Bangalore",
+    platform: "aws",
+    initials: "SF",
+  },
+  {
+    quote: "The process was seamless, and the AWS credits were delivered instantly. A reliable, trustworthy platform for buying cloud credits in India.",
+    role: "CTO",
+    company: "Tech Startup",
+    city: "Mumbai",
+    platform: "aws",
+    initials: "CT",
+  },
+  {
+    quote: "They provided exactly what we needed at a great price. Their focus on Indian startups makes a real difference — and the support was excellent.",
+    role: "CEO",
+    company: "SaaS Company",
+    city: "Pune",
+    platform: "aws",
+    initials: "CE",
+  },
+];
