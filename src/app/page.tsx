@@ -13,6 +13,7 @@ import { faqs } from "@/lib/data";
 import { faqLd, organizationLd, productListLd, websiteLd } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { QuoteSection } from "@/components/QuoteSection";
+import { NetworkSection } from "@/components/NetworkSection";
 
 export default async function Home() {
   const catalog = await getCatalog();
@@ -35,6 +36,7 @@ export default async function Home() {
         <HowItWorks />
         <Features />
         <QuoteSection platforms={catalog.providers.filter((p) => !p.comingSoon)} />
+        <NetworkSection providers={catalog.providers} />
         <Faq />
         <CtaBand />
       </main>
