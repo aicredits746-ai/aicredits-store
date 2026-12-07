@@ -19,6 +19,7 @@ Next.js 16 (App Router) + Tailwind v4 + Motion + Supabase.
 1. **Create a Supabase project** at https://supabase.com.
 2. **Run the schema**: Dashboard → SQL Editor → paste `supabase/migrations/0001_init.sql` → Run.
    Creates tables, row-level security, stock/fulfilment functions and seed data.
+   Then run `supabase/migrations/0002_grants.sql` the same way (table privileges — newer Supabase projects don't grant them automatically).
 3. **Env vars**: copy `.env.example` to `.env.local` and fill in values from Project Settings → API.
 4. **Create your admin user**: Dashboard → Authentication → Users → *Add user* (email + password, auto-confirm). Then in SQL Editor:
    ```sql
