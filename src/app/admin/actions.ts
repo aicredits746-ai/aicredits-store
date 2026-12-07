@@ -35,7 +35,7 @@ export async function signIn(_: ActionState, fd: FormData): Promise<ActionState>
 export async function signOut() {
   const db = await createSessionClient();
   await db.auth.signOut();
-  redirect("/admin/login");
+  redirect("/admin/login?logged_out=1");
 }
 
 /* ───────────── Products ───────────── */
