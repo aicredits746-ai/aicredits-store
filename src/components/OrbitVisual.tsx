@@ -89,7 +89,6 @@ function Ring({ size, duration, reverse, items, dim, active }: { size: string; d
               <div className="orbit-spin -mt-6 -ml-6 sm:-mt-7 sm:-ml-7" style={counter}>
                 <Link
                   href={`/credits/${id}`}
-                  aria-label={names[id]}
                   title={names[id]}
                   className={`glass relative grid size-12 place-items-center rounded-2xl transition duration-500 hover:scale-110 sm:size-14 ${dim ? "border-dashed" : ""} ${on ? "scale-110" : ""}`}
                   style={{
@@ -99,6 +98,7 @@ function Ring({ size, duration, reverse, items, dim, active }: { size: string; d
                   }}
                 >
                   {on && <span aria-hidden className="absolute inset-0 animate-ping rounded-2xl border [animation-iteration-count:2]" style={{ borderColor: `${c}99` }} />}
+                  <span className="sr-only">{names[id]}</span>
                   <ProviderIcon id={id} className="size-6 sm:size-7" />
                   {dim && <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-[#ff8a5c] px-1.5 text-[9px] font-bold text-ink">SOON</span>}
                 </Link>
