@@ -1,0 +1,71 @@
+"use client";
+
+import { useRef } from "react";
+import { motion, useMotionTemplate, useMotionValue } from "motion/react";
+import { Bitcoin, Clock, Headphones, RefreshCcw, Tags, Users } from "lucide-react";
+import { Reveal, SectionHeading } from "./Reveal";
+
+const features = [
+  { icon: Clock, title: "Delivered in minutes", body: "Automated fulfilment. Most orders arrive before your coffee does." },
+  { icon: RefreshCcw, title: "7-day replacement", body: "Something not right? We replace it or refund you. Simple." },
+  { icon: Tags, title: "Up to 40% savings", body: "Get more compute for less than paying list price." },
+  { icon: Bitcoin, title: "Crypto payments", body: "Pay in USDT on TRC20, BEP20 or ERC20. Borderless and private." },
+  { icon: Headphones, title: "Real humans, 24/7", body: "Reach our team on Telegram any time, day or night." },
+  { icon: Users, title: "Bulk & team plans", body: "Custom amounts and pricing for agencies and growing teams." },
+];
+
+function SpotlightCard({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const x = useMotionValue(-200);
+  const y = useMotionValue(-200);
+  const bg = useMotionTemplate`radial-gradient(320px circle at ${x}px ${y}px, rgba(200,255,77,0.12), transparent 70%)`;
+
+  return (
+    <div
+      ref={ref}
+      onPointerMove={(e) => {
+        const r = ref.current!.getBoundingClientRect();
+        x.set(e.clientX - r.left);
+        y.set(e.clientY - r.top);
+      }}
+      onPointerLeave={() => {
+        x.set(-200);
+        y.set(-200);
+      }}
+      className="glass relative h-full overflow-hidden rounded-3xl p-6 sm:p-7"
+    >
+      <motion.div className="pointer-events-none absolute inset-0" style={{ background: bg }} />
+      <div className="relative">{children}</div>
+    </div>
+  );
+}
+
+export function Features() {
+  return (
+    <section className="relative py-20 sm:py-28">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+        <SectionHeading
+          eyebrow="Why us"
+          title={
+            <>
+              Built for builders who <span className="text-gradient">ship fast</span>
+            </>
+          }
+        />
+        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map((f, i) => (
+            <Reveal key={f.title} delay={i * 0.06}>
+              <SpotlightCard>
+                <div className="grid size-11 place-items-center rounded-xl bg-gradient-to-br from-lime/20 to-teal/10">
+                  <f.icon className="size-5 text-lime" />
+                </div>
+                <h3 className="font-display mt-5 text-lg font-semibold text-white">{f.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-white/55">{f.body}</p>
+              </SpotlightCard>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

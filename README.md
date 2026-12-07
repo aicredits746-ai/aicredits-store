@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Credit Shop
 
-## Getting Started
+Next.js 16 (App Router) + Tailwind v4 + Motion + Supabase.
 
-First, run the development server:
+- `/` — storefront (reads platforms/products/stock from Supabase, cached; falls back to demo data if Supabase isn't configured)
+- `/credits/[platform]` — SEO landing page per platform (AWS, Azure, GCP, OpenAI, Claude)
+- `/checkout/[product]` — checkout → hands the order to Telegram (noindex)
+- `/guides`, `/guides/[slug]` — SEO guides (content in `src/lib/guides.ts`)
+- `/terms`, `/privacy`, `/refund-policy` — legal pages (**review before launch**)
+- `/admin` — dashboard, orders, leads, inventory, products, platforms, waitlist
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Setup
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. **Create a Supabase project** at https://supabase.com.
+2. **Run the schema**: Dashboard → SQL Editor → paste `supabase/migrations/0001_init.sql` → Run.
+   Creates tables, row-level security, stock/fulfilment functions and seed data.
+3. **Env vars**: copy `.env.example` to `.env.local` and fill in values from Project Settings → API.
+4. **Create your admin user**: Dashboard → Authentication → Users → *Add user* (email + password, auto-confirm). Then in SQL Editor:
+   ```sql
+   insert into public.admins (user_id, email)
+   select id, email from auth.users where email = 'you@example.com';
+   ```
+5. **Disable public sign-ups** (recommended): Authentication → Sign In / Providers → turn off "Allow new users to sign up".
+6. `npm run dev` → open http://localhost:3000/admin
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How data flows
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Table       | What it holds                                                   |
+| ----------- | --------------------------------------------------------------- |
+| `providers` | AWS, GCP, Azure, OpenAI, Claude… (toggle *coming soon* / visible) |
+| `products`  | Credit packs: price, compare-at price, badge, validity           |
+| `inventory` | One row per deliverable item (code / login). Status: available → sold / replaced / disabled |
+| `orders`    | Customer email, amount, coin, tx hash, status, delivered item    |
+| `waitlist`  | Emails from “Notify me” on coming-soon providers                 |
+| `leads`     | Bulk/custom quote requests and restock-alert sign-ups           |
+| `admins`    | Which auth users can access `/admin`                             |
 
-## Learn More
+- Stock shown on the website = count of `available` inventory rows.
+- `fulfill_order(order_id)` atomically picks one available item, marks it sold and the order delivered.
+- `replace_order_item(order_id)` handles the 7-day replacement guarantee.
+- Every admin change refreshes the public catalog immediately (`updateTag("catalog")`).
 
-To learn more about Next.js, take a look at the following resources:
+## Environment variables (`.env.local`)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | yes | Database + admin login |
+| `NEXT_PUBLIC_TELEGRAM_USERNAME` | yes | All Telegram / checkout buttons |
+| `NEXT_PUBLIC_SITE_URL` | yes (prod) | Canonical URLs + sitemap |
+| `NEXT_PUBLIC_GA_ID` | optional | GA4; leads are sent as `generate_lead` events |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `NEXT_PUBLIC_BING_SITE_VERIFICATION` | optional | Search Console / Bing verification |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## SEO checklist after launch
 
-## Deploy on Vercel
+1. Verify the domain in Google Search Console and Bing Webmaster Tools (set the env vars above), then submit `/sitemap.xml`.
+2. In GA4, mark `generate_lead` as a key event.
+3. Test a few URLs with Google's Rich Results Test (products, FAQ, breadcrumbs, articles).
+4. Publish new guides regularly (`src/lib/guides.ts`) and build backlinks.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Next steps
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Crypto payment gateway (e.g. NOWPayments / Cryptomus / Coinbase Commerce) → checkout page + webhook that creates the order and calls `fulfill_order` using the service-role key (server-only).
+- Delivery email (e.g. Resend) when an order is fulfilled.

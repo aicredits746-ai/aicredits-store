@@ -1,0 +1,141 @@
+// Per-platform landing page copy. Each page targets "buy <platform> credits" style searches
+// with a unique title, H1, intro, keywords and FAQ (also emitted as FAQPage structured data).
+
+export type PlatformSeo = {
+  title: string; // <title> (≤ 60 chars ideally)
+  description: string; // meta description (≤ 160 chars)
+  h1: string;
+  intro: string;
+  keywords: string[];
+  uses: string[];
+  faqs: { q: string; a: string }[];
+};
+
+const common = (name: string) => [
+  {
+    q: `How do I pay for ${name} credits?`,
+    a: "We accept USDT on the TRC20, BEP20 or ERC20 network. Your order is processed as soon as the payment confirms on-chain.",
+  },
+  {
+    q: `What if my ${name} credit account stops working?`,
+    a: "Every order is covered by our 7-day replacement guarantee. If the account or credits don’t work as described within 7 days, we replace it or refund you.",
+  },
+];
+
+export const platformSeo: Record<string, PlatformSeo> = {
+  aws: {
+    title: "Buy AWS Credits — $1K to $25K AWS Credit Accounts",
+    description:
+      "Buy AWS credit accounts with $1,000, $5,000, $10,000 or $25,000 in credits at up to 40% off. Pay with crypto, instant delivery, 7-day replacement.",
+    h1: "Buy AWS Credits",
+    intro:
+      "Ready-to-use Amazon Web Services accounts preloaded with $1K, $5K, $10K or $25K in credits. Launch EC2 instances, store data in S3, run Bedrock and SageMaker models and deploy Lambda functions — for a fraction of list price.",
+    keywords: ["buy aws credits", "aws credit account", "aws credits for sale", "cheap aws credits", "aws $25k credits", "aws activate credits", "aws bedrock credits"],
+    uses: ["EC2 & Lightsail compute", "Bedrock & SageMaker AI", "S3 storage & CloudFront", "Lambda & serverless", "RDS & DynamoDB databases", "EKS / ECS containers"],
+    faqs: [
+      {
+        q: "Which AWS credit amounts are available?",
+        a: "We currently offer AWS credit accounts with $1,000, $5,000, $10,000 and $25,000 in credits. Contact us on Telegram for larger or custom amounts.",
+      },
+      {
+        q: "Which AWS services can I use the credits on?",
+        a: "AWS promotional credits apply to most services including EC2, S3, Lambda, RDS, Bedrock and SageMaker. A few services such as Marketplace purchases and Reserved Instances are typically excluded.",
+      },
+      ...common("AWS"),
+    ],
+  },
+  azure: {
+    title: "Buy Azure Credits — $25K & $100K Azure Credit Accounts",
+    description:
+      "Buy Microsoft Azure credit accounts with $25,000 or $100,000 in credits ($350K coming soon). Pay with crypto, fast delivery, 7-day replacement.",
+    h1: "Buy Azure Credits",
+    intro:
+      "High-value Microsoft Azure accounts loaded with $25K or $100K in credits — with $350K accounts coming soon. Run virtual machines, Azure OpenAI Service, AKS and Azure Functions at enterprise scale without the enterprise bill.",
+    keywords: ["buy azure credits", "azure credit account", "azure credits for sale", "azure $100k credits", "azure openai credits", "microsoft azure credits", "azure sponsorship credits"],
+    uses: ["Virtual Machines", "Azure OpenAI Service", "AKS (Kubernetes)", "Azure Functions", "Cosmos DB & SQL", "Blob Storage & CDN"],
+    faqs: [
+      {
+        q: "Which Azure credit amounts are available?",
+        a: "Azure credit accounts are available with $25,000 and $100,000 in credits. $350,000 accounts are coming soon — join the waitlist to be notified first.",
+      },
+      {
+        q: "Can I use Azure credits for Azure OpenAI?",
+        a: "Yes. Azure credits apply to Azure OpenAI Service as well as VMs, AKS, Functions, databases and storage, subject to the usual Azure offer terms.",
+      },
+      ...common("Azure"),
+    ],
+  },
+  gcp: {
+    title: "Buy Google Cloud Credits — GCP Credit Accounts from $1K",
+    description:
+      "Buy Google Cloud (GCP) credit accounts with $1,000 to $10,000 in credits at up to 40% off. Use on Vertex AI, BigQuery and GKE. Pay with crypto.",
+    h1: "Buy Google Cloud Credits",
+    intro:
+      "Google Cloud Platform accounts preloaded with credits for Vertex AI and Gemini, BigQuery, GKE and Compute Engine. Ideal for AI/ML training, data engineering and Kubernetes workloads.",
+    keywords: ["buy google cloud credits", "gcp credits", "gcp credit account", "google cloud credits for sale", "vertex ai credits", "bigquery credits"],
+    uses: ["Vertex AI & Gemini API", "Compute Engine & GPUs", "BigQuery analytics", "GKE (Kubernetes)", "Cloud Run & Functions", "Cloud Storage"],
+    faqs: [
+      {
+        q: "Which Google Cloud credit amounts are available?",
+        a: "GCP credit accounts are currently available with $1,000, $5,000 and $10,000 in credits.",
+      },
+      {
+        q: "Can I use GCP credits for Vertex AI and Gemini?",
+        a: "Yes. Google Cloud credits can be used on Vertex AI, the Gemini API on Vertex, Compute Engine GPUs, BigQuery, GKE and most other Google Cloud services.",
+      },
+      ...common("Google Cloud"),
+    ],
+  },
+  openai: {
+    title: "Buy OpenAI Credits — OpenAI API Credit Accounts",
+    description:
+      "Buy OpenAI API credit accounts preloaded with $500 or $2,500 in credits for GPT, embeddings, images and realtime models. Pay with crypto.",
+    h1: "Buy OpenAI API Credits",
+    intro:
+      "OpenAI platform accounts preloaded with API credits. Build with GPT models, embeddings, image generation, speech and the Realtime API — and pay less than topping up directly.",
+    keywords: ["buy openai credits", "openai api credits", "openai credit account", "gpt api credits", "chatgpt api credits", "cheap openai credits"],
+    uses: ["GPT chat & reasoning models", "Embeddings & vector search", "Image generation", "Speech-to-text & TTS", "Realtime API", "Fine-tuning"],
+    faqs: [
+      {
+        q: "Which OpenAI credit amounts are available?",
+        a: "OpenAI credit accounts are available with $500 and $2,500 in API credits.",
+      },
+      {
+        q: "Do OpenAI credits expire?",
+        a: "Yes — OpenAI credits on these accounts are valid for the period shown on each pack (typically 6 months from delivery).",
+      },
+      ...common("OpenAI"),
+    ],
+  },
+  claude: {
+    title: "Claude API Credits — Coming Soon",
+    description:
+      "Claude (Anthropic API) credit accounts are coming soon to AI Credit Shop. Join the waitlist to be notified first when they launch.",
+    h1: "Claude API Credits",
+    intro:
+      "Claude credit accounts are on the way. Join the waitlist and we’ll email you the moment they launch — waitlist members get first access to stock.",
+    keywords: ["claude api credits", "anthropic api credits", "buy claude credits", "claude credits"],
+    uses: ["Claude chat & reasoning", "Long-context document analysis", "Coding agents", "Tool use & agents"],
+    faqs: [
+      {
+        q: "When will Claude credits be available?",
+        a: "Soon. Join the waitlist on this page and we’ll email you the moment Claude credit accounts are in stock.",
+      },
+      ...common("Claude"),
+    ],
+  },
+};
+
+export function getPlatformSeo(id: string, name: string, short: string): PlatformSeo {
+  return (
+    platformSeo[id] ?? {
+      title: `Buy ${short} Credits — ${name} Credit Accounts`,
+      description: `Buy discounted ${name} credit accounts. Pay with crypto, instant delivery and a 7-day replacement guarantee.`,
+      h1: `Buy ${short} Credits`,
+      intro: `Ready-to-use ${name} accounts preloaded with credits, at a fraction of list price.`,
+      keywords: [`buy ${short.toLowerCase()} credits`, `${short.toLowerCase()} credit account`],
+      uses: [],
+      faqs: common(short),
+    }
+  );
+}
