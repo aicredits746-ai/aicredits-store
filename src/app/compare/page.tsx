@@ -53,7 +53,7 @@ export default async function ComparePage() {
     ["Best for", (id) => profiles[id]?.bestFor ?? "—"],
     ["AI services", (id) => profiles[id]?.ai ?? "—"],
     ["Instant delivery", () => <Check className="mx-auto size-4 text-teal" />],
-    ["Pay with USDT", () => <Check className="mx-auto size-4 text-teal" />],
+    ["Order on Telegram", () => <Check className="mx-auto size-4 text-teal" />],
     ["Replacement guarantee", () => <Check className="mx-auto size-4 text-teal" />],
   ];
 

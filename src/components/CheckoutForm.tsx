@@ -1,18 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import * as m from "motion/react-m";
 import { Check, Copy, Minus, Plus, Send, ShieldCheck, Zap } from "lucide-react";
 import type { Product, Provider } from "@/lib/data";
 import { tgLink } from "@/lib/site";
 import { productName } from "@/lib/data";
 import { track } from "@/lib/analytics";
 
-const COINS = ["USDT (TRC20)", "USDT (BEP20)", "USDT (ERC20)"];
-
 export function CheckoutForm({ product: p, provider }: { product: Product; provider: Provider }) {
   const [qty, setQty] = useState(1);
-  const [coin, setCoin] = useState(COINS[0]);
   const [email, setEmail] = useState("");
   const [copied, setCopied] = useState(false);
 
@@ -22,18 +18,17 @@ export function CheckoutForm({ product: p, provider }: { product: Product; provi
   const message = useMemo(
     () =>
       [
-        "Hi! I'd like a price quote for:",
+        "Hi! I'd like to buy:",
         "",
         `• Product: ${productName(p, provider.short)}`,
         `• Quantity: ${qty}`,
-        `• Pay with: ${coin}`,
         email && `• Email: ${email}`,
         `• Ref: ${provider.id}/${p.slug}`,
       ]
         .filter(Boolean)
         .join("\n"),
      
-    [p, provider, qty, coin, email],
+    [p, provider, qty, email],
   );
   const telegramHref = tgLink(message);
 
@@ -73,34 +68,10 @@ export function CheckoutForm({ product: p, provider }: { product: Product; provi
           </div>
         </section>
 
-        <section className="glass rounded-3xl p-6 sm:p-7">
-          <h2 className="font-display text-lg font-semibold text-white">2. Pay with crypto</h2>
-          <p className="mt-1 text-sm text-white/60">We accept USDT only. Choose your network and we’ll send the payment address on Telegram.</p>
-          <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
-            {COINS.map((c) => (
-              <button
-                key={c}
-                type="button"
-                onClick={() => setCoin(c)}
-                aria-pressed={coin === c}
-                className={`relative rounded-xl border px-3 py-3 text-sm font-medium transition ${
-                  coin === c ? "border-lime bg-lime/10 text-white" : "border-white/10 text-white/60 hover:border-white/25 hover:text-white"
-                }`}
-              >
-                {coin === c && (
-                  <m.span layoutId="coin" className="absolute top-1.5 right-1.5 grid size-4 place-items-center rounded-full bg-lime">
-                    <Check className="size-3 text-ink" />
-                  </m.span>
-                )}
-                {c}
-              </button>
-            ))}
-          </div>
-        </section>
 
         <section className="glass rounded-3xl p-6 sm:p-7">
           <h2 className="font-display text-lg font-semibold text-white">
-            3. Your email <span className="text-sm font-normal text-white/60">(optional)</span>
+            2. Your email <span className="text-sm font-normal text-white/60">(optional)</span>
           </h2>
           <p className="mt-1 text-sm text-white/60">For your receipt and a backup copy of your account details.</p>
           <label htmlFor="checkout-email" className="sr-only">
@@ -129,10 +100,6 @@ export function CheckoutForm({ product: p, provider }: { product: Product; provi
               <dd className="text-white">{qty}</dd>
             </div>
             <div className="flex justify-between">
-              <dt className="text-white/55">Payment</dt>
-              <dd className="text-white">{coin}</dd>
-            </div>
-            <div className="flex justify-between">
               <dt className="text-white/55">Delivery</dt>
               <dd className="text-white">Instant · Telegram &amp; email</dd>
             </div>
@@ -146,12 +113,12 @@ export function CheckoutForm({ product: p, provider }: { product: Product; provi
             href={telegramHref}
             target="_blank"
             rel="noreferrer"
-            onClick={() => track("generate_lead", { method: "telegram_checkout", item: p.id, quantity: qty, network: coin })}
+            onClick={() => track("generate_lead", { method: "telegram_checkout", item: p.id, quantity: qty })}
             className="group relative mt-6 flex items-center justify-center gap-2 overflow-hidden rounded-2xl bg-gradient-to-r from-teal to-sky py-4 font-semibold text-ink transition hover:shadow-[0_0_50px_-8px_var(--teal)]"
           >
             <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
             <Send className="size-4" />
-            {soldOut ? "Ask about restock on Telegram" : "Get price on Telegram"}
+            {soldOut ? "Ask about restock on Telegram" : "DM to buy on Telegram"}
           </a>
           <button
             type="button"
@@ -167,7 +134,7 @@ export function CheckoutForm({ product: p, provider }: { product: Product; provi
           </button>
 
           <p className="mt-4 text-center text-xs leading-relaxed text-white/60">
-            Your order details are sent to our team on Telegram. We confirm availability and price, share the USDT payment address and deliver right after payment.
+            Your order details are sent to our team on Telegram. We confirm availability and today’s price, share the payment details in the chat and deliver right after.
           </p>
         </div>
 

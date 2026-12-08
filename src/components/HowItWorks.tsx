@@ -1,12 +1,12 @@
 "use client";
 
 import * as m from "motion/react-m";
-import { Bitcoin, MousePointerClick, Rocket } from "lucide-react";
+import { MessageCircle, MousePointerClick, Rocket } from "lucide-react";
 import { Reveal, SectionHeading } from "./Reveal";
 
 const steps = [
   { icon: MousePointerClick, title: "Pick your credits", body: "Choose a provider and the credit amount that fits your workload." },
-  { icon: Bitcoin, title: "Pay with crypto", body: "Pay in USDT on TRC20, BEP20 or ERC20. Fast and private." },
+  { icon: MessageCircle, title: "DM to buy", body: "Send your order on Telegram — we confirm availability and today’s price." },
   { icon: Rocket, title: "Deploy instantly", body: "Credits land in your inbox and dashboard, usually within minutes." },
 ];
 

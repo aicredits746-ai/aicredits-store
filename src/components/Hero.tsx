@@ -76,7 +76,7 @@ export function Hero({ catalog }: { catalog: Catalog }) {
           <p style={step(2)} className="hero-slide mt-6 max-w-lg text-base leading-relaxed text-white/60 sm:text-lg"
           >
             Ready-to-use AWS, Azure, Google Cloud, OpenAI &amp; MongoDB credit accounts from $1K to $100K — at up to{" "}
-            <span className="text-white">60% off</span>. Pay with crypto, delivered in minutes.
+            <span className="text-white">60% off</span>. DM to buy, delivered in minutes.
           </p>
 
           <div style={step(3)} className="hero-fade mt-7 flex flex-wrap gap-2">
@@ -130,7 +130,7 @@ export function Hero({ catalog }: { catalog: Catalog }) {
             ))}
           </div>
           <div className="mt-6 flex items-center gap-2 text-sm text-white/50">
-            <ShieldCheck className="size-4 text-teal" /> Pay with crypto
+            <ShieldCheck className="size-4 text-teal" /> Order in one Telegram chat
           </div>
         </div>
 

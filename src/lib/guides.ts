@@ -62,7 +62,7 @@ export const guides: Guide[] = [
         h: "How buying an AWS credit account works",
         list: [
           "Pick the credit amount that matches your forecast.",
-          "Pay in USDT (TRC20, BEP20 or ERC20).",
+          "DM us on Telegram — we confirm availability, today’s price and payment details.",
           "Receive the account login details, usually within minutes of payment confirming.",
           "Sign in, secure the account (change the password, enable MFA) and start deploying.",
         ],
@@ -237,46 +237,6 @@ export const guides: Guide[] = [
         h: "Buying an OpenAI credit account",
         p: ["Our OpenAI credit accounts come preloaded with $500 or $2,500 in API credits, delivered within minutes of payment, so you can start building immediately."],
       },
-    ],
-  },
-  {
-    slug: "pay-with-usdt-trc20-bep20-erc20",
-    title: "How to Pay with USDT: TRC20 vs BEP20 vs ERC20",
-    description:
-      "The difference between USDT on TRC20 (Tron), BEP20 (BNB Smart Chain) and ERC20 (Ethereum), which network to choose, fees, and how to send a payment safely.",
-    keywords: ["usdt trc20 vs erc20", "usdt bep20", "pay with usdt", "how to send usdt", "usdt network fees"],
-    published: "2026-12-06",
-    updated: "2026-12-07",
-    readMins: 4,
-    intro:
-      "We accept USDT on three networks: TRC20, BEP20 and ERC20. They’re the same dollar-pegged stablecoin, but they run on different blockchains — with different fees and speeds. Here’s how to choose and pay safely.",
-    sections: [
-      {
-        h: "The three USDT networks",
-        list: [
-          "TRC20 (Tron) — very low fees (paid in TRX or energy) and fast confirmations. The most popular choice for payments.",
-          "BEP20 (BNB Smart Chain) — low fees paid in BNB and fast confirmations. Convenient if your funds are on Binance or a BNB-compatible wallet.",
-          "ERC20 (Ethereum) — the most widely supported, but network fees (gas, paid in ETH) can be significantly higher, especially when the network is busy.",
-        ],
-      },
-      {
-        h: "Which network should you use?",
-        p: ["For most payments, TRC20 or BEP20 is cheapest and fastest. Choose ERC20 if your USDT is already on Ethereum and moving it would cost more than the gas fee."],
-      },
-      {
-        h: "How to pay safely",
-        list: [
-          "Choose the network at checkout — we’ll send a payment address for that exact network.",
-          "In your wallet or exchange, select the SAME network when withdrawing. Sending on the wrong network can permanently lose funds.",
-          "Copy-paste the address and double-check the first and last characters.",
-          "Make sure you have enough TRX, BNB or ETH to cover the network fee.",
-          "Send the exact amount and share the transaction hash with us on Telegram.",
-        ],
-      },
-    ],
-    faqs: [
-      { q: "How long does a USDT payment take to confirm?", a: "TRC20 and BEP20 payments usually confirm within a minute or two. ERC20 can take longer when Ethereum is congested." },
-      { q: "What happens if I send on the wrong network?", a: "Funds sent on a different network than the address supports may not be recoverable. Always select the same network you chose at checkout." },
     ],
   },
 ];

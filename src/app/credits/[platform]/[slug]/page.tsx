@@ -41,8 +41,8 @@ export async function generateMetadata({ params }: PageProps<"/credits/[platform
   const description = p.comingSoon
     ? `${p.credit} ${provider.name} credit accounts are coming soon. Join the waitlist to get first access and launch pricing.`
     : isCreditPack(p)
-      ? `Buy a ready-to-use ${provider.name} account with ${p.credit} in credits at a discount. Pay with USDT, instant delivery, replacement guarantee. DM for today’s price.`
-      : `Buy a verified ${p.title} (${p.credit}) — ready to use, delivered on Telegram. Pay with USDT, replacement guarantee. DM for today’s price.`;
+      ? `Buy a ready-to-use ${provider.name} account with ${p.credit} in credits at a discount. DM to buy, instant delivery, replacement guarantee. DM for today’s price.`
+      : `Buy a verified ${p.title} (${p.credit}) — ready to use, delivered on Telegram. Replacement guarantee. DM for today’s price.`;
   const path = productPath(p);
   return {
     title,
@@ -73,7 +73,6 @@ export default async function ProductPage({ params }: PageProps<"/credits/[platf
     ["Price", p.comingSoon ? "Announced at launch" : "On request — DM us on Telegram"],
     ["Validity", p.validity || "—"],
     ["Delivery", "Instant, via Telegram"],
-    ["Payment", "USDT — TRC20, BEP20 or ERC20"],
     ["Guarantee", "Replacement if not as described"],
     ["Use it for", seo.uses.slice(0, 3).join(", ") || provider.tagline],
   ] as [string, string][];
@@ -207,9 +206,9 @@ export default async function ProductPage({ params }: PageProps<"/credits/[platf
             <h2 className="font-display text-2xl font-bold text-white">How ordering works</h2>
             <ol className="mt-6 grid gap-4 md:grid-cols-3">
               {[
-                { t: "Send your order", d: "Tap “Get price on Telegram” — your order details are pre-filled in the chat." },
-                { t: "Get your price & pay", d: "We confirm availability, quote today’s price and share the USDT address for your network." },
-                { t: "Receive your account", d: "Login details are delivered right after your payment confirms on-chain." },
+                { t: "Send your order", d: "Tap “DM to buy” — your order details are pre-filled in the Telegram chat." },
+                { t: "Get your price & pay", d: "We confirm availability, quote today’s price and share the payment details in the chat." },
+                { t: "Receive your account", d: "Login details are delivered right after your payment is received." },
               ].map((s, i) => (
                 <li key={s.t} className="glass rounded-2xl p-5">
                   <span className="grid size-8 place-items-center rounded-full bg-lime font-mono text-sm font-bold text-ink">{i + 1}</span>

@@ -100,11 +100,11 @@ export const fallbackCatalog: Catalog = {
 export const faqs = [
   {
     q: "How fast is delivery?",
-    a: "Your credit account details are delivered within minutes of your payment confirming on-chain.",
+    a: "Your credit account details are delivered within minutes of your payment being received.",
   },
   {
-    q: "Which payment methods do you accept?",
-    a: "We accept USDT only, on the TRC20 (Tron), BEP20 (BNB Smart Chain) or ERC20 (Ethereum) network. Payments are fast, private and work from anywhere.",
+    q: "How do I place an order?",
+    a: "Tap Buy or DM on any pack — your order is pre-filled in Telegram. We confirm availability and today’s price, share the payment details in the chat and deliver right after.",
   },
   {
     q: "What exactly do I receive?",

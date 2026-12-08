@@ -297,7 +297,7 @@ export const faqGroups: { title: string; items: { q: string; a: string }[] }[] =
   {
     title: "Ordering",
     items: [
-      { q: "How do I place an order?", a: "Open the credit pack you want, fill in your details and tap “Get price on Telegram”. Your order is pre-filled in the chat — we confirm availability, quote the price and send payment details." },
+      { q: "How do I place an order?", a: "Open the credit pack you want, tap “DM to buy”. Your order is pre-filled in Telegram — we confirm availability, quote today’s price and share payment details." },
       { q: "Do I need to create an account on your website?", a: "No. There’s no sign-up. You only need a Telegram account to talk to us and an email if you want a copy of your delivery." },
       { q: "Can I order more than one credit account?", a: "Yes. Choose a quantity on the product page, or request a bulk quote for volume pricing and custom amounts." },
       { q: "Can I get a custom credit amount?", a: "Often, yes. Message us on Telegram or use the bulk quote form with the platform and amount you need." },
@@ -307,16 +307,14 @@ export const faqGroups: { title: string; items: { q: string; a: string }[] }[] =
     title: "Payment",
     items: [
       { q: "Why aren’t prices listed on the website?", a: "Prices change with availability and order size, so we quote each order individually. DM us on Telegram with the platform and amount — we reply with today’s best price within 2 hours." },
-      { q: "Which payment methods do you accept?", a: "USDT only, on the TRC20 (Tron), BEP20 (BNB Smart Chain) or ERC20 (Ethereum) network." },
-      { q: "Which USDT network should I use?", a: "TRC20 and BEP20 have the lowest network fees. ERC20 works too but Ethereum gas fees are higher. Always send on the exact network we give you." },
-      { q: "When is my payment confirmed?", a: "As soon as the transaction confirms on-chain — usually a few minutes on TRC20 and BEP20." },
-      { q: "What if I send the wrong amount or network?", a: "Contact us on Telegram immediately with your transaction hash and we’ll help you sort it out." },
+      { q: "How do I pay?", a: "DM us on Telegram with your order. We confirm availability and today’s price, then share the payment details right in the chat." },
+      { q: "What if something goes wrong with my payment?", a: "Message us on Telegram straight away and we’ll sort it out with you." },
     ],
   },
   {
     title: "Delivery",
     items: [
-      { q: "How fast is delivery?", a: "Usually within minutes of your payment confirming on-chain." },
+      { q: "How fast is delivery?", a: "Usually within minutes of your payment being received." },
       { q: "What do I receive?", a: "Login details for a ready-to-use account with the credit balance already applied, delivered on Telegram (and by email if you provide one)." },
       { q: "What should I do after delivery?", a: "Sign in, change the password, enable multi-factor authentication, and check the credit balance in the billing section. Then start building." },
     ],

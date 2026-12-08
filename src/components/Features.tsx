@@ -3,14 +3,14 @@
 import { useRef } from "react";
 import { useMotionTemplate, useMotionValue } from "motion/react";
 import * as m from "motion/react-m";
-import { Bitcoin, Clock, Headphones, RefreshCcw, Tags, Users } from "lucide-react";
+import { MessageCircle, Clock, Headphones, RefreshCcw, Tags, Users } from "lucide-react";
 import { Reveal, SectionHeading } from "./Reveal";
 
 const features = [
   { icon: Clock, title: "Delivered in minutes", body: "Automated fulfilment. Most orders arrive before your coffee does." },
   { icon: RefreshCcw, title: "Replacement guarantee", body: "Something not right? We replace it or refund you. Simple." },
   { icon: Tags, title: "Up to 60% off", body: "Get more compute and AI usage for far less than paying the provider directly." },
-  { icon: Bitcoin, title: "Crypto payments", body: "Pay in USDT on TRC20, BEP20 or ERC20. Borderless and private." },
+  { icon: MessageCircle, title: "Simple ordering", body: "No sign-up, no carts, no paperwork — just DM us on Telegram with what you need." },
   { icon: Headphones, title: "Replies within 2 hours", body: "Real people on Telegram, every day — not a bot or ticket queue." },
   { icon: Users, title: "Bulk & team plans", body: "Custom amounts and pricing for agencies and growing teams." },
 ];

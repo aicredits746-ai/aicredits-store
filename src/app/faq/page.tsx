@@ -8,7 +8,7 @@ import { TelegramLink } from "@/components/LeadForms";
 
 export const metadata: Metadata = {
   title: "FAQ — Buying Cloud & AI Credits",
-  description: "Answers about ordering, USDT payment (TRC20, BEP20, ERC20), delivery, our replacement guarantee and AWS, Azure, Google Cloud, OpenAI & MongoDB credits.",
+  description: "Answers about ordering, pricing, delivery, our replacement guarantee and AWS, Azure, Google Cloud, OpenAI & MongoDB credits.",
   alternates: { canonical: "/faq" },
   openGraph: { images: ["/opengraph-image"], title: "FAQ — AI Credit Shop", url: "/faq" },
 };
@@ -20,7 +20,7 @@ export default function FaqPage() {
     <PageShell
       crumbs={[{ name: "FAQ", path: "/faq" }]}
       title={<>Frequently asked <span className="text-gradient">questions</span></>}
-      intro={<p>Everything about ordering, paying with USDT, delivery and our guarantee. Can’t find your answer? <TelegramLink label="faq" className="text-lime underline underline-offset-2">Message us on Telegram</TelegramLink>.</p>}
+      intro={<p>Everything about ordering, pricing, delivery and our guarantee. Can’t find your answer? <TelegramLink label="faq" className="text-lime underline underline-offset-2">Message us on Telegram</TelegramLink>.</p>}
       jsonLd={[faqLd(faqGroups.flatMap((g) => g.items))]}
       after={<CtaBand />}
     >
@@ -50,7 +50,6 @@ export default function FaqPage() {
         ))}
         <p className="mt-12 text-sm text-white/60">
           See also: <Link href="/refund-policy" className="text-lime underline underline-offset-2">Refund policy</Link> ·{" "}
-          <Link href="/guides/pay-with-usdt-trc20-bep20-erc20" className="text-lime underline underline-offset-2">How to pay with USDT</Link> ·{" "}
           <Link href="/compare" className="text-lime underline underline-offset-2">Compare platforms</Link>
         </p>
       </div>

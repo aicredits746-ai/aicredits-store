@@ -23,7 +23,7 @@ export type PlatformSeo = {
 const common = (name: string) => [
   {
     q: `How do I pay for ${name} credits?`,
-    a: "We accept USDT on the TRC20, BEP20 or ERC20 network. Your order is processed as soon as the payment confirms on-chain.",
+    a: "DM us on Telegram with the credit amount you need. We confirm availability and today’s price, share the payment details in the chat and deliver as soon as payment is received.",
   },
   {
     q: `What if my ${name} credit account stops working?`,
@@ -35,7 +35,7 @@ export const platformSeo: Record<string, PlatformSeo> = {
   aws: {
     title: "Buy AWS Credits — $1K to $25K Credit Accounts",
     description:
-      "Buy AWS credit accounts with $1,000, $5,000, $10,000 or $25,000 in credits at up to 60% off. Indian AWS accounts too. Pay with crypto.",
+      "Buy AWS credit accounts with $1,000, $5,000, $10,000 or $25,000 in credits at up to 60% off. Indian AWS accounts too. DM to buy.",
     h1: "Buy AWS Credits",
     intro:
       "Ready-to-use Amazon Web Services accounts preloaded with $1K, $5K, $10K or $25K in credits. Launch EC2 instances, store data in S3, run Bedrock and SageMaker models and deploy Lambda functions — for a fraction of list price.",
@@ -103,7 +103,7 @@ export const platformSeo: Record<string, PlatformSeo> = {
   azure: {
     title: "Buy Azure Credits — $25K & $100K Accounts",
     description:
-      "Buy Microsoft Azure credit accounts with $25,000 or $100,000 in credits ($350K coming soon). Pay with crypto, fast delivery, replacement guarantee.",
+      "Buy Microsoft Azure credit accounts with $25,000 or $100,000 in credits ($350K coming soon). DM to buy, fast delivery, replacement guarantee.",
     h1: "Buy Azure Credits",
     intro:
       "High-value Microsoft Azure accounts loaded with $25K or $100K in credits — with $350K accounts coming soon. Run virtual machines, Azure OpenAI Service, AKS and Azure Functions at enterprise scale without the enterprise bill.",
@@ -137,7 +137,7 @@ export const platformSeo: Record<string, PlatformSeo> = {
   gcp: {
     title: "Buy Google Cloud Credits — GCP Credit Accounts",
     description:
-      "Buy Google Cloud (GCP) credit accounts with $1,000 to $10,000 in credits. Use on Vertex AI, BigQuery and GKE. Pay with crypto.",
+      "Buy Google Cloud (GCP) credit accounts with $1,000 to $10,000 in credits. Use on Vertex AI, BigQuery and GKE. DM to buy.",
     h1: "Buy Google Cloud Credits",
     intro:
       "Google Cloud Platform accounts preloaded with credits for Vertex AI and Gemini, BigQuery, GKE and Compute Engine. Ideal for AI/ML training, data engineering and Kubernetes workloads.",
@@ -171,7 +171,7 @@ export const platformSeo: Record<string, PlatformSeo> = {
   openai: {
     title: "Buy OpenAI Credits — OpenAI API Credit Accounts",
     description:
-      "Buy OpenAI API credit accounts preloaded with $500 or $2,500 in credits for GPT, embeddings, images and realtime models. Pay with crypto.",
+      "Buy OpenAI API credit accounts preloaded with $500 or $2,500 in credits for GPT, embeddings, images and realtime models. DM to buy.",
     h1: "Buy OpenAI API Credits",
     intro:
       "OpenAI platform accounts preloaded with API credits. Build with GPT models, embeddings, image generation, speech and the Realtime API — and pay less than topping up directly.",
@@ -205,7 +205,7 @@ export const platformSeo: Record<string, PlatformSeo> = {
   mongodb: {
     title: "Buy MongoDB Atlas Credits — Credit Accounts",
     description:
-      "Buy MongoDB Atlas credit accounts for dedicated and serverless clusters, Atlas Search and Vector Search on AWS, Google Cloud or Azure. Pay with USDT, fast delivery.",
+      "Buy MongoDB Atlas credit accounts for dedicated and serverless clusters, Atlas Search and Vector Search on AWS, Google Cloud or Azure. DM to buy, fast delivery.",
     h1: "Buy MongoDB Atlas Credits",
     intro:
       "MongoDB Atlas is the multi-cloud developer data platform behind thousands of apps. Our Atlas credit accounts cover your database bill — build, run and scale document databases on AWS, Google Cloud or Azure without paying full price.",
@@ -261,7 +261,7 @@ export function getPlatformSeo(id: string, name: string, short: string): Platfor
   return (
     platformSeo[id] ?? {
       title: `Buy ${short} Credits — ${name} Credit Accounts`,
-      description: `Buy discounted ${name} credit accounts. Pay with crypto, instant delivery and a replacement guarantee.`,
+      description: `Buy discounted ${name} credit accounts. DM to buy, instant delivery and a replacement guarantee.`,
       h1: `Buy ${short} Credits`,
       intro: `Ready-to-use ${name} accounts preloaded with credits, at a fraction of list price.`,
       keywords: [`buy ${short.toLowerCase()} credits`, `${short.toLowerCase()} credit account`],

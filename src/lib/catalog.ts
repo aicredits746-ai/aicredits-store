@@ -10,7 +10,8 @@ export const CATALOG_TAG = "catalog";
 export async function getCatalog(): Promise<Catalog> {
   "use cache";
   cacheTag(CATALOG_TAG);
-  cacheLife("minutes");
+  // Admin edits refresh this instantly (updateTag); otherwise revalidate in the background once a day.
+  cacheLife("days");
 
   if (!isSupabaseConfigured) return fallbackCatalog;
 

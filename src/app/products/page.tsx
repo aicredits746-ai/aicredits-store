@@ -8,7 +8,7 @@ import { Faq } from "@/components/Faq";
 const productFaqs = [
   { q: "Which credit pack should I choose?", a: "Estimate your monthly cloud or AI spend and how many months of runway you want, then pick the pack that covers it. Our credit calculator does the maths for you." },
   { q: "What do I get when I buy a credit pack?", a: "A ready-to-use account on the chosen platform with the full credit balance already applied, delivered on Telegram." },
-  { q: "How do I pay?", a: "With USDT on the TRC20, BEP20 or ERC20 network. We share the payment address once you send your order on Telegram." },
+  { q: "How do I pay?", a: "DM us on Telegram with your order. We confirm availability and today’s price, then share the payment details right in the chat." },
   { q: "Can I buy several packs at once?", a: "Yes. Choose a quantity on the product page or request a bulk quote for volume pricing and custom amounts." },
   { q: "What if a pack is sold out?", a: "Stock is updated live. Join restock alerts in the footer or message us — we can often source more quickly." },
 ];
@@ -22,7 +22,7 @@ import { QuoteSection } from "@/components/QuoteSection";
 export const metadata: Metadata = {
   title: "All Credit Packs — AWS, Azure, GCP, OpenAI",
   description:
-    "Every AWS, Azure, Google Cloud, OpenAI and MongoDB Atlas credit account we offer — $1K to $100K in credits. Pay with USDT, instant delivery.",
+    "Every AWS, Azure, Google Cloud, OpenAI and MongoDB Atlas credit account we offer — $1K to $100K in credits. DM to buy, instant delivery.",
   alternates: { canonical: "/products" },
   openGraph: { images: ["/opengraph-image"], title: "All Cloud & AI Credit Packs", url: "/products" },
 };

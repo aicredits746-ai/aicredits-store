@@ -54,7 +54,6 @@ export function Footer() {
         { label: "Reduce your AWS bill", href: "/guides/reduce-aws-bill" },
         { label: "Azure credits explained", href: "/guides/azure-credits-guide" },
         { label: "OpenAI API credits guide", href: "/guides/openai-api-credits-guide" },
-        { label: "Pay with USDT", href: "/guides/pay-with-usdt-trc20-bep20-erc20" },
         { label: "All guides", href: "/guides" },
         { label: "AWS vs Azure", href: "/compare/aws-vs-azure" },
         { label: "Best credits for AI", href: "/use-cases/ai-and-machine-learning" },
@@ -83,7 +82,7 @@ export function Footer() {
           <div>
             <Logo />
             <p className="mt-4 max-w-xs text-sm text-white/60">
-              Discounted AWS, Azure, Google Cloud, OpenAI &amp; MongoDB credit accounts from $1K to $100K. Paid in USDT, delivered instantly.
+              Discounted AWS, Azure, Google Cloud, OpenAI &amp; MongoDB credit accounts from $1K to $100K. Order on Telegram, delivered instantly.
             </p>
           </div>
           <div className="max-w-sm">

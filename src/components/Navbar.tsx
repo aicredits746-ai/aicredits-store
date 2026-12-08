@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence } from "motion/react";
-import * as m from "motion/react-m";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import Link from "next/link";
@@ -75,32 +73,25 @@ export function Navbar() {
         </div>
       </nav>
 
-      <AnimatePresence>
-        {open && (
-          <m.div
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-            className="glass mx-auto mt-2 max-w-6xl rounded-2xl p-3 lg:hidden"
+      {/* Mobile menu: CSS-only animation so it opens instantly, even before JS animation code loads */}
+      {open && (
+        <div className="menu-in glass mx-auto mt-2 max-w-6xl rounded-2xl p-3 lg:hidden">
+          {links.map((l, i) => (
+            <div key={l.href} className="menu-item-in" style={{ animationDelay: `${i * 35}ms` }}>
+              <Link href={l.href} onClick={() => setOpen(false)} className="block rounded-xl px-4 py-3.5 text-base text-white/80 hover:bg-white/5">
+                {l.label}
+              </Link>
+            </div>
+          ))}
+          <Link
+            href="/products"
+            onClick={() => setOpen(false)}
+            className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-lime px-4 py-3.5 font-semibold text-ink"
           >
-            {links.map((l, i) => (
-              <m.div key={l.href} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05 * i }}>
-                <Link href={l.href} onClick={() => setOpen(false)} className="block rounded-xl px-4 py-3.5 text-base text-white/80 hover:bg-white/5">
-                  {l.label}
-                </Link>
-              </m.div>
-            ))}
-            <Link
-              href="/products"
-              onClick={() => setOpen(false)}
-              className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-lime px-4 py-3.5 font-semibold text-ink"
-            >
-              Get credits <ArrowRight className="size-4" />
-            </Link>
-          </m.div>
-        )}
-      </AnimatePresence>
+            Get credits <ArrowRight className="size-4" />
+          </Link>
+        </div>
+      )}
     </header>
   );
 }

@@ -3,7 +3,7 @@ export const site = {
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://aicreditshop.com").replace(/\/$/, ""),
   title: "Buy AWS, Azure, Google Cloud & OpenAI Credits | AI Credit Shop",
   description:
-    "Buy discounted AWS, Azure, Google Cloud, OpenAI & MongoDB credit accounts — $1K to $100K in credits. Pay with USDT, instant delivery, replacement guarantee.",
+    "Buy discounted AWS, Azure, Google Cloud, OpenAI & MongoDB credit accounts — $1K to $100K in credits. DM to buy, instant delivery, replacement guarantee.",
   // Set NEXT_PUBLIC_TELEGRAM_USERNAME (without @) in .env.local — all "Contact" and checkout buttons use it.
   telegramUser: process.env.NEXT_PUBLIC_TELEGRAM_USERNAME ?? "",
   // Optional support email shown on the contact page (NEXT_PUBLIC_SUPPORT_EMAIL).
@@ -23,7 +23,6 @@ export const site = {
     "openai api credits",
     "cloud credits",
     "discounted cloud credits",
-    "buy cloud credits with crypto",
     "mongodb atlas credits",
     "buy mongodb credits",
     "claude api credits",

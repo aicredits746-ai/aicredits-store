@@ -11,7 +11,7 @@ import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Cloud & AI Credits Guides",
-  description: "Practical guides on buying and using AWS, Azure, Google Cloud and OpenAI credits, cutting cloud costs and paying with USDT.",
+  description: "Practical guides on buying and using AWS, Azure, Google Cloud and OpenAI credits, and cutting cloud costs.",
   alternates: { canonical: "/guides" },
   openGraph: { images: ["/opengraph-image"], title: "Cloud & AI Credits Guides", url: "/guides" },
 };
@@ -34,7 +34,7 @@ export default function GuidesIndex() {
             Cloud &amp; AI credits <span className="text-gradient">guides</span>
           </h1>
           <p className="mt-4 max-w-2xl text-white/55 sm:text-lg">
-            How to get, choose and stretch AWS, Azure, Google Cloud, OpenAI and MongoDB credits — plus how to pay with USDT.
+            How to get, choose and stretch AWS, Azure, Google Cloud, OpenAI and MongoDB credits.
           </p>
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {list.map((g, i) => (

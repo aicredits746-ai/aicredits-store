@@ -5,7 +5,7 @@ const items = [
   "$1K to $100K in credits",
   "Verified credits",
   "24/7 Telegram support",
-  "Pay with crypto",
+  "DM to buy",
   "Bulk pricing",
 ];
 

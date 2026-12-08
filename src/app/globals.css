@@ -283,3 +283,23 @@ body {
     transform: scaleX(1);
   }
 }
+
+/* Mobile nav menu */
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+.menu-in {
+  animation: menu-in 0.18s ease-out both;
+}
+@keyframes menu-item-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+}
+.menu-item-in {
+  animation: menu-item-in 0.22s ease-out both;
+}
