@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import { useInView, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import { ArrowRight } from "lucide-react";
@@ -57,11 +57,25 @@ function Node({ p, i, still }: { p: Provider; i: number; still: boolean }) {
   );
 }
 
+function useWide() {
+  return useSyncExternalStore(
+    (cb) => {
+      const mq = window.matchMedia("(min-width: 768px)");
+      mq.addEventListener("change", cb);
+      return () => mq.removeEventListener("change", cb);
+    },
+    () => window.matchMedia("(min-width: 768px)").matches,
+    () => false,
+  );
+}
+
 export function NetworkSection({ providers }: { providers: Provider[] }) {
   const ref = useRef<HTMLElement>(null);
   const onScreen = useInView(ref, { margin: "100px" });
   // Looping animations only run while visible (and never with reduced motion) — saves GPU/battery on phones.
-  const reduce = useReducedMotion() || !onScreen;
+  // Phones skip them entirely (the floating desktop nodes aren't even shown there).
+  const wide = useWide();
+  const reduce = useReducedMotion() || !onScreen || !wide;
   const nodes = providers.filter((p) => layout[p.id]);
   const live = providers.filter((p) => !p.comingSoon).length;
 
@@ -69,7 +83,7 @@ export function NetworkSection({ providers }: { providers: Provider[] }) {
     <section ref={ref} aria-labelledby="network-title" className="relative overflow-hidden border-y border-white/[0.06] bg-ink-2/40">
       {/* grid + glow */}
       <div aria-hidden className="bg-grid pointer-events-none absolute inset-0 opacity-70" />
-      <div aria-hidden className="pointer-events-none absolute top-1/2 left-1/2 h-[520px] w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal/[0.08] blur-[120px]" />
+      <div aria-hidden className="pointer-events-none absolute top-1/2 left-1/2 h-[520px] w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal/[0.08] glow" />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-6">
         <div className="relative md:h-[640px]">

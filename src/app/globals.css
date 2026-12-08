@@ -186,6 +186,14 @@ body {
   }
 }
 
+/* Soft background glow WITHOUT filter: blur(). Big blur filters are very
+   expensive for iPhone Safari to repaint while scrolling; a radial mask gives
+   almost the same soft look for nearly free. */
+.glow {
+  -webkit-mask-image: radial-gradient(closest-side, #000 15%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 15%, transparent 100%);
+}
+
 /* Scroll reveal (see Reveal.tsx). Classes are only added by JS after mount, to
    elements below the screen, so server HTML is never hidden. */
 .reveal-pending {

@@ -119,7 +119,7 @@ function BulkBand() {
     <Reveal className="ring-glow relative mt-5 overflow-hidden rounded-[32px] border border-white/10 bg-ink-2 lg:mt-6">
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="bg-grid absolute inset-0" />
-        <div className="absolute -bottom-40 left-1/4 h-72 w-[640px] rounded-full bg-gradient-to-r from-lime/25 via-teal/25 to-sky/25 blur-[100px]" />
+        <div className="absolute -bottom-40 left-1/4 h-72 w-[640px] rounded-full bg-gradient-to-r from-lime/25 via-teal/25 to-sky/25 glow" />
       </div>
       <div className="relative flex flex-col gap-8 px-6 py-10 sm:px-10 sm:py-12 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:px-14">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
@@ -169,7 +169,7 @@ export function Providers({ catalog }: { catalog: Catalog }) {
 
   return (
     <section id="credits" className="relative scroll-mt-24 overflow-x-clip py-20 sm:py-28">
-      <div aria-hidden className="pointer-events-none absolute top-40 left-1/2 h-96 w-[800px] -translate-x-1/2 rounded-full bg-sky/[0.07] blur-[120px]" />
+      <div aria-hidden className="pointer-events-none absolute top-40 left-1/2 h-96 w-[800px] -translate-x-1/2 rounded-full bg-sky/[0.07] glow" />
       <div className="relative mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading
           eyebrow="Credits"

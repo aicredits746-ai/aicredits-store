@@ -10,7 +10,7 @@ export function CtaBand() {
       <Reveal className="ring-glow relative mx-auto max-w-6xl overflow-hidden rounded-[32px] border border-white/10 bg-ink-2 px-6 py-14 text-center sm:px-12 sm:py-20">
         <div aria-hidden className="absolute inset-0">
           <div className="bg-grid absolute inset-0" />
-          <div className="absolute -bottom-32 left-1/2 h-72 w-[700px] -translate-x-1/2 rounded-full bg-gradient-to-r from-lime/30 via-teal/30 to-sky/30 blur-[90px]" />
+          <div className="absolute -bottom-32 left-1/2 h-72 w-[700px] -translate-x-1/2 rounded-full bg-gradient-to-r from-lime/30 via-teal/30 to-sky/30 glow" />
         </div>
         <div className="relative">
           <h2 className="font-display mx-auto max-w-2xl text-3xl font-bold tracking-tight text-white sm:text-5xl">

@@ -127,8 +127,8 @@ export function OrbitVisual() {
     <div ref={ref} className={`relative mx-auto w-full max-w-[340px] sm:max-w-[480px] ${onScreen ? "" : "anim-paused"}`}>
       <div className="relative aspect-square">
         {/* glow — tints toward the platform of the latest order */}
-        <div className="absolute inset-[18%] rounded-full bg-gradient-to-br from-lime/25 via-teal/20 to-sky/20 blur-3xl" />
-        <div aria-hidden className="absolute inset-[30%] rounded-full opacity-20 blur-3xl transition-colors duration-1000" style={{ background: c }} />
+        <div className="absolute inset-[18%] rounded-full bg-gradient-to-br from-lime/25 via-teal/20 to-sky/20 glow" />
+        <div aria-hidden className="absolute inset-[30%] rounded-full opacity-20 glow transition-colors duration-1000" style={{ background: c }} />
 
         {/* dashed guide + comet */}
         <div className="absolute inset-[4%] rounded-full border border-dashed border-white/[0.06]" />

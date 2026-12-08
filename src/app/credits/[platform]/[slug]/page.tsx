@@ -92,7 +92,7 @@ export default async function ProductPage({ params }: PageProps<"/credits/[platf
       />
       <Navbar />
       <main className="relative flex-1 overflow-x-clip pt-28 pb-10 sm:pt-32">
-        <div aria-hidden className="pointer-events-none absolute -top-20 left-1/2 h-96 w-[800px] -translate-x-1/2 rounded-full blur-[120px]" style={{ background: `${provider.color}22` }} />
+        <div aria-hidden className="pointer-events-none absolute -top-20 left-1/2 h-96 w-[800px] -translate-x-1/2 rounded-full glow" style={{ background: `${provider.color}22` }} />
         <div className="relative mx-auto max-w-6xl px-5 sm:px-6">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-white/60 sm:text-sm">
             <Link href="/" className="hover:text-white">Home</Link>

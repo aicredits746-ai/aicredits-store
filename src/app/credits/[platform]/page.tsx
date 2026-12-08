@@ -94,7 +94,7 @@ async function PlatformBody({ params }: { params: Promise<{ platform: string }> 
         <section className="relative overflow-hidden pt-28 pb-10 sm:pt-36">
           <div aria-hidden className="pointer-events-none absolute inset-0">
             <div className="bg-grid absolute inset-0" />
-            <div className="absolute -top-32 left-1/2 h-[460px] w-[820px] -translate-x-1/2 rounded-full blur-[120px]" style={{ background: `${p.color}2e` }} />
+            <div className="absolute -top-32 left-1/2 h-[460px] w-[820px] -translate-x-1/2 rounded-full glow" style={{ background: `${p.color}2e` }} />
           </div>
           <div className="relative mx-auto max-w-6xl px-5 sm:px-6">
             <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-white/60 sm:text-sm">

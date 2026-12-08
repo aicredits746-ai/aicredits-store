@@ -10,7 +10,7 @@ const platformLabel: Record<string, string> = { aws: "AWS credits", azure: "Azur
 export function Testimonials({ title, sub }: { title?: React.ReactNode; sub?: string }) {
   return (
     <section id="reviews" className="scroll-mt-24 relative overflow-x-clip py-20 sm:py-28">
-      <div aria-hidden className="pointer-events-none absolute top-1/2 left-1/2 h-80 w-[760px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal/[0.07] blur-[120px]" />
+      <div aria-hidden className="pointer-events-none absolute top-1/2 left-1/2 h-80 w-[760px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal/[0.07] glow" />
       <div className="relative mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading
             eyebrow="Reviews"
@@ -35,7 +35,7 @@ export function Testimonials({ title, sub }: { title?: React.ReactNode; sub?: st
                     style={{ ["--c" as string]: c }}
                   >
                     {/* accent glow + top line */}
-                    <div aria-hidden className="pointer-events-none absolute -top-24 -right-24 size-56 rounded-full opacity-20 blur-3xl transition-opacity duration-500 group-hover:opacity-40" style={{ background: c }} />
+                    <div aria-hidden className="pointer-events-none absolute -top-24 -right-24 size-56 rounded-full opacity-20 glow transition-opacity duration-500 group-hover:opacity-40" style={{ background: c }} />
                     <div aria-hidden className="absolute inset-x-8 top-0 h-px" style={{ background: `linear-gradient(90deg, transparent, ${c}99, transparent)` }} />
 
                     <div className="relative flex items-center justify-between">

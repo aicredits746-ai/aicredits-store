@@ -131,7 +131,7 @@ export function Products({
 
   return (
     <section id="products" className="relative scroll-mt-24 py-20 sm:py-28">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-1/3 mx-auto h-80 max-w-3xl rounded-full bg-teal/10 blur-[120px]" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-1/3 mx-auto h-80 max-w-3xl rounded-full bg-teal/10 glow" />
       <div className="relative mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading
           eyebrow={eyebrow}
