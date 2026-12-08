@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, Loader2, Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 
 const links: { href: string; label: string; wide?: boolean }[] = [
   { href: "/credits/aws", label: "AWS Credits" },
@@ -15,9 +16,35 @@ const links: { href: string; label: string; wide?: boolean }[] = [
   { href: "/guides", label: "Guides", wide: true },
 ];
 
+/** Spinner shown inside a menu link while its page is loading (instant tap feedback). */
+function Pending() {
+  const { pending } = useLinkStatus();
+  return pending ? <Loader2 aria-hidden className="size-4 animate-spin text-teal" /> : null;
+}
+
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const router = useRouter();
+  const pathname = usePathname();
+
+  // Close the menu once the new page is actually on screen (not before), so the tap never "does nothing".
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
+
+  // Warm every menu page in the background once the current page is idle. The mobile menu's
+  // links don't exist until it opens, so without this the page is only fetched on tap.
+  useEffect(() => {
+    const warm = () => {
+      for (const l of links) router.prefetch(l.href, { kind: "full" });
+    };
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+    if (w.requestIdleCallback) w.requestIdleCallback(warm, { timeout: 3000 });
+    else setTimeout(warm, 1500);
+  }, [router]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -77,16 +104,23 @@ export function Navbar() {
       {open && (
         <div className="menu-in mx-auto mt-2 max-w-6xl rounded-2xl border border-white/10 bg-ink-2 p-3 shadow-[0_20px_60px_-15px_rgba(0,0,0,.8)] lg:hidden">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="block rounded-xl px-4 py-3.5 text-base text-white/80 hover:bg-white/5 active:bg-white/10">
+            <Link
+              key={l.href}
+              href={l.href}
+              onClick={() => l.href === pathname && setOpen(false)}
+              className="flex items-center justify-between rounded-xl px-4 py-3.5 text-base text-white/80 hover:bg-white/5 active:bg-white/10"
+            >
               {l.label}
+              <Pending />
             </Link>
           ))}
           <Link
             href="/products"
-            onClick={() => setOpen(false)}
+            onClick={() => pathname === "/products" && setOpen(false)}
             className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-lime px-4 py-3.5 font-semibold text-ink"
           >
             Get credits <ArrowRight className="size-4" />
+            <Pending />
           </Link>
         </div>
       )}

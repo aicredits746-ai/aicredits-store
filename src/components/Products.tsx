@@ -25,7 +25,6 @@ export function ProductCard({ p, prov }: { p: Product; prov?: Provider }) {
   return (
     <m.article
       ref={ref}
-      layout
       initial={{ opacity: 0, scale: 0.94 }}
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.94 }}
@@ -167,13 +166,13 @@ export function Products({
           </div>
         )}
 
-        <m.div layout className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout" initial={false}>
             {list.map((p) => (
               <ProductCard key={p.id} p={p} prov={providers.find((x) => x.id === p.provider)} />
             ))}
           </AnimatePresence>
-        </m.div>
+        </div>
         {list.length === 0 && <p className="mt-10 text-center text-white/60">No credit packs here yet — check back soon.</p>}
       </div>
     </section>
