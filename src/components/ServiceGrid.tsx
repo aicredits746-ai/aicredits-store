@@ -88,7 +88,7 @@ function Tile({ label, color, i, compact }: { label: string; color: string; i: n
   const delay = Math.min(i * 0.06, 0.5);
   return (
     <m.li
-      initial={reduce ? false : "hidden"}
+      initial={false}
       whileInView="shown"
       whileHover="hover"
       viewport={{ once: true, margin: "-40px" }}

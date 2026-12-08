@@ -27,9 +27,6 @@ function Node({ p, i, still }: { p: Provider; i: number; still: boolean }) {
     <m.div
       className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
       style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
-      initial={{ opacity: 0, scale: 0.6 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: true }}
       transition={{ delay: 0.2 + i * 0.1, type: "spring", stiffness: 160, damping: 16 }}
     >
       <m.div animate={still ? undefined : { y: [0, -8, 0] }} transition={{ duration: 4 + i * 0.4, repeat: Infinity, ease: "easeInOut" }}>
@@ -127,9 +124,6 @@ export function NetworkSection({ providers }: { providers: Provider[] }) {
           {/* copy */}
           <div className="relative z-20 flex flex-col items-center py-20 text-center md:absolute md:inset-x-0 md:top-1/2 md:-translate-y-1/2 md:py-0">
             <m.div
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
               className="inline-flex items-center gap-2 rounded-full border border-teal/25 bg-teal/[0.06] px-4 py-1.5 text-xs text-teal sm:text-sm"
             >
               <span className="relative flex size-2">
@@ -141,10 +135,6 @@ export function NetworkSection({ providers }: { providers: Provider[] }) {
 
             <m.h2
               id="network-title"
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
               className="font-display mt-6 text-4xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl"
             >
               One shop.
@@ -153,10 +143,6 @@ export function NetworkSection({ providers }: { providers: Provider[] }) {
             </m.h2>
 
             <m.p
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
               className="mt-5 max-w-xl text-white/60 sm:text-lg"
             >
               Ready-to-use credit accounts for {live} major cloud, AI and database platforms — from $1K to $100K, ordered in one chat and
@@ -178,10 +164,6 @@ export function NetworkSection({ providers }: { providers: Provider[] }) {
             </div>
 
             <m.div
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3 }}
               className="mt-9 flex flex-col gap-3 sm:flex-row"
             >
               <Link

@@ -1,19 +1,71 @@
 "use client";
 
-import * as m from "motion/react-m";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode, type RefObject } from "react";
+
+/**
+ * Content is ALWAYS visible in the server HTML. Only after the page is running,
+ * elements that are still below the screen get hidden and then faded in when they
+ * scroll into view. If JS is slow, blocked, or the browser is odd (iOS Safari),
+ * the worst case is "no animation" — never "blank section".
+ */
+// One shared, rAF-throttled scroll check for every pending element. (A plain
+// position check is more dependable on iOS Safari than IntersectionObserver.)
+const pending = new Set<HTMLElement>();
+let ticking = false;
+
+function check() {
+  ticking = false;
+  const limit = window.innerHeight - 40;
+  for (const el of pending) {
+    if (el.getBoundingClientRect().top < limit) {
+      el.classList.add("reveal-in");
+      pending.delete(el);
+    }
+  }
+  if (!pending.size) stop();
+}
+function schedule() {
+  if (!ticking) {
+    ticking = true;
+    requestAnimationFrame(check);
+  }
+}
+function start() {
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule, { passive: true });
+}
+function stop() {
+  window.removeEventListener("scroll", schedule);
+  window.removeEventListener("resize", schedule);
+}
+
+export function useReveal<T extends HTMLElement>(ref: RefObject<T | null>, delay = 0) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Already on (or above) the screen: leave it alone.
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+
+    el.style.transitionDelay = `${delay}s`;
+    el.classList.add("reveal-pending");
+    if (!pending.size) start();
+    pending.add(el);
+    return () => {
+      pending.delete(el);
+      if (!pending.size) stop();
+      el.classList.remove("reveal-pending", "reveal-in");
+    };
+  }, [ref, delay]);
+}
 
 export function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useReveal(ref, delay);
   return (
-    <m.div
-      className={className}
-      initial={{ opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <div ref={ref} className={className}>
       {children}
-    </m.div>
+    </div>
   );
 }
 

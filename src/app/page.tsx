@@ -32,34 +32,15 @@ export default async function Home() {
       <main className="flex-1">
         <Hero catalog={catalog} />
         <Marquee />
-        {/* Below-the-fold sections skip layout/paint until scrolled near (faster first paint; content stays in the HTML). */}
-        <div className="cv-auto">
-          <Providers catalog={catalog} />
-        </div>
-        <div className="cv-auto">
-          <Products catalog={catalog} />
-        </div>
-        <div className="cv-auto">
-          <HowItWorks />
-        </div>
-        <div className="cv-auto">
-          <Features />
-        </div>
-        <div className="cv-auto">
-          <Testimonials />
-        </div>
-        <div className="cv-auto">
-          <QuoteSection platforms={catalog.providers.filter((p) => !p.comingSoon)} />
-        </div>
-        <div className="cv-auto">
-          <NetworkSection providers={catalog.providers} />
-        </div>
-        <div className="cv-auto">
-          <Faq />
-        </div>
-        <div className="cv-auto">
-          <CtaBand />
-        </div>
+        <Providers catalog={catalog} />
+        <Products catalog={catalog} />
+        <HowItWorks />
+        <Features />
+        <Testimonials />
+        <QuoteSection platforms={catalog.providers.filter((p) => !p.comingSoon)} />
+        <NetworkSection providers={catalog.providers} />
+        <Faq />
+        <CtaBand />
       </main>
       <Footer />
       <ContactFab />

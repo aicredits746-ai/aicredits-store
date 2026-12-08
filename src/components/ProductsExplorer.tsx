@@ -90,7 +90,7 @@ export function ProductsExplorer({ catalog }: { catalog: Catalog }) {
 
       <h2 className="sr-only">Credit packs</h2>
       <m.div layout className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <AnimatePresence mode="popLayout">
+        <AnimatePresence mode="popLayout" initial={false}>
           {list.map((p) => (
             <ProductCard key={p.id} p={p} prov={providers.find((x) => x.id === p.provider)} />
           ))}
