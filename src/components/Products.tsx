@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
 import { MessageCircle, Send, ShoppingCart, Sparkles } from "lucide-react";
@@ -9,7 +9,7 @@ import { tgLink } from "@/lib/site";
 import { track } from "@/lib/analytics";
 import { isCreditPack, productName, productPath, type Catalog, type Product, type Provider } from "@/lib/data";
 import { ProviderIcon } from "./ProviderIcon";
-import { SectionHeading } from "./Reveal";
+import { SectionHeading, useReveal } from "./Reveal";
 import { WaitlistForm } from "./WaitlistForm";
 
 export const FILTER_EVENT = "catalog:filter";
@@ -19,9 +19,12 @@ export function ProductCard({ p, prov }: { p: Product; prov?: Provider }) {
   const name = productName(p, prov?.short ?? p.provider.toUpperCase());
   const dmHref = tgLink(`Hi! I'm interested in the ${name}. What's today's price?`);
   const platform = prov?.short ?? p.provider.toUpperCase();
+  const ref = useRef<HTMLElement>(null);
+  useReveal(ref, 0, "pop-sm");
 
   return (
     <m.article
+      ref={ref}
       layout
       initial={{ opacity: 0, scale: 0.94 }}
       animate={{ opacity: 1, scale: 1 }}

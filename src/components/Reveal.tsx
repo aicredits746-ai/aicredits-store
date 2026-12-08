@@ -20,6 +20,12 @@ function check() {
     if (el.getBoundingClientRect().top < limit) {
       el.classList.add("reveal-in");
       pending.delete(el);
+      // Once played, drop the helper classes so the element is back to normal.
+      const ms = parseFloat(el.style.transitionDelay || "0") * 1000 + 900;
+      setTimeout(() => {
+        el.classList.remove("reveal-pending", "reveal-in", "reveal-up", "reveal-pop", "reveal-pop-sm");
+        el.style.transitionDelay = "";
+      }, ms);
     }
   }
   if (!pending.size) stop();
@@ -39,7 +45,9 @@ function stop() {
   window.removeEventListener("resize", schedule);
 }
 
-export function useReveal<T extends HTMLElement>(ref: RefObject<T | null>, delay = 0) {
+export type RevealKind = "up" | "pop" | "pop-sm";
+
+export function useReveal<T extends HTMLElement>(ref: RefObject<T | null>, delay = 0, kind: RevealKind = "up") {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -48,15 +56,15 @@ export function useReveal<T extends HTMLElement>(ref: RefObject<T | null>, delay
     if (el.getBoundingClientRect().top < window.innerHeight) return;
 
     el.style.transitionDelay = `${delay}s`;
-    el.classList.add("reveal-pending");
+    el.classList.add("reveal-pending", `reveal-${kind}`);
     if (!pending.size) start();
     pending.add(el);
     return () => {
       pending.delete(el);
       if (!pending.size) stop();
-      el.classList.remove("reveal-pending", "reveal-in");
+      el.classList.remove("reveal-pending", "reveal-in", `reveal-${kind}`);
     };
-  }, [ref, delay]);
+  }, [ref, delay, kind]);
 }
 
 export function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {

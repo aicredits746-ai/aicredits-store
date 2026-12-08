@@ -2,6 +2,8 @@
 
 import { useReducedMotion, type TargetAndTransition } from "motion/react";
 import * as m from "motion/react-m";
+import { useRef } from "react";
+import { useReveal } from "./Reveal";
 import {
   Activity,
   AudioLines,
@@ -86,15 +88,17 @@ function Tile({ label, color, i, compact }: { label: string; color: string; i: n
   const reduce = useReducedMotion();
   const { Icon, motion: kind } = serviceIcon(label);
   const delay = Math.min(i * 0.06, 0.5);
+  const ref = useRef<HTMLLIElement>(null);
+  useReveal(ref, delay);
   return (
     <m.li
+      ref={ref}
       initial={false}
       whileInView="shown"
       whileHover="hover"
       viewport={{ once: true, margin: "-40px" }}
       variants={{
-        hidden: { opacity: 0, y: 14, scale: 0.97 },
-        shown: { opacity: 1, y: 0, scale: 1, transition: { delay, duration: 0.45, ease: [0.22, 1, 0.36, 1] } },
+        shown: {},
       }}
       className={
         compact

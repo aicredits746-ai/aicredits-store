@@ -7,6 +7,7 @@ import * as m from "motion/react-m";
 import { ArrowRight } from "lucide-react";
 import type { Provider } from "@/lib/data";
 import { ProviderIcon } from "./ProviderIcon";
+import { Reveal, useReveal } from "./Reveal";
 import { Logo } from "./Logo";
 
 /** Where each platform node sits on desktop (% of the section) + the service shown under it. */
@@ -22,13 +23,11 @@ const HUB = { x: 50, y: 50 };
 
 function Node({ p, i, still }: { p: Provider; i: number; still: boolean }) {
   const pos = layout[p.id];
+  const ref = useRef<HTMLDivElement>(null);
+  useReveal(ref, 0.2 + i * 0.1, "pop");
   if (!pos) return null;
   return (
-    <m.div
-      className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
-      style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
-      transition={{ delay: 0.2 + i * 0.1, type: "spring", stiffness: 160, damping: 16 }}
-    >
+    <div ref={ref} className="absolute z-10 -translate-x-1/2 -translate-y-1/2" style={{ left: `${pos.x}%`, top: `${pos.y}%` }}>
       <m.div animate={still ? undefined : { y: [0, -8, 0] }} transition={{ duration: 4 + i * 0.4, repeat: Infinity, ease: "easeInOut" }}>
         <Link href={`/credits/${p.id}`} className="group flex flex-col items-center gap-2.5">
           <span className="relative grid size-16 place-items-center">
@@ -53,7 +52,7 @@ function Node({ p, i, still }: { p: Provider; i: number; still: boolean }) {
           </span>
         </Link>
       </m.div>
-    </m.div>
+    </div>
   );
 }
 
@@ -137,31 +136,33 @@ export function NetworkSection({ providers }: { providers: Provider[] }) {
 
           {/* copy */}
           <div className="relative z-20 flex flex-col items-center py-20 text-center md:absolute md:inset-x-0 md:top-1/2 md:-translate-y-1/2 md:py-0">
-            <m.div
-              className="inline-flex items-center gap-2 rounded-full border border-teal/25 bg-teal/[0.06] px-4 py-1.5 text-xs text-teal sm:text-sm"
+            <Reveal className="inline-flex items-center gap-2 rounded-full border border-teal/25 bg-teal/[0.06] px-4 py-1.5 text-xs text-teal sm:text-sm"
             >
               <span className="relative flex size-2">
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-teal opacity-70" />
                 <span className="relative inline-flex size-2 rounded-full bg-teal" />
               </span>
               Global credit network
-            </m.div>
+            </Reveal>
 
-            <m.h2
-              id="network-title"
-              className="font-display mt-6 text-4xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl"
+            <Reveal delay={0.1}>
+              <h2
+                id="network-title"
+                className="font-display mt-6 text-4xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl"
             >
               One shop.
               <br />
               <span className="text-gradient">Every cloud &amp; AI.</span>
-            </m.h2>
+              </h2>
+            </Reveal>
 
-            <m.p
-              className="mt-5 max-w-xl text-white/60 sm:text-lg"
+            <Reveal delay={0.2}>
+              <p className="mt-5 max-w-xl text-white/60 sm:text-lg"
             >
               Ready-to-use credit accounts for {live} major cloud, AI and database platforms — from $1K to $100K, ordered in one chat and
               delivered in minutes.
-            </m.p>
+              </p>
+            </Reveal>
 
             {/* platform chips (mobile) */}
             <div className="mt-8 flex flex-wrap justify-center gap-2 md:hidden">
@@ -177,8 +178,7 @@ export function NetworkSection({ providers }: { providers: Provider[] }) {
               ))}
             </div>
 
-            <m.div
-              className="mt-9 flex flex-col gap-3 sm:flex-row"
+            <Reveal delay={0.3} className="mt-9 flex flex-col gap-3 sm:flex-row"
             >
               <Link
                 href="/products"
@@ -192,7 +192,7 @@ export function NetworkSection({ providers }: { providers: Provider[] }) {
               >
                 Explore platforms
               </Link>
-            </m.div>
+            </Reveal>
 
             <div aria-hidden className="mt-10 hidden opacity-60 md:block">
               <Logo />

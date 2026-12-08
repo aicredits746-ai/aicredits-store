@@ -14,7 +14,7 @@ export function ContactFab() {
       onClick={() => track("generate_lead", { method: "telegram", location: "floating_button" })}
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
-      className="fixed right-4 bottom-4 z-40 flex items-center gap-2 rounded-full bg-gradient-to-r from-teal to-sky py-3 pr-5 pl-3 font-semibold text-ink shadow-[0_10px_40px_-8px_rgba(46,230,184,.7)] sm:right-6 sm:bottom-6"
+      className="fab-in fixed right-4 bottom-4 z-40 flex items-center gap-2 rounded-full bg-gradient-to-r from-teal to-sky py-3 pr-5 pl-3 font-semibold text-ink shadow-[0_10px_40px_-8px_rgba(46,230,184,.7)] sm:right-6 sm:bottom-6"
       aria-label="Contact us on Telegram"
     >
       <span className="relative grid size-8 place-items-center rounded-full bg-ink/90">
