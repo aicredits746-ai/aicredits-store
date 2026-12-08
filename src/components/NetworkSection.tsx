@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useReducedMotion } from "motion/react";
+import { useRef } from "react";
+import { useInView, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import { ArrowRight } from "lucide-react";
 import type { Provider } from "@/lib/data";
@@ -19,9 +20,8 @@ const layout: Record<string, { x: number; y: number; service: string }> = {
 };
 const HUB = { x: 50, y: 50 };
 
-function Node({ p, i }: { p: Provider; i: number }) {
+function Node({ p, i, still }: { p: Provider; i: number; still: boolean }) {
   const pos = layout[p.id];
-  const reduce = useReducedMotion();
   if (!pos) return null;
   return (
     <m.div
@@ -32,7 +32,7 @@ function Node({ p, i }: { p: Provider; i: number }) {
       viewport={{ once: true }}
       transition={{ delay: 0.2 + i * 0.1, type: "spring", stiffness: 160, damping: 16 }}
     >
-      <m.div animate={reduce ? undefined : { y: [0, -8, 0] }} transition={{ duration: 4 + i * 0.4, repeat: Infinity, ease: "easeInOut" }}>
+      <m.div animate={still ? undefined : { y: [0, -8, 0] }} transition={{ duration: 4 + i * 0.4, repeat: Infinity, ease: "easeInOut" }}>
         <Link href={`/credits/${p.id}`} className="group flex flex-col items-center gap-2.5">
           <span className="relative grid size-16 place-items-center">
             {/* pulsing halo */}
@@ -40,11 +40,11 @@ function Node({ p, i }: { p: Provider; i: number }) {
               aria-hidden
               className="absolute inset-0 rounded-full"
               style={{ border: `1px solid ${p.color}55` }}
-              animate={reduce ? undefined : { scale: [1, 1.5], opacity: [0.7, 0] }}
+              animate={still ? undefined : { scale: [1, 1.5], opacity: [0.7, 0] }}
               transition={{ duration: 2.4, repeat: Infinity, delay: i * 0.35, ease: "easeOut" }}
             />
             <span
-              className={`relative grid size-14 place-items-center rounded-full border backdrop-blur transition duration-300 group-hover:scale-110 ${p.comingSoon ? "border-dashed" : ""}`}
+              className={`relative grid size-14 place-items-center rounded-full border bg-ink-2/80 transition duration-300 group-hover:scale-110 ${p.comingSoon ? "border-dashed" : ""}`}
               style={{ background: `${p.color}14`, borderColor: `${p.color}55`, boxShadow: `0 0 32px -6px ${p.color}66` }}
             >
               <ProviderIcon id={p.id} color={p.color} className="size-7" />
@@ -61,12 +61,15 @@ function Node({ p, i }: { p: Provider; i: number }) {
 }
 
 export function NetworkSection({ providers }: { providers: Provider[] }) {
-  const reduce = useReducedMotion();
+  const ref = useRef<HTMLElement>(null);
+  const onScreen = useInView(ref, { margin: "100px" });
+  // Looping animations only run while visible (and never with reduced motion) — saves GPU/battery on phones.
+  const reduce = useReducedMotion() || !onScreen;
   const nodes = providers.filter((p) => layout[p.id]);
   const live = providers.filter((p) => !p.comingSoon).length;
 
   return (
-    <section aria-labelledby="network-title" className="relative overflow-hidden border-y border-white/[0.06] bg-ink-2/40">
+    <section ref={ref} aria-labelledby="network-title" className="relative overflow-hidden border-y border-white/[0.06] bg-ink-2/40">
       {/* grid + glow */}
       <div aria-hidden className="bg-grid pointer-events-none absolute inset-0 opacity-70" />
       <div aria-hidden className="pointer-events-none absolute top-1/2 left-1/2 h-[520px] w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal/[0.08] blur-[120px]" />
@@ -117,7 +120,7 @@ export function NetworkSection({ providers }: { providers: Provider[] }) {
           {/* platform nodes (desktop) */}
           <div className="hidden md:block">
             {nodes.map((p, i) => (
-              <Node key={p.id} p={p} i={i} />
+              <Node key={p.id} p={p} i={i} still={reduce} />
             ))}
           </div>
 

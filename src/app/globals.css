@@ -63,10 +63,11 @@ body {
 }
 
 /* glass card */
+/* Glass look without backdrop-filter: live background blur is very costly on phones (esp. iOS Safari),
+   and the page backgrounds are dark enough that a slightly richer tint looks the same. */
 .glass {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025)), rgba(10, 12, 16, 0.55);
   border: 1px solid var(--line);
-  backdrop-filter: blur(14px);
 }
 
 /* animated gradient border */
@@ -165,6 +166,7 @@ body {
   }
 }
 .aurora-a {
+  transform: translateX(-50%);
   animation: aurora-a 12s ease-in-out infinite;
 }
 .aurora-b {
@@ -292,14 +294,19 @@ body {
   }
 }
 .menu-in {
-  animation: menu-in 0.18s ease-out both;
+  animation: menu-in 0.14s ease-out both;
 }
-@keyframes menu-item-in {
-  from {
-    opacity: 0;
-    transform: translateX(-8px);
+
+/* Phones: keep the big glow blobs still and pause off-screen decorative loops (saves GPU + battery). */
+@media (max-width: 767px) {
+  .aurora-a,
+  .aurora-b,
+  .aurora-c,
+  .ring-glow::before {
+    animation: none;
   }
 }
-.menu-item-in {
-  animation: menu-item-in 0.22s ease-out both;
+.anim-paused,
+.anim-paused * {
+  animation-play-state: paused !important;
 }

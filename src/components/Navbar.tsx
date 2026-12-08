@@ -34,7 +34,7 @@ export function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
       <nav
         className={`mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-4 py-3 transition-all duration-300 sm:px-5 ${
-          scrolled ? "glass shadow-[0_10px_40px_-10px_rgba(0,0,0,.6)]" : "border border-transparent"
+          scrolled || open ? "border border-white/10 bg-ink-2/95 shadow-[0_10px_40px_-10px_rgba(0,0,0,.6)] lg:bg-ink-2/70 lg:backdrop-blur-md" : "border border-transparent"
         }`}
       >
         <Link href="/">
@@ -75,13 +75,11 @@ export function Navbar() {
 
       {/* Mobile menu: CSS-only animation so it opens instantly, even before JS animation code loads */}
       {open && (
-        <div className="menu-in glass mx-auto mt-2 max-w-6xl rounded-2xl p-3 lg:hidden">
-          {links.map((l, i) => (
-            <div key={l.href} className="menu-item-in" style={{ animationDelay: `${i * 35}ms` }}>
-              <Link href={l.href} onClick={() => setOpen(false)} className="block rounded-xl px-4 py-3.5 text-base text-white/80 hover:bg-white/5">
-                {l.label}
-              </Link>
-            </div>
+        <div className="menu-in mx-auto mt-2 max-w-6xl rounded-2xl border border-white/10 bg-ink-2 p-3 shadow-[0_20px_60px_-15px_rgba(0,0,0,.8)] lg:hidden">
+          {links.map((l) => (
+            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="block rounded-xl px-4 py-3.5 text-base text-white/80 hover:bg-white/5 active:bg-white/10">
+              {l.label}
+            </Link>
           ))}
           <Link
             href="/products"

@@ -33,9 +33,9 @@ export function Hero({ catalog }: { catalog: Catalog }) {
       {/* Aurora background */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="bg-grid absolute inset-0" />
-        <div className="aurora-a absolute -top-40 left-1/2 h-[520px] w-[900px] rounded-full bg-teal/20 blur-[120px] will-change-transform" />
-        <div className="aurora-b absolute top-40 -right-40 h-[420px] w-[420px] rounded-full bg-lime/15 blur-[110px] will-change-transform" />
-        <div className="aurora-c absolute bottom-0 -left-40 h-[380px] w-[380px] rounded-full bg-sky/15 blur-[110px] will-change-transform" />
+        <div className="aurora-a absolute -top-40 left-1/2 h-[520px] w-[900px] rounded-full bg-teal/20 blur-[120px]" />
+        <div className="aurora-b absolute top-40 -right-40 h-[420px] w-[420px] rounded-full bg-lime/15 blur-[110px]" />
+        <div className="aurora-c absolute bottom-0 -left-40 h-[380px] w-[380px] rounded-full bg-sky/15 blur-[110px]" />
       </div>
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:gap-8">

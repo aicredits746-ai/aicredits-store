@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence } from "motion/react";
+import { AnimatePresence, useInView } from "motion/react";
 import * as m from "motion/react-m";
 import { CheckCircle2, Zap } from "lucide-react";
 import { ProviderIcon } from "./ProviderIcon";
@@ -113,15 +113,18 @@ function Ring({ size, duration, reverse, items, dim, active }: { size: string; d
 
 export function OrbitVisual() {
   const [i, setI] = useState(0);
+  const ref = useRef<HTMLDivElement>(null);
+  const onScreen = useInView(ref, { margin: "100px" });
   useEffect(() => {
+    if (!onScreen) return; // no feed updates while scrolled away
     const t = setInterval(() => setI((v) => (v + 1) % feed.length), FEED_MS);
     return () => clearInterval(t);
-  }, []);
+  }, [onScreen]);
   const item = feed[i];
   const c = colors[item.id];
 
   return (
-    <div className="relative mx-auto w-full max-w-[340px] sm:max-w-[480px]">
+    <div ref={ref} className={`relative mx-auto w-full max-w-[340px] sm:max-w-[480px] ${onScreen ? "" : "anim-paused"}`}>
       <div className="relative aspect-square">
         {/* glow — tints toward the platform of the latest order */}
         <div className="absolute inset-[18%] rounded-full bg-gradient-to-br from-lime/25 via-teal/20 to-sky/20 blur-3xl" />
