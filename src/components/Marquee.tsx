@@ -1,4 +1,7 @@
+const highlight = new Set(["We buy credits too", "Sell your unused credits"]);
+
 const items = [
+  "We buy credits too",
   "Instant delivery",
   "Replacement guarantee",
   "Up to 60% off",
@@ -7,6 +10,7 @@ const items = [
   "24/7 Telegram support",
   "DM to buy",
   "Bulk pricing",
+  "Sell your unused credits",
 ];
 
 export function Marquee() {
@@ -18,7 +22,7 @@ export function Marquee() {
       <div className="overflow-hidden">
         <div className="animate-marquee flex w-max gap-10">
           {row.map((t, i) => (
-            <span key={i} className="flex items-center gap-10 font-display text-sm whitespace-nowrap text-white/55 sm:text-base">
+            <span key={i} className={`flex items-center gap-10 font-display text-sm whitespace-nowrap sm:text-base ${highlight.has(t) ? "font-semibold text-amber" : "text-white/55"}`}>
               {t}
               <span className="size-1.5 rounded-full bg-lime/70" />
             </span>
