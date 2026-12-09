@@ -39,7 +39,6 @@ export function Footer() {
       title: "Credits",
       links: [
         { label: "AWS credits", href: "/credits/aws" },
-        { label: "Indian AWS accounts", href: "/credits/aws#indian-aws-accounts" },
         { label: "Azure credits", href: "/credits/azure" },
         { label: "Google Cloud credits", href: "/credits/gcp" },
         { label: "OpenAI credits", href: "/credits/openai" },

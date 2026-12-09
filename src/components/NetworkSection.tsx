@@ -12,11 +12,11 @@ import { Logo } from "./Logo";
 
 /** Where each platform node sits on desktop (% of the section) + the service shown under it. */
 const layout: Record<string, { x: number; y: number; service: string }> = {
-  aws: { x: 12, y: 20, service: "EC2 · Bedrock" },
+  aws: { x: 12, y: 20, service: "Bedrock · AgentCore" },
   mongodb: { x: 6, y: 54, service: "Atlas · Vector" },
-  azure: { x: 18, y: 84, service: "VMs · OpenAI" },
-  gcp: { x: 87, y: 18, service: "GKE · Vertex" },
-  openai: { x: 93, y: 52, service: "GPT · Realtime" },
+  azure: { x: 18, y: 84, service: "OpenAI · Foundry" },
+  gcp: { x: 87, y: 18, service: "Gemini · Vertex" },
+  openai: { x: 93, y: 52, service: "GPT · Codex" },
   claude: { x: 82, y: 84, service: "Coming soon" },
 };
 const HUB = { x: 50, y: 50 };

@@ -9,15 +9,6 @@ export type PlatformSeo = {
   keywords: string[];
   uses: string[];
   faqs: { q: string; a: string }[];
-  /** Optional extra section on the platform page (e.g. Indian AWS accounts). */
-  spotlight?: {
-    id: string;
-    eyebrow: string;
-    title: string;
-    intro: string;
-    options: { name: string; tag: string; points: string[]; slug: string }[];
-    tip: string;
-  };
 };
 
 const common = (name: string) => [
@@ -35,47 +26,28 @@ export const platformSeo: Record<string, PlatformSeo> = {
   aws: {
     title: "Buy AWS Credits — $1K to $25K Credit Accounts",
     description:
-      "Buy AWS credit accounts with $1,000, $5,000, $10,000 or $25,000 in credits at up to 60% off. Indian AWS accounts too. DM to buy.",
+      "Buy AWS credit accounts with $1,000, $5,000, $10,000 or $25,000 in credits at up to 60% off. Use on Bedrock, Claude & Nova. DM to buy.",
     h1: "Buy AWS Credits",
     intro:
       "Ready-to-use Amazon Web Services accounts preloaded with $1K, $5K, $10K or $25K in credits. Launch EC2 instances, store data in S3, run Bedrock and SageMaker models and deploy Lambda functions — for a fraction of list price.",
-    keywords: ["buy aws credits", "aws credit account", "aws credits for sale", "cheap aws credits", "aws $25k credits", "aws activate credits", "aws bedrock credits", "indian aws account", "aws india account", "aws seller of record india", "aispl aws account"],
+    keywords: ["buy aws credits", "aws credit account", "aws credits for sale", "cheap aws credits", "aws $25k credits", "aws activate credits", "aws bedrock credits", "bedrock rpm tpm", "bedrock claude credits", "aws agentcore credits", "aws trainium credits", "amazon nova credits", "kiro credits"],
     uses: [
-      "EC2 & Lightsail compute",
-      "EC2 GPU instances",
-      "Bedrock (Claude, Llama, Mistral)",
-      "SageMaker AI & ML",
+      "Bedrock — Claude, Llama, Nova & Mistral",
+      "Bedrock high RPM / TPM throughput",
+      "Bedrock AgentCore AI agents",
+      "Bedrock Knowledge Bases (RAG)",
+      "Kiro & Amazon Q Developer coding",
+      "Amazon Nova models",
+      "SageMaker AI & HyperPod training",
+      "Trainium & Inferentia AI chips",
+      "EC2 GPU instances (H100, H200)",
+      "S3 Vectors & OpenSearch vector search",
       "Lambda & serverless",
-      "S3 storage & CloudFront CDN",
-      "RDS, Aurora & DynamoDB databases",
       "EKS / ECS containers",
+      "RDS, Aurora & DynamoDB databases",
       "Redshift & Athena analytics",
-      "OpenSearch & vector search",
-      "SES email sending",
-      "VPC, Route 53 & global networking",
+      "S3 storage & CloudFront CDN",
     ],
-    spotlight: {
-      id: "indian-aws-accounts",
-      eyebrow: "Made for India",
-      title: "Indian AWS accounts — New & Legacy SOR",
-      intro:
-        "Building for Indian customers or need INR invoices? Get a verified, ready-to-use AWS account billed by the right Seller of Record (SOR) — the AWS entity that invoices you.",
-      options: [
-        {
-          name: "New SOR",
-          tag: "Billed by AWS India",
-          slug: "indian-new-sor",
-          points: ["INR billing with GST invoices", "Fresh, verified account — ready to use", "Ideal for Indian startups & businesses", "Delivered on Telegram after payment"],
-        },
-        {
-          name: "Legacy SOR",
-          tag: "Older account history",
-          slug: "indian-legacy-sor",
-          points: ["Established, older Indian account", "Useful where account age matters", "Verified before delivery", "Limited availability — ask on Telegram"],
-        },
-      ],
-      tip: "Not sure which you need? In an existing account, check Billing → Account settings for the Seller of Record, or just message us.",
-    },
     faqs: [
       {
         q: "Which AWS credit amounts are available?",
@@ -86,16 +58,12 @@ export const platformSeo: Record<string, PlatformSeo> = {
         a: "AWS promotional credits apply to most services including EC2, S3, Lambda, RDS, Bedrock and SageMaker. A few services such as Marketplace purchases and Reserved Instances are typically excluded.",
       },
       {
-        q: "What is the AWS Seller of Record (SOR)?",
-        a: "The Seller of Record is the AWS entity that bills your account. Indian accounts are billed by AWS’s Indian entity in INR with GST, while global accounts are billed by Amazon Web Services, Inc. in USD.",
+        q: "Can I use AWS credits for Bedrock — and what about RPM / TPM limits?",
+        a: "Yes. AWS credits pay for Amazon Bedrock token usage, including Claude, Llama, Mistral and Amazon Nova models. Bedrock throughput is limited per account, region and model in requests per minute (RPM) and tokens per minute (TPM). If you need high RPM / TPM for production, tell us your target on Telegram and we’ll recommend the right account.",
       },
       {
-        q: "New SOR or Legacy SOR — which Indian AWS account should I choose?",
-        a: "Choose New SOR for a fresh Indian account with INR billing and GST invoices. Choose Legacy SOR if you want an older account with established history. Not sure? Message us on Telegram and we’ll help you pick.",
-      },
-      {
-        q: "Can I add an Indian AWS account to my existing AWS Organization?",
-        a: "Usually only if the seller of record matches — AWS generally doesn’t let accounts billed by different AWS entities sit in one Organization. Tell us your setup and we’ll recommend the right account.",
+        q: "Can I use AWS credits on the newest AI tools like AgentCore, Kiro and Trainium?",
+        a: "Yes. Credits apply to your AWS bill, so they cover Bedrock AgentCore agents, Knowledge Bases, SageMaker HyperPod, Trainium and Inferentia instances, S3 Vectors and GPU instances, plus the usual EC2, S3, Lambda and databases. Marketplace purchases and Reserved Instances are typically excluded.",
       },
       ...common("AWS"),
     ],
@@ -109,18 +77,18 @@ export const platformSeo: Record<string, PlatformSeo> = {
       "High-value Microsoft Azure accounts loaded with $25K or $100K in credits — with $350K accounts coming soon. Run virtual machines, Azure OpenAI Service, AKS and Azure Functions at enterprise scale without the enterprise bill.",
     keywords: ["buy azure credits", "azure credit account", "azure credits for sale", "azure $100k credits", "azure openai credits", "microsoft azure credits", "azure sponsorship credits"],
     uses: [
+      "Azure OpenAI — GPT & reasoning models",
+      "Azure OpenAI high RPM / TPM quota",
+      "Microsoft Foundry (AI Foundry)",
+      "Foundry Agent Service AI agents",
+      "GitHub Copilot & Azure DevOps",
+      "GPU VMs (ND H100 / H200)",
+      "Azure AI Search vector & RAG",
       "Virtual Machines",
-      "GPU VMs (NC / ND series)",
-      "Azure OpenAI Service",
-      "Azure AI Foundry & ML",
       "AKS (Kubernetes)",
-      "Azure Functions",
-      "App Service web apps",
+      "Azure Functions & Container Apps",
       "Cosmos DB & Azure SQL",
-      "Blob Storage & CDN",
-      "Synapse & Fabric analytics",
-      "Azure AI Search",
-      "Azure DevOps pipelines",
+      "Microsoft Fabric analytics",
     ],
     faqs: [
       {
@@ -130,6 +98,10 @@ export const platformSeo: Record<string, PlatformSeo> = {
       {
         q: "Can I use Azure credits for Azure OpenAI?",
         a: "Yes. Azure credits apply to Azure OpenAI Service as well as VMs, AKS, Functions, databases and storage, subject to the usual Azure offer terms.",
+      },
+      {
+        q: "Do Azure credits cover Microsoft Foundry and Azure OpenAI RPM / TPM quota?",
+        a: "Yes. Credits pay for Azure OpenAI and Microsoft Foundry model usage. Throughput is set as a tokens-per-minute (TPM) and requests-per-minute (RPM) quota per model and region. Tell us your target and we’ll help you pick the right account.",
       },
       ...common("Azure"),
     ],
@@ -143,18 +115,18 @@ export const platformSeo: Record<string, PlatformSeo> = {
       "Google Cloud Platform accounts preloaded with credits for Vertex AI and Gemini, BigQuery, GKE and Compute Engine. Ideal for AI/ML training, data engineering and Kubernetes workloads.",
     keywords: ["buy google cloud credits", "gcp credits", "gcp credit account", "google cloud credits for sale", "vertex ai credits", "bigquery credits"],
     uses: [
-      "Vertex AI & Gemini API",
+      "Gemini API on Vertex AI",
+      "Gemini high RPM / TPM quota",
+      "Vertex AI Agent Builder & Agent Engine",
+      "Imagen & Veo image and video",
+      "Gemini Code Assist coding",
+      "Cloud TPUs (Trillium) for ML",
       "Compute Engine & GPUs",
-      "Cloud TPUs for ML",
-      "BigQuery analytics",
-      "GKE (Kubernetes)",
-      "Cloud Run & Functions",
-      "Cloud SQL, Spanner & Firestore",
-      "Cloud Storage & CDN",
+      "Cloud Run with GPUs",
       "Vertex AI Vector Search",
-      "Pub/Sub & Dataflow streaming",
-      "Cloud Monitoring & Logging",
-      "Global load balancing",
+      "BigQuery & BigQuery ML analytics",
+      "GKE (Kubernetes)",
+      "AlloyDB AI, Cloud SQL & Spanner",
     ],
     faqs: [
       {
@@ -164,6 +136,10 @@ export const platformSeo: Record<string, PlatformSeo> = {
       {
         q: "Can I use GCP credits for Vertex AI and Gemini?",
         a: "Yes. Google Cloud credits can be used on Vertex AI, the Gemini API on Vertex, Compute Engine GPUs, BigQuery, GKE and most other Google Cloud services.",
+      },
+      {
+        q: "Can I use GCP credits for Gemini, Veo and Vertex AI Agent Builder?",
+        a: "Yes. Google Cloud credits cover Gemini on Vertex AI, Imagen and Veo, Vertex AI Agent Builder and Agent Engine, Cloud TPUs and GPUs. Gemini throughput is set by per-project RPM / TPM quotas — message us if you need high limits.",
       },
       ...common("Google Cloud"),
     ],
@@ -177,16 +153,17 @@ export const platformSeo: Record<string, PlatformSeo> = {
       "OpenAI platform accounts preloaded with API credits. Build with GPT models, embeddings, image generation, speech and the Realtime API — and pay less than topping up directly.",
     keywords: ["buy openai credits", "openai api credits", "openai credit account", "gpt api credits", "chatgpt api credits", "cheap openai credits"],
     uses: [
-      "GPT chat & reasoning models",
+      "GPT & reasoning models",
+      "Higher RPM / TPM usage tiers",
       "Responses API & function calling",
-      "Assistants & agents",
+      "Agents SDK & AI agents",
+      "Codex coding agent",
+      "Realtime voice API",
+      "Image generation (gpt-image)",
+      "Sora video generation",
       "Embeddings",
       "Vector stores & file search",
-      "Image generation",
-      "Vision & image understanding",
-      "Speech-to-text (Whisper)",
-      "Text-to-speech (TTS)",
-      "Realtime voice API",
+      "Speech-to-text & text-to-speech",
       "Fine-tuning",
       "Batch API for bulk jobs",
     ],
@@ -198,6 +175,10 @@ export const platformSeo: Record<string, PlatformSeo> = {
       {
         q: "Do OpenAI credits expire?",
         a: "Yes — OpenAI credits on these accounts are valid for the period shown on each pack (typically 6 months from delivery).",
+      },
+      {
+        q: "Do OpenAI credits work with Codex, the Agents SDK and Sora?",
+        a: "Yes. API credits are spent on any paid API usage — GPT and reasoning models, the Responses API, Agents SDK, Codex, Realtime voice, image and video generation. Your RPM / TPM rate limits depend on the account’s usage tier.",
       },
       ...common("OpenAI"),
     ],
@@ -211,14 +192,15 @@ export const platformSeo: Record<string, PlatformSeo> = {
       "MongoDB Atlas is the multi-cloud developer data platform behind thousands of apps. Our Atlas credit accounts cover your database bill — build, run and scale document databases on AWS, Google Cloud or Azure without paying full price.",
     keywords: ["buy mongodb credits", "mongodb atlas credits", "mongodb atlas credit account", "mongodb credits for startups", "atlas vector search credits", "cheap mongodb atlas"],
     uses: [
+      "Atlas Vector Search for AI / RAG",
+      "Voyage AI embeddings & reranking",
+      "MongoDB MCP Server for AI agents",
       "Dedicated clusters (M10 – M80+)",
       "Serverless & Flex instances",
       "Atlas Search (full-text)",
-      "Atlas Vector Search for AI / RAG",
+      "Atlas Stream Processing",
       "Multi-region & multi-cloud clusters",
       "Backups & point-in-time recovery",
-      "Data transfer & network peering",
-      "Atlas Stream Processing",
       "Atlas Triggers & Functions",
       "Online Archive for cold data",
     ],

@@ -15,7 +15,7 @@ export type PlatformProfile = {
 export const profiles: Record<string, PlatformProfile> = {
   aws: {
     bestFor: "Broadest service catalogue — startups, SaaS and general production",
-    ai: "Bedrock (Claude, Llama, Mistral…), SageMaker",
+    ai: "Bedrock (Claude, Llama, Nova, Mistral…), AgentCore agents, SageMaker, Trainium, Kiro",
     compute: "EC2, Lambda, ECS / EKS, Lightsail",
     data: "S3, RDS, Aurora, DynamoDB, Redshift",
     ecosystem: "Largest community, docs and third-party tooling",
@@ -25,7 +25,7 @@ export const profiles: Record<string, PlatformProfile> = {
   },
   azure: {
     bestFor: "Enterprise, Microsoft stack and Azure OpenAI",
-    ai: "Azure OpenAI Service (GPT models), Azure ML, AI Foundry",
+    ai: "Azure OpenAI (GPT & reasoning models), Microsoft Foundry, Foundry Agent Service",
     compute: "Virtual Machines, Functions, AKS, App Service",
     data: "Blob Storage, Azure SQL, Cosmos DB, Synapse",
     ecosystem: "Deep Microsoft 365, Entra ID and .NET integration",
@@ -35,7 +35,7 @@ export const profiles: Record<string, PlatformProfile> = {
   },
   gcp: {
     bestFor: "Data, analytics and machine learning",
-    ai: "Vertex AI, Gemini models, TPUs",
+    ai: "Gemini on Vertex AI, Agent Builder, Imagen & Veo, TPUs",
     compute: "Compute Engine, Cloud Run, GKE",
     data: "BigQuery, Cloud Storage, Spanner, Firestore",
     ecosystem: "Strong open-source roots (Kubernetes, TensorFlow)",
@@ -45,7 +45,7 @@ export const profiles: Record<string, PlatformProfile> = {
   },
   openai: {
     bestFor: "Building directly on GPT models",
-    ai: "GPT, reasoning models, embeddings, images, realtime voice",
+    ai: "GPT & reasoning models, Agents SDK, Codex, Realtime voice, images, Sora video",
     compute: "— (fully managed API)",
     data: "Files, vector stores for retrieval",
     ecosystem: "Most widely used LLM API, SDKs for every language",
@@ -55,7 +55,7 @@ export const profiles: Record<string, PlatformProfile> = {
   },
   mongodb: {
     bestFor: "Document databases for apps, SaaS and AI (RAG)",
-    ai: "Atlas Vector Search for embeddings & RAG",
+    ai: "Atlas Vector Search, Voyage AI embeddings, MCP Server for agents",
     compute: "— (fully managed database clusters)",
     data: "Dedicated & serverless clusters, Atlas Search, backups",
     ecosystem: "Runs on AWS, Google Cloud or Azure — drivers for every language",

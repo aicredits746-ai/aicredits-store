@@ -27,7 +27,7 @@ export type Product = {
 
 export type Catalog = { providers: Provider[]; products: Product[] };
 
-/** "$25,000" → "25k-credits", "$2,500" → "2500-credits", "New SOR" → "new-sor" */
+/** "$25,000" → "25k-credits", "$2,500" → "2500-credits" */
 export function creditSlug(label: string) {
   const n = Number(label.replace(/\D/g, "")) || 0;
   if (!n) return label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "account";
@@ -49,10 +49,10 @@ export function creditRange(products: Pick<Product, "credit">[]) {
   return lo === hi ? shortCredit(lo) : `${shortCredit(lo)} – ${shortCredit(hi)}`;
 }
 
-/** Credit packs have a "$" amount; other products (e.g. Indian AWS accounts) are whole accounts. */
+/** Credit packs have a "$" amount; other products (e.g. whole accounts added in admin) are whole accounts. */
 export const isCreditPack = (p: Pick<Product, "credit">) => creditValue(p) > 0;
 
-/** Display name: "$5,000 AWS Credit Account" or "Indian AWS Account — New SOR". */
+/** Display name: "$5,000 AWS Credit Account" or "<title> — <label>". */
 export const productName = (p: Pick<Product, "credit" | "title">, short: string) =>
   isCreditPack(p) ? `${p.credit} ${short} Credit Account` : `${p.title} — ${p.credit}`;
 
@@ -81,8 +81,6 @@ export const fallbackCatalog: Catalog = {
     P("aws-5k", "aws", "AWS Credit Account", "$5,000", "12 months", "Best seller"),
     P("aws-10k", "aws", "AWS Credit Account", "$10,000", "12 months"),
     P("aws-25k", "aws", "AWS Credit Account", "$25,000", "12 months", "Best value"),
-    A("aws-in-new", "aws", "Indian AWS Account", "New SOR", "indian-new-sor", "Verified Indian AWS account billed by AWS India — INR invoices with GST, ready to use.", "India"),
-    A("aws-in-legacy", "aws", "Indian AWS Account", "Legacy SOR", "indian-legacy-sor", "Verified older Indian AWS account with established history. Limited availability.", "Limited"),
     P("azure-25k", "azure", "Azure Credit Account", "$25,000", "12 months"),
     P("azure-100k", "azure", "Azure Credit Account", "$100,000", "12 months", "Enterprise"),
     P("azure-350k", "azure", "Azure Credit Account", "$350,000", "12 months", null, true),

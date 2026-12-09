@@ -229,7 +229,7 @@ export default async function ProductPage({ params }: PageProps<"/credits/[platf
                 {[
                   "Sign in with the details we send you.",
                   "Change the password and enable multi-factor authentication.",
-                  pack ? `Open billing and confirm the ${p.credit} credit balance.` : "Open billing and confirm the account details and Seller of Record.",
+                  pack ? `Open billing and confirm the ${p.credit} credit balance.` : "Open billing and confirm the account details.",
                   "Set a budget alert so you always know your remaining credits.",
                   "Start building — deploy your first service.",
                 ].map((s, i) => (

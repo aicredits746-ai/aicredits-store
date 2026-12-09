@@ -6,6 +6,9 @@ import { isSupabaseConfigured } from "./supabase/env";
 
 export const CATALOG_TAG = "catalog";
 
+/** Products no longer offered — hidden even if a row is still active in the database. */
+const RETIRED_SLUGS = new Set(["indian-new-sor", "indian-legacy-sor"]);
+
 /** Public catalog: active providers + active products with in-stock flags (no prices or counts). Cached, refreshed on admin edits. */
 export async function getCatalog(): Promise<Catalog> {
   "use cache";
@@ -40,7 +43,7 @@ export async function getCatalog(): Promise<Catalog> {
       color: p.color,
       comingSoon: p.coming_soon,
     })),
-    products: prod.data.map((p) => ({
+    products: prod.data.filter((p) => !RETIRED_SLUGS.has(p.slug)).map((p) => ({
       id: p.id,
       slug: p.slug,
       provider: p.provider_id,

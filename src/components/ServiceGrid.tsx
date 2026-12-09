@@ -39,10 +39,11 @@ import {
 type Motion = "twinkle" | "flicker" | "bob" | "pulse" | "spin" | "wave" | "blink" | "nudge";
 
 const rules: [RegExp, LucideIcon, Motion][] = [
+  [/rpm|tpm|throughput|quota|rate limit|usage tier/i, Activity, "wave"],
   [/backup|recovery|guard|secur|compliance/i, ShieldCheck, "pulse"],
   [/vector|search/i, Search, "nudge"],
   [/embedding/i, Network, "spin"],
-  [/image|dall|vision/i, ImageIcon, "twinkle"],
+  [/image|dall|vision|video|sora|veo\b/i, ImageIcon, "twinkle"],
   [/speech|tts|whisper|audio|voice/i, AudioLines, "wave"],
   [/realtime|stream/i, Radio, "blink"],
   [/fine-?tun/i, SlidersHorizontal, "nudge"],
