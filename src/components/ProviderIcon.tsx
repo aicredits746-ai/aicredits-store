@@ -1,5 +1,9 @@
+import { useId } from "react";
+
 // Simple abstract marks (not official logos). Swap for licensed brand assets later if needed.
 export function ProviderIcon({ id, className = "size-5", color }: { id: string; className?: string; color?: string }) {
+  // Unique gradient id per icon: a shared id breaks in Safari when the first copy on the page is hidden.
+  const grad = `gcp-grad-${useId().replace(/:/g, "")}`;
   switch (id) {
     case "aws":
       return (
@@ -19,9 +23,9 @@ export function ProviderIcon({ id, className = "size-5", color }: { id: string; 
     case "gcp":
       return (
         <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden>
-          <path d="M7 17a4 4 0 0 1-.6-7.96A6 6 0 0 1 17.7 9.3 4 4 0 0 1 17 17H7z" stroke="url(#gcp-grad)" strokeWidth="2.2" strokeLinejoin="round" />
+          <path d="M7 17a4 4 0 0 1-.6-7.96A6 6 0 0 1 17.7 9.3 4 4 0 0 1 17 17H7z" stroke={`url(#${grad})`} strokeWidth="2.2" strokeLinejoin="round" />
           <defs>
-            <linearGradient id="gcp-grad" x1="3" y1="6" x2="21" y2="18">
+            <linearGradient id={grad} x1="3" y1="6" x2="21" y2="18" gradientUnits="userSpaceOnUse">
               <stop stopColor="#ff5f57" />
               <stop offset=".35" stopColor="#ffc531" />
               <stop offset=".65" stopColor="#2ee67a" />
