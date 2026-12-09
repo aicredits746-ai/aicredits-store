@@ -29,6 +29,7 @@ export default async function SellPage() {
     <PageShell
       crumbs={[{ name: "Sell your credits", path: "/sell" }]}
       jsonLd={[faqLd(sellFaqs)]}
+      fabMessage="Hi! I'd like to sell my credits."
       title={
         <>
           Sell your unused <span className="text-gradient">cloud &amp; AI credits</span>

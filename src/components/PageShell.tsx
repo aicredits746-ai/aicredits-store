@@ -16,6 +16,7 @@ export function PageShell({
   jsonLd = [],
   children,
   after,
+  fabMessage,
 }: {
   crumbs: Crumb[]; // excluding Home
   title: React.ReactNode;
@@ -23,6 +24,7 @@ export function PageShell({
   jsonLd?: Record<string, unknown>[];
   children?: React.ReactNode;
   after?: React.ReactNode; // full-width sections after the main container
+  fabMessage?: string; // pre-filled Telegram text for the floating Contact button
 }) {
   const all = [{ name: "Home", path: "/" }, ...crumbs];
   return (
@@ -51,7 +53,7 @@ export function PageShell({
         {after}
       </main>
       <Footer />
-      <ContactFab />
+      <ContactFab message={fabMessage} />
     </>
   );
 }

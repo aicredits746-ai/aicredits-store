@@ -5,10 +5,10 @@ import { Send } from "lucide-react";
 import { tgLink } from "@/lib/site";
 import { track } from "@/lib/analytics";
 
-export function ContactFab() {
+export function ContactFab({ message = "Hi! I have a question about buying credits." }: { message?: string }) {
   return (
     <m.a
-      href={tgLink("Hi! I have a question about buying credits.")}
+      href={tgLink(message)}
       target="_blank"
       rel="noreferrer"
       onClick={() => track("generate_lead", { method: "telegram", location: "floating_button" })}
