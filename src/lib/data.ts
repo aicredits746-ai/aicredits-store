@@ -97,6 +97,10 @@ export const fallbackCatalog: Catalog = {
 
 export const faqs = [
   {
+    q: "Do you buy cloud credits too?",
+    a: "Yes — we buy and sell. If you have unused AWS, Azure, Google Cloud, OpenAI or MongoDB credits, send us the balance and expiry on our Sell page or on Telegram and we’ll make you an offer within 2 hours.",
+  },
+  {
     q: "How fast is delivery?",
     a: "Your credit account details are delivered within minutes of your payment being received.",
   },

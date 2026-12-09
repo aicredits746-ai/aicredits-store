@@ -10,7 +10,7 @@ import { CopyEmails } from "@/components/admin/CopyEmails";
 export const instant = false;
 
 const TABS = ["new", "contacted", "won", "lost", "all"] as const;
-const KINDS = ["all", "quote", "alerts"] as const;
+const KINDS = ["all", "quote", "sell", "alerts"] as const;
 
 export default async function LeadsPage({ searchParams }: PageProps<"/admin/leads">) {
   const sp = await searchParams;
@@ -29,7 +29,7 @@ export default async function LeadsPage({ searchParams }: PageProps<"/admin/lead
     <>
       <PageHeader
         title="Leads"
-        sub="Quote requests and restock-alert sign-ups from the website."
+        sub="Quote requests, sell-your-credits offers and restock-alert sign-ups from the website."
         action={rows.length ? <CopyEmails emails={rows.map((r) => r.email)} /> : null}
       />
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:justify-between">
@@ -43,7 +43,7 @@ export default async function LeadsPage({ searchParams }: PageProps<"/admin/lead
         <div className="flex gap-1 rounded-xl border border-white/10 bg-white/[0.02] p-1">
           {KINDS.map((k) => (
             <Link key={k} href={href({ kind: k })} className={`rounded-lg px-3 py-1.5 text-xs font-medium capitalize ${kind === k ? "bg-white text-ink" : "text-white/55 hover:text-white"}`}>
-              {k === "alerts" ? "Restock alerts" : k}
+              {k === "alerts" ? "Restock alerts" : k === "sell" ? "Selling to us" : k}
             </Link>
           ))}
         </div>
@@ -75,7 +75,7 @@ export default async function LeadsPage({ searchParams }: PageProps<"/admin/lead
                       <div className="text-[11px] text-white/35">{fmtDate(l.created_at)}</div>
                     </td>
                     <td className={`${td} max-w-[320px]`}>
-                      <Badge status={l.kind === "quote" ? "quote" : "alerts"} />
+                      <Badge status={l.kind === "sell" || l.message?.startsWith("[SELL]") ? "sell" : l.kind === "quote" ? "quote" : "alerts"} />
                       {(l.platform || l.amount) && (
                         <div className="mt-1 text-white">
                           {[l.platform, l.amount].filter(Boolean).join(" · ")}

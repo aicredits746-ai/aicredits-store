@@ -6,13 +6,14 @@ import { Logo } from "./Logo";
 import Link, { useLinkStatus } from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 
-const links: { href: string; label: string; wide?: boolean }[] = [
+const links: { href: string; label: string; wide?: boolean; accent?: boolean }[] = [
   { href: "/credits/aws", label: "AWS Credits" },
   { href: "/credits/azure", label: "Azure Credits" },
   { href: "/credits/gcp", label: "GCP Credits" },
   { href: "/credits/openai", label: "OpenAI Credits" },
   { href: "/credits/mongodb", label: "MongoDB Credits" },
-  { href: "/products", label: "All Packs" },
+  { href: "/products", label: "All Packs", wide: true },
+  { href: "/sell", label: "Sell Credits", accent: true },
   { href: "/guides", label: "Guides", wide: true },
 ];
 
@@ -73,7 +74,7 @@ export function Navbar() {
             <li key={l.href} className={l.wide ? "hidden xl:block" : undefined}>
               <Link
                 href={l.href}
-                className="rounded-lg px-2.5 py-2 text-sm whitespace-nowrap text-white/60 transition hover:bg-white/5 hover:text-white xl:px-3"
+                className={`rounded-lg px-2.5 py-2 text-sm whitespace-nowrap transition hover:bg-white/5 xl:px-3 ${l.accent ? "text-amber hover:text-amber" : "text-white/60 hover:text-white"}`}
               >
                 {l.label}
               </Link>
@@ -108,7 +109,7 @@ export function Navbar() {
               key={l.href}
               href={l.href}
               onClick={() => l.href === pathname && setOpen(false)}
-              className="flex items-center justify-between rounded-xl px-4 py-3.5 text-base text-white/80 hover:bg-white/5 active:bg-white/10"
+              className={`flex items-center justify-between rounded-xl px-4 py-3.5 text-base hover:bg-white/5 active:bg-white/10 ${l.accent ? "text-amber" : "text-white/80"}`}
             >
               {l.label}
               <Pending />

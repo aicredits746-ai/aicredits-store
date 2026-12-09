@@ -20,6 +20,10 @@ const common = (name: string) => [
     q: `What if my ${name} credit account stops working?`,
     a: "Every order is covered by our replacement guarantee. If the account or credits don’t work as described, we replace it or refund you.",
   },
+  {
+    q: `Can I sell my unused ${name} credits to you?`,
+    a: `Yes — we buy ${name} credits and credit accounts too. Send the credit balance and expiry date on our Sell page or on Telegram and we’ll make you an offer within 2 hours.`,
+  },
 ];
 
 export const platformSeo: Record<string, PlatformSeo> = {

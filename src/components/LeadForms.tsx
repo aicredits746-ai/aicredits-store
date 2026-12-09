@@ -2,7 +2,7 @@
 
 import { useActionState, useEffect } from "react";
 import * as m from "motion/react-m";
-import { BellRing, CheckCircle2, Loader2, Send } from "lucide-react";
+import { BellRing, CheckCircle2, HandCoins, Loader2, Send } from "lucide-react";
 import { submitLead, type LeadState } from "@/app/actions";
 import { track } from "@/lib/analytics";
 import { tgLink } from "@/lib/site";
@@ -80,6 +80,63 @@ export function QuoteForm({ platforms, defaultPlatform }: { platforms: { id: str
         Get my quote
       </button>
       <p className="text-center text-xs text-white/50 sm:col-span-2">We reply within 2 hours. No spam, ever.</p>
+    </form>
+  );
+}
+
+/** "Sell your credits to us" offer form (kind = "sell"). */
+export function SellForm({ platforms, defaultPlatform }: { platforms: { id: string; short: string }[]; defaultPlatform?: string }) {
+  const [state, action, pending] = useActionState(withSource, null);
+
+  useEffect(() => {
+    if (state?.ok) track("generate_lead", { method: "sell_form", page: window.location.pathname });
+  }, [state]);
+
+  if (state?.ok) {
+    return (
+      <m.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} className="flex flex-col items-center gap-3 py-10 text-center">
+        <CheckCircle2 className="size-12 text-teal" />
+        <p className="font-display text-xl font-semibold text-white">{state.message}</p>
+        <a href={tgLink("Hi! I just submitted credits to sell on your website — can we discuss the offer here?")} target="_blank" rel="noreferrer" className="text-sm text-white/55 hover:text-lime">
+          Want it faster? Message us on Telegram →
+        </a>
+      </m.div>
+    );
+  }
+
+  return (
+    <form action={action} className="relative grid gap-3 sm:grid-cols-2">
+      <Honeypot />
+      <input type="hidden" name="kind" value="sell" />
+      <label className="sr-only" htmlFor="s-name">Name</label>
+      <input id="s-name" name="name" placeholder="Your name" autoComplete="name" className={input} />
+      <label className="sr-only" htmlFor="s-email">Email</label>
+      <input id="s-email" name="email" type="email" required placeholder="Email *" autoComplete="email" className={input} />
+      <label className="sr-only" htmlFor="s-tg">Telegram username</label>
+      <input id="s-tg" name="telegram" placeholder="Telegram @username" className={input} />
+      <label className="sr-only" htmlFor="s-platform">Credits you want to sell</label>
+      <select id="s-platform" name="platform" defaultValue={defaultPlatform ?? ""} className={input}>
+        <option value="">Credits on…</option>
+        {platforms.map((p) => (
+          <option key={p.id} value={p.short}>
+            {p.short}
+          </option>
+        ))}
+        <option value="Other">Other cloud / AI platform</option>
+      </select>
+      <label className="sr-only" htmlFor="s-amount">Credit balance and expiry</label>
+      <input id="s-amount" name="amount" placeholder="Credit balance & expiry (e.g. $25K, expires Aug 2027)" className={`${input} sm:col-span-2`} />
+      <label className="sr-only" htmlFor="s-msg">Details</label>
+      <textarea id="s-msg" name="message" rows={3} placeholder="How many accounts, credit type (Activate, sponsorship, promo…), anything else?" className={`${input} sm:col-span-2`} />
+      {state && !state.ok && <p className="text-sm text-red-400 sm:col-span-2">{state.message}</p>}
+      <button
+        disabled={pending}
+        className="flex items-center justify-center gap-2 rounded-xl bg-lime py-3.5 font-semibold text-ink transition hover:shadow-[0_0_40px_-8px_var(--lime)] disabled:opacity-60 sm:col-span-2"
+      >
+        {pending ? <Loader2 className="size-4 animate-spin" /> : <HandCoins className="size-4" />}
+        Get my offer
+      </button>
+      <p className="text-center text-xs text-white/50 sm:col-span-2">We reply within 2 hours. Never send passwords or logins in this form.</p>
     </form>
   );
 }

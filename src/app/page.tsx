@@ -15,6 +15,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { QuoteSection } from "@/components/QuoteSection";
 import { NetworkSection } from "@/components/NetworkSection";
 import { Testimonials } from "@/components/Testimonials";
+import { SellBand } from "@/components/SellBand";
 
 export default async function Home() {
   const catalog = await getCatalog();
@@ -37,6 +38,7 @@ export default async function Home() {
         <HowItWorks />
         <Features />
         <Testimonials />
+        <SellBand />
         <QuoteSection platforms={catalog.providers.filter((p) => !p.comingSoon)} />
         <NetworkSection providers={catalog.providers} />
         <Faq />

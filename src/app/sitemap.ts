@@ -5,7 +5,7 @@ import { comparisons, useCases } from "@/lib/content";
 import { abs } from "@/lib/site";
 import { productPath } from "@/lib/data";
 
-const SITE_UPDATED = new Date("2026-12-07");
+const SITE_UPDATED = new Date("2026-12-09");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { providers, products } = await getCatalog();
@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: abs("/"), lastModified: SITE_UPDATED, changeFrequency: "daily", priority: 1 },
     { url: abs("/products"), lastModified: SITE_UPDATED, changeFrequency: "daily", priority: 0.9 },
     { url: abs("/credits"), lastModified: SITE_UPDATED, changeFrequency: "daily", priority: 0.9 },
+    { url: abs("/sell"), lastModified: SITE_UPDATED, changeFrequency: "weekly", priority: 0.9 },
     { url: abs("/compare"), lastModified: SITE_UPDATED, changeFrequency: "weekly", priority: 0.8 },
     ...providers.map((p) => ({
       url: abs(`/credits/${p.id}`),

@@ -41,19 +41,19 @@ export function Hero({ catalog }: { catalog: Catalog }) {
       <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:gap-8">
         <div>
           <a
-            href="#credits"
+            href="/sell"
             style={step(0)}
             className="hero-fade inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] py-1.5 pr-3.5 pl-1.5 text-xs text-white/70 sm:text-sm"
           >
             <span className="rounded-full bg-lime/15 px-2 py-0.5 text-[11px] font-semibold text-lime">NEW</span>
-            MongoDB credits now live · Claude coming soon
+            We buy credits too · Sell your unused credits →
           </a>
 
           <h1
             style={step(1)}
             className="hero-slide font-display mt-6 text-[2.6rem] leading-[1.02] font-bold tracking-tight text-white sm:text-6xl lg:text-[4.4rem]"
           >
-            <span className="sr-only">Buy AWS, Azure, Google Cloud, OpenAI &amp; MongoDB credits</span>
+            <span className="sr-only">Buy &amp; sell AWS, Azure, Google Cloud, OpenAI &amp; MongoDB credits</span>
             <span aria-hidden>Power your stack with</span>
             <span aria-hidden className="relative mt-1 block h-[1.12em] overflow-hidden">
               {/* initial={false}: the first word is visible in the server HTML (no wait for hydration) */}
@@ -76,7 +76,7 @@ export function Hero({ catalog }: { catalog: Catalog }) {
           <p style={step(2)} className="hero-slide mt-6 max-w-lg text-base leading-relaxed text-white/60 sm:text-lg"
           >
             Ready-to-use AWS, Azure, Google Cloud, OpenAI &amp; MongoDB credit accounts from $1K to $100K — at up to{" "}
-            <span className="text-white">60% off</span>. DM to buy, delivered in minutes.
+            <span className="text-white">60% off</span>. DM to buy, delivered in minutes. Got unused credits? We buy them too.
           </p>
 
           <div style={step(3)} className="hero-fade mt-7 flex flex-wrap gap-2">

@@ -24,12 +24,13 @@ export async function joinWaitlist(_prev: WaitlistState, formData: FormData): Pr
 
 export type LeadState = { ok: boolean; message: string } | null;
 
-/** Quote requests + restock alerts. Includes a honeypot field ("company_site") to drop bots. */
+/** Quote requests, restock alerts and "sell your credits" offers. Includes a honeypot field ("company_site") to drop bots. */
 export async function submitLead(_prev: LeadState, formData: FormData): Promise<LeadState> {
   const get = (k: string, max = 200) => String(formData.get(k) ?? "").trim().slice(0, max);
   if (get("company_site")) return { ok: true, message: "Thanks! We’ll be in touch shortly." }; // bot
 
-  const kind = get("kind") === "alerts" ? "alerts" : "quote";
+  const rawKind = get("kind");
+  const kind = rawKind === "alerts" || rawKind === "sell" ? rawKind : "quote";
   const email = get("email").toLowerCase();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { ok: false, message: "Enter a valid email." };
 
@@ -45,7 +46,12 @@ export async function submitLead(_prev: LeadState, formData: FormData): Promise<
   };
 
   if (isSupabaseConfigured) {
-    const { error } = await createPublicClient().from("leads").insert(lead);
+    const db = createPublicClient();
+    let { error } = await db.from("leads").insert(lead);
+    // Until migration 0003 runs, the database only accepts quote/alerts: store sell offers as tagged quotes.
+    if (error?.code === "23514" && kind === "sell") {
+      ({ error } = await db.from("leads").insert({ ...lead, kind: "quote", message: `[SELL] ${lead.message ?? ""}`.trim() }));
+    }
     if (error) {
       console.error("[lead]", error);
       return { ok: false, message: "Something went wrong. Please message us on Telegram." };
@@ -53,6 +59,11 @@ export async function submitLead(_prev: LeadState, formData: FormData): Promise<
   }
   return {
     ok: true,
-    message: kind === "quote" ? "Thanks! We’ll send your quote within a few hours." : "You’re subscribed to restock alerts.",
+    message:
+      kind === "sell"
+        ? "Thanks! We’ll review your credits and send you an offer within 2 hours."
+        : kind === "quote"
+          ? "Thanks! We’ll send your quote within a few hours."
+          : "You’re subscribed to restock alerts.",
   };
 }

@@ -44,6 +44,7 @@ export function Footer() {
         { label: "OpenAI credits", href: "/credits/openai" },
         { label: "MongoDB Atlas credits", href: "/credits/mongodb" },
         { label: "Claude credits (soon)", href: "/credits/claude" },
+        { label: "Sell your credits", href: "/sell" },
       ],
     },
     {

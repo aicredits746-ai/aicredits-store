@@ -37,6 +37,7 @@ const statusColors: Record<string, string> = {
   hidden: "bg-white/10 text-white/50",
   soon: "bg-[#ff8a5c]/15 text-[#ff8a5c]",
   new: "bg-lime/15 text-lime",
+  sell: "bg-amber/15 text-amber",
   contacted: "bg-sky/15 text-sky",
   won: "bg-teal/15 text-teal",
   lost: "bg-white/10 text-white/50",

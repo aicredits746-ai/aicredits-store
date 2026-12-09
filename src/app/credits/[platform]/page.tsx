@@ -19,6 +19,7 @@ import { Reveal } from "@/components/Reveal";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { QuoteSection } from "@/components/QuoteSection";
 import { Testimonials } from "@/components/Testimonials";
+import { SellBand } from "@/components/SellBand";
 import { guidesFor } from "@/lib/guides";
 
 // Known params are fully prerendered at build time; unknown ones render on request.
@@ -226,6 +227,8 @@ async function PlatformBody({ params }: { params: Promise<{ platform: string }> 
             </div>
           </section>
         )}
+
+        {!p.comingSoon && <SellBand platform={p.short} />}
 
         {/* Internal links to other platforms */}
         <section className="pb-8">
