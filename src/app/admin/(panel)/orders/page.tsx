@@ -111,7 +111,11 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ord
                       <td className={td}>
                         <Badge status={o.status} />
                       </td>
-                      <td className={`${td} max-w-[220px]`}>{inv ? <Secret value={inv.secret} /> : <span className="text-white/30">—</span>}</td>
+                      <td className={`${td} max-w-[220px]`}>{inv ? (
+                          inv.secret.startsWith("unit-") ? <span className="text-xs text-teal">1 taken from stock</span> : <Secret value={inv.secret} />
+                        ) : (
+                          <span className="text-white/30">—</span>
+                        )}</td>
                       <td className={`${td} text-right`}>
                         <div className="flex flex-wrap justify-end gap-1">
                           {canDeliver && (

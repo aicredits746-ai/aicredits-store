@@ -11,7 +11,7 @@ const items = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/orders", label: "Orders", icon: ClipboardList },
   { href: "/admin/leads", label: "Leads", icon: Inbox },
-  { href: "/admin/inventory", label: "Inventory", icon: Boxes },
+  { href: "/admin/inventory", label: "Stock", icon: Boxes },
   { href: "/admin/products", label: "Products", icon: Package },
   { href: "/admin/providers", label: "Platforms", icon: Cloud },
   { href: "/admin/waitlist", label: "Waitlist", icon: Mail },

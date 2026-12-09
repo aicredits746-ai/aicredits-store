@@ -27,9 +27,11 @@ const num = (fd: FormData, k: string) => {
 export async function signIn(_: ActionState, fd: FormData): Promise<ActionState> {
   if (!isSupabaseConfigured) return fail("Supabase is not configured. Add keys to .env.local first.");
   const db = await createSessionClient();
-  const { error } = await db.auth.signInWithPassword({ email: str(fd, "email"), password: str(fd, "password") });
+  const { data, error } = await db.auth.signInWithPassword({ email: str(fd, "email"), password: str(fd, "password") });
   if (error) return fail(error.message);
-  redirect("/admin");
+  // The login screen shows a short "Welcome back" loader, then opens the dashboard.
+  const name = (data.user?.user_metadata?.name as string | undefined)?.trim() || "Vee";
+  return { ok: true, message: name };
 }
 
 export async function signOut() {
@@ -96,6 +98,40 @@ export async function setInventoryStatus(_: ActionState, fd: FormData): Promise<
   if (!["available", "disabled"].includes(status)) return fail("Invalid status.");
   const { error } = await db.from("inventory").update({ status }).eq("id", str(fd, "id")).in("status", ["available", "disabled"]);
   return error ? fail(error.message) : ok(status === "disabled" ? "Item disabled." : "Item re-enabled.");
+}
+
+/** Set a product's stock to an exact number (customers only ever see Available / Restocking). */
+export async function setStock(_: ActionState, fd: FormData): Promise<ActionState> {
+  const { db } = await requireAdmin();
+  const product_id = str(fd, "product_id");
+  const target = Math.floor(Number(str(fd, "count")));
+  if (!product_id) return fail("Choose a product.");
+  if (!Number.isFinite(target) || target < 0 || target > 999) return fail("Enter a number from 0 to 999.");
+
+  const { data: rows, error: readErr } = await db
+    .from("inventory")
+    .select("id")
+    .eq("product_id", product_id)
+    .eq("status", "available")
+    .order("created_at", { ascending: false });
+  if (readErr) return fail(readErr.message);
+  const current = rows.length;
+  if (target === current) return ok(`Stock is already ${target}.`);
+
+  if (target > current) {
+    const add = Array.from({ length: target - current }, () => ({
+      product_id,
+      secret: `unit-${crypto.randomUUID().slice(0, 8)}`,
+      note: "stock count",
+    }));
+    const { error } = await db.from("inventory").insert(add);
+    if (error) return fail(error.message);
+  } else {
+    const ids = rows.slice(0, current - target).map((r) => r.id);
+    const { error } = await db.from("inventory").delete().in("id", ids);
+    if (error) return fail(error.message);
+  }
+  return ok(target ? `Stock set to ${target}.` : "Marked as out of stock.");
 }
 
 export async function deleteInventory(_: ActionState, fd: FormData): Promise<ActionState> {

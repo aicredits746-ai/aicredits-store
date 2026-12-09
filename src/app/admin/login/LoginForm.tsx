@@ -1,8 +1,8 @@
 "use client";
 
-import { useActionState } from "react";
+import { startTransition, useActionState, useEffect, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import * as m from "motion/react-m";
 import { AlertTriangle, ArrowLeft, CheckCircle2, Loader2, Lock } from "lucide-react";
 import { signIn, signOut } from "../actions";
@@ -14,6 +14,27 @@ export function LoginForm({ configured }: { configured: boolean }) {
   const params = useSearchParams();
   const notAdmin = params.get("error") === "not_admin";
   const loggedOut = params.get("logged_out") === "1";
+  const router = useRouter();
+  // Next keeps this page alive after leaving it, so the last sign-in result survives a later logout.
+  // Remember which result was already welcomed so it plays once per sign-in, not again after logout.
+  const [welcomed, setWelcomed] = useState<typeof state>(null);
+  const welcome = state?.ok && state !== welcomed ? state.message : null;
+
+  // After a successful sign-in: show the welcome loader briefly, then open the dashboard.
+  useEffect(() => {
+    if (!welcome) return;
+    router.prefetch("/admin");
+    // One transition: the flag flips only when the dashboard is shown, so the form never flashes.
+    const t = setTimeout(() => {
+      startTransition(() => {
+        setWelcomed(state);
+        router.replace("/admin");
+      });
+    }, 1400);
+    return () => clearTimeout(t);
+  }, [welcome, state, router]);
+
+  if (welcome) return <WelcomeBack name={welcome} />;
 
   return (
     <m.div
@@ -75,5 +96,42 @@ export function LoginForm({ configured }: { configured: boolean }) {
         </Link>
       </div>
     </m.div>
+  );
+}
+
+/** Short full-screen "Welcome back" loader shown between sign-in and the dashboard. */
+function WelcomeBack({ name }: { name: string }) {
+  return (
+    <div role="status" aria-live="polite" className="fixed inset-0 z-50 grid place-items-center bg-ink">
+      <div aria-hidden className="absolute top-1/3 left-1/2 h-72 w-[520px] -translate-x-1/2 rounded-full bg-lime/10 glow" />
+      <m.div
+        initial={{ opacity: 0, scale: 0.94 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        className="relative flex flex-col items-center text-center"
+      >
+        <m.div animate={{ scale: [1, 1.08, 1] }} transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}>
+          <Logo />
+        </m.div>
+        <p className="mt-8 text-sm tracking-wide text-white/50">Welcome back,</p>
+        <m.h1
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.15, duration: 0.4 }}
+          className="font-display text-gradient mt-1 text-4xl font-bold"
+        >
+          {name}
+        </m.h1>
+        <div className="mt-8 h-1 w-48 overflow-hidden rounded-full bg-white/10">
+          <m.div
+            initial={{ width: "0%" }}
+            animate={{ width: "100%" }}
+            transition={{ duration: 1.3, ease: "easeInOut" }}
+            className="h-full rounded-full bg-gradient-to-r from-lime via-teal to-sky"
+          />
+        </div>
+        <p className="mt-3 text-xs text-white/40">Opening your dashboard…</p>
+      </m.div>
+    </div>
   );
 }
